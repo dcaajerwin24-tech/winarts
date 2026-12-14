@@ -718,7 +718,7 @@ $("start").onclick = () => startGame();
 $("again").onclick = () => toLobby();
 $("fs").onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
 document.addEventListener("keydown", (e) => {
-  if (e.target.closest("input,textarea")) return;
+  if (e.target.closest && e.target.closest("input,textarea")) return;
   const k = e.key.toLowerCase();
   if (k === " " || k === "enter") { e.preventDefault(); mainAction(); }
   else if (k === "c" && S.phase === "buzz") judge(true);
