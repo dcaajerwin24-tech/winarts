@@ -164,6 +164,7 @@ function render() {
   // Only rebuild the screen when something that matters changed (keeps taps responsive).
   const B = S.buzz, F = S.fof;
   const key = JSON.stringify([S.phase, S.qid, S.spin && S.spin.id, S.spin && S.spin.done, me.t, B && [B.open, B.pending, B.winner, B.passed, B.out, B.revealed, B.result, B.up], F && [F.open, F.revealed, myVote[S.qid]], S.phase === "final" && S.teams.map((t) => t.score)]);
+  const ql = $("qleft"); if (ql && B && typeof B.left === "number") ql.textContent = B.left + "s left";
   if (key === lastKey) { if (F && F.open) { const l = $("left"); if (l) l.textContent = F.left + "s"; } return; }
   lastKey = key;
   const v = $("view");
@@ -179,11 +180,11 @@ function render() {
     if (B.revealed) {
       v.innerHTML = B.result === "right"
         ? (B.wteam === me.t ? `<div class="big good">+100 for your team!</div>` : `<div class="big">${esc(S.teams[B.wteam].name)} got it</div>`) + `<p>Answer: ${esc(B.a)}</p>`
-        : `<div class="big">Answer</div><p style="font-size:22px;color:var(--ink)">${esc(B.a)}</p>`;
+        : `<div class="big">${B.result === "time" ? "Time's up!" : "Answer"}</div><p style="font-size:22px;color:var(--ink)">${esc(B.a)}</p>`;
       if (B.result === "right") B.wteam === me.t ? FX.confetti() : FX.sad();
     } else if (B.winner) {
       if (B.passed && B.lastWrong === me.n && B.wteam !== me.t) FX.sad("Not quite!");
-      if (B.winner === pid) { v.innerHTML = `<div class="big good">${B.passed ? "Your turn!" : "You're first!"}</div><h2>Say your answer out loud</h2>`; vib(150); }
+      if (B.winner === pid) { v.innerHTML = `<div class="big good">${B.passed ? "Your turn!" : "You're first!"}</div><h2>Say your answer out loud</h2><div class="big" id="qleft" style="color:var(--gold)">${B.left}s left</div>`; vib(150); }
       else if (B.wteam === me.t) v.innerHTML = `<div class="big good">${esc(B.wname)} buzzed!</div><p>Your teammate is answering</p>`;
       else v.innerHTML = `<div class="big">${esc(S.teams[B.wteam].name)} buzzed first</div><p>Listen… if they're wrong, you may get a chance!</p>`;
     } else if (B.up && !Object.values(B.up).includes(pid)) {
@@ -196,7 +197,7 @@ function render() {
       if (B.result === "wrong" && B.lastWrong === me.n) FX.sad("Not quite!");
       v.innerHTML = `<div class="big bad">Your team is out</div><p>Wait for the next question</p>`;
     } else {
-      v.innerHTML = `<button id="buzz" ${B.open ? 'class="live"' : "disabled"}>${B.open ? "BUZZ!" : "Wait for it…"}</button><p>${B.up ? "<b style=\"color:var(--gold)\">You're up!</b> " : ""}${B.open ? "Tap fast!" : "Read the question on the TV"}</p>`;
+      v.innerHTML = `<button id="buzz" ${B.open ? 'class="live"' : "disabled"}>${B.open ? "BUZZ!" : "Wait for it…"}</button><p>${B.up ? "<b style=\"color:var(--gold)\">You're up!</b> " : ""}${B.open ? "Tap fast!" : "Read the question on the TV"}</p>${B.open ? `<p id="qleft" style="color:var(--gold);font-weight:900">${B.left}s left</p>` : ""}`;
       const btn = $("buzz");
       const fire = (e) => {
         e.preventDefault();

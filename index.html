@@ -74,6 +74,8 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .answer small{display:block;font:800 .45em Nunito,sans-serif;color:var(--dim);margin-top:.3em}
 .answer.no{color:var(--coral)}
 .outlist{margin-top:1vh;color:var(--dim);font-size:1em}
+.clock{width:12vh;height:12vh;border-radius:50%;margin:0 auto 2vh;display:grid;place-content:center;background:var(--bg2);border:.8vh solid var(--gold);font-family:"Lilita One";font-size:5vh;line-height:.9;color:var(--gold)}
+.clock small{font:900 1.6vh Nunito,sans-serif;color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
 #spin{align-content:center;justify-items:center;text-align:center;gap:2vh}
 .wheel{position:relative;aspect-ratio:2/1;overflow:hidden;margin:0 auto}
 .wheel.big{width:min(120vh,80vw)}.wheel.small{width:min(46vh,100%);margin:0}
@@ -210,7 +212,9 @@ const MODES = [
   { id: "mix", name: "Mix it up", text: "Takes turns: one buzzer question, then one Fact or Fake." },
 ];
 const LENGTHS = [5, 10, 15, 20];
-const FOF_SECONDS = 15;
+const FOF_SECONDS = 25;
+const ANSWER_SECONDS = 25; // time to buzz, and time to answer after buzzing
+const AUTO_NEXT = 6;       // seconds before the next question (and next players) starts by itself
 const SAVE_KEY = "bb_host_v3";
 
 // ---------- state ----------
@@ -355,6 +359,21 @@ function onPlayer(m) {
   else if (m.t === "vote") onVote(pid, m.qid, m.v);
 }
 setInterval(() => { if (S.phase === "lobby") renderTeams(); }, 5000);
+// Game clock: 25 s countdown per buzzer turn, then the next question starts by itself.
+let autoFor = "";
+setInterval(() => {
+  const B = S.buzz;
+  if (S.phase === "buzz" && B && !B.revealed && (B.open || B.winner) && typeof B.left === "number") {
+    B.left--;
+    if (B.left <= 5 && B.left > 0) SFX.tick();
+    if (B.left <= 0) { B.left = 0; B.result = "time"; FX.sad("Time's up!"); SFX.wrong(); revealBuzz(); } else push();
+    return;
+  }
+  const done = (S.phase === "buzz" && B && B.revealed) || (S.phase === "fof" && S.fof && S.fof.revealed);
+  if (!done) return;
+  if (autoFor !== S.qid) { autoFor = S.qid; S.next = AUTO_NEXT; push(); return; }
+  if (S.next > 0) { S.next--; if (S.next <= 0) nextQuestion(); else push(); }
+}, 1000);
 
 // ---------- game flow ----------
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -448,7 +467,7 @@ function showQuestion(kindArg) {
 function openBuzzers() {
   if (S.phase !== "buzz" || !S.buzz || S.buzz.revealed || S.buzz.winner) return;
   clearTimeout(openTimer);
-  S.buzz.open = true; S.buzz.pending = false; S.buzz.result = null; S.buzz.order = []; openAt = Date.now();
+  S.buzz.open = true; S.buzz.pending = false; S.buzz.result = null; S.buzz.order = []; openAt = Date.now(); S.buzz.left = ANSWER_SECONDS;
   SFX.open(); push();
 }
 function onBuzz(pid, me, qid) {
@@ -459,7 +478,7 @@ function onBuzz(pid, me, qid) {
   if (B.order.some((x) => x.pid === pid) || B.order.length >= 8) return;
   B.order.push({ pid, n: me.n, t: me.t, ms: Date.now() - openAt });
   if (B.winner) return push(); // too late, but shown in the buzz order
-  B.winner = pid; B.wteam = me.t; B.wname = me.n; B.open = false;
+  B.winner = pid; B.wteam = me.t; B.wname = me.n; B.open = false; B.left = ANSWER_SECONDS;
   SFX.buzz(); push();
 }
 function judge(ok) {
@@ -479,7 +498,7 @@ function judge(ok) {
     if (!left.length) { B.revealed = true; }
     else if (other && S.roster[other]) { // 1 vs 1: the other player gets to answer straight away
       clearTimeout(openTimer);
-      B.open = false; B.pending = false; B.winner = other; B.wteam = S.roster[other].t; B.wname = S.roster[other].n; B.passed = true;
+      B.open = false; B.pending = false; B.winner = other; B.wteam = S.roster[other].t; B.wname = S.roster[other].n; B.passed = true; B.left = ANSWER_SECONDS;
     }
     else { B.open = false; B.pending = true; clearTimeout(openTimer); openTimer = setTimeout(openBuzzers, 1500); }
   }
@@ -489,7 +508,7 @@ function revealBuzz() {
   if (S.phase !== "buzz" || !S.buzz) return;
   clearTimeout(openTimer);
   Object.assign(S.buzz, { open: false, pending: false, revealed: true, winner: null });
-  if (S.buzz.result !== "right") S.buzz.result = "none";
+  if (S.buzz.result !== "right" && S.buzz.result !== "time") S.buzz.result = "none";
   push();
 }
 function onVote(pid, qid, v) {
@@ -618,6 +637,8 @@ function renderStage() {
       h += `<div class="upnext"><div class="ns-h">Next up</div><div class="duel">${Object.entries(B.next).map(([t, pid]) => `<div class="p" style="color:${teamColor(t)}">${av(pid, "8vh")}<span>${esc(pn(pid))}</span></div>`).join('<div class="vsx">VS</div>')}</div></div>`;
     }
     if (B.out.length && !B.revealed) h += `<div class="outlist">Out this question: ${B.out.map((t) => esc(teamName(t))).join(", ")}</div>`;
+    if (!B.revealed && typeof B.left === "number" && (B.open || B.winner)) h = `<div class="clock ${B.left <= 5 ? "low" : ""}">${B.left}<small>sec</small></div>` + h;
+    if (B.revealed && B.result === "time") h = `<div class="banner wait" style="color:var(--coral)">Time's up!</div><div style="height:2vh"></div>` + h;
     if (B.order && B.order.length && !B.open && !B.revealed) h += `<div class="border">${B.order.map((x, i) => `<span style="--c:${teamColor(x.t)}">${["1st", "2nd", "3rd"][i] || i + 1 + "th"} ${esc(x.n)} <em>${(x.ms / 1000).toFixed(2)}s</em></span>`).join("")}</div>`;
     st.innerHTML = `<div>${h}</div>`;
   } else {
@@ -662,12 +683,12 @@ function renderControls() {
   if (S.phase === "spin") b("skip", "Skip spin", "Space");
   if (S.phase === "buzz") {
     const B = S.buzz;
-    if (B.revealed) b("next", S.qn >= S.total ? "Final scores" : "Next question", "Space");
+    if (B.revealed) b("next", (S.qn >= S.total ? "Final scores" : "Next question") + (S.next > 0 ? ` (${S.next}s)` : ""), "Space");
     else if (B.winner) { b("right", "✓ Correct", "C", "ok"); b("wrong", "✗ Wrong", "W", "no"); }
     else { if (!B.open) b("open", "Open buzzers", "Space"); b("reveal", "Show answer", "R", "ghost"); }
     if (!B.revealed) b("next", "Skip", "N", "ghost");
   } else if (S.phase === "fof") {
-    if (S.fof.revealed) b("next", S.qn >= S.total ? "Final scores" : "Next statement", "Space");
+    if (S.fof.revealed) b("next", (S.qn >= S.total ? "Final scores" : "Next question") + (S.next > 0 ? ` (${S.next}s)` : ""), "Space");
     else b("reveal", "Reveal now", "Space");
   }
   if (S.phase === "buzz" || S.phase === "fof" || S.phase === "spin") b("lobby", "End game", "Esc", "ghost");
