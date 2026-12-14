@@ -90,13 +90,13 @@ async function start() {
   setInterval(() => { if (S && S.roster[pid]) send({ t: "hi" }); else if (S) ensureJoined(); }, 8000);
 }
 function ensureJoined() {
-  if (S && !S.roster[pid] && name && team >= 0 && team < 4 && !editing) send({ t: "join", name, team });
+  if (S && !S.roster[pid] && name && team >= 0 && team < S.teams.length && !editing) send({ t: "join", name, team });
 }
 
 // ----- screens -----
 function joinForm() {
   const teams = S.teams;
-  let pick = team >= 0 && team < 4 ? team : -1;
+  let pick = team >= 0 && team < teams.length ? team : -1;
   $("view").innerHTML = `<h1>Who's playing?</h1>
     <input id="nm" maxlength="16" placeholder="Your name" value="${esc(name)}" autocomplete="off">
     <p>Pick your team</p>
@@ -119,7 +119,7 @@ function render() {
   if (!S) return;
   const me = S.roster[pid];
   if (me) joining = false;
-  if (!me && name && team >= 0 && !editing && !joining) { joining = true; send({ t: "join", name, team }); setTimeout(() => (joining = false), 5000); }
+  if (!me && name && team >= 0 && team < S.teams.length && !editing && !joining) { joining = true; send({ t: "join", name, team }); setTimeout(() => (joining = false), 5000); }
   // header
   const top = $("top");
   if (me && !editing) {

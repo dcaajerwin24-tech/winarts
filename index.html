@@ -157,8 +157,6 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const TEAMS = [
   { id: 0, name: "Lions", color: "#ffc845" },
   { id: 1, name: "Doves", color: "#5ec8ff" },
-  { id: 2, name: "Olives", color: "#7bd88f" },
-  { id: 3, name: "Flames", color: "#ff6b5b" },
 ];
 const MODES = [
   { id: "buzz", name: "Buzzer Blitz", text: "Fastest team to buzz answers out loud. You judge right or wrong." },
@@ -167,7 +165,7 @@ const MODES = [
 ];
 const LENGTHS = [5, 10, 15, 20];
 const FOF_SECONDS = 15;
-const SAVE_KEY = "bb_host_v1";
+const SAVE_KEY = "bb_host_v2";
 
 // ---------- state ----------
 let S, votes = {}, deck = { buzz: [], fof: [] }, client = null, openTimer = null, fofTimer = null;
@@ -282,7 +280,7 @@ function onPlayer(m) {
   seen[pid] = Date.now();
   if (m.t === "join") {
     const name = cleanName(m.name), team = Number(m.team);
-    if (!name || !(team >= 0 && team < 4)) return;
+    if (!name || !(team >= 0 && team < TEAMS.length)) return;
     const prev = S.roster[pid];
     if (!prev && Object.keys(S.roster).length >= 60) return;
     if (!prev || prev.n !== name || prev.t !== team) { S.roster[pid] = { n: name, t: team }; push(); }
