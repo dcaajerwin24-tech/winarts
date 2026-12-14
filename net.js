@@ -7,7 +7,7 @@
     "wss://broker.emqx.io:8084/mqtt",
     "wss://test.mosquitto.org:8081/mqtt",
   ];
-  const NS = "biblebuzz/v1/";
+  const NS = window.BB_NS || "biblebuzz/v1/"; // each game sets its own channel
   const params = new URLSearchParams(location.search);
 
   function brokerFromUrl() {

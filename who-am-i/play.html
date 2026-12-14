@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#16123d">
+<title>VKMI Who Am I? Reveal – controller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{min-height:100dvh;display:flex;flex-direction:column;font-size:18px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--tc,var(--bg2));color:#1b1640}
+.top.none{color:var(--ink)}
+.top b{font-family:"Lilita One";font-weight:400;font-size:22px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top span{font-weight:900}
+.top a{color:inherit;font-weight:900;font-size:14px;text-decoration:underline}
+.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:18px;text-align:center}
+h1{font-size:34px;color:var(--gold)}
+h2{font-size:26px}
+p{margin:0;color:var(--dim);font-size:17px}
+input{font:800 22px Nunito,sans-serif;width:100%;max-width:340px;padding:14px 16px;border-radius:16px;border:3px solid var(--bg3);background:#0003;color:var(--ink);text-align:center}
+input:focus{outline:none;border-color:var(--gold)}
+.teampick{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px}
+.teampick button{background:var(--c);min-height:70px;font-size:22px;font-family:"Lilita One";font-weight:400;border:5px solid transparent}
+.teampick button.on{border-color:#fff;box-shadow:0 0 0 4px #0005 inset}
+.go{font-size:24px;width:100%;max-width:360px;min-height:64px}
+.picks{display:grid;gap:12px;width:100%;max-width:440px;flex:1;max-height:64vh;grid-template-rows:repeat(4,1fr)}
+.picks button{background:var(--c);color:#1b1640;font-family:"Lilita One";font-weight:400;font-size:clamp(22px,6.5vw,32px);border-radius:22px;display:flex;align-items:center;gap:12px;padding:0 18px;text-align:left;line-height:1.05;border:5px solid transparent}
+.picks button span{font-size:.8em;opacity:.7;width:1.2em;flex:none}
+.picks.locked button:not(.on){opacity:.3}.picks button.on{border-color:#fff}
+.picks.res button.yes{border-color:#fff;opacity:1}.picks.res button:not(.yes){opacity:.3}
+.timer{font-family:"Lilita One";font-size:26px;color:var(--gold)}.timer small{font:800 15px Nunito,sans-serif;color:var(--leaf);margin-left:8px}
+.big{font-family:"Lilita One";font-size:42px;line-height:1.05}
+.good{color:var(--leaf)}.bad{color:var(--coral)}
+.pic{width:min(80vw,340px);border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px var(--gold)}
+.pic svg{display:block;width:100%;height:auto}
+.selfie{width:132px;height:132px;border-radius:50%;background:var(--bg2);border:4px dashed var(--gold);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--gold);font-weight:900;font-size:15px;line-height:1.2}
+.selfie img{width:100%;height:100%;object-fit:cover}.selfie.need{border-color:var(--coral);color:var(--coral)}
+.net{font-size:13px;color:var(--dim);padding:6px;text-align:center}
+</style>
+</head>
+<body>
+<div class="top none" id="top"><b id="tname">VKMI Who Am I? Reveal</b><span id="tscore"></span><a href="#" id="change" class="hidden">Change</a></div>
+<div class="wrap" id="view"><h2>Connecting…</h2></div>
+<div class="net" id="net"></div>
+
+<script>window.BB_NS = "vkmiwho/v1/";</script>
+<script src="../vendor/mqtt.min.js"></script>
+<script src="../net.js"></script>
+<script src="../fx.js"></script>
+<script src="chars.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const CH_COLORS = ["#ff8a7a", "#5ec8ff", "#7bd88f", "#ffc845"], CH_KEYS = ["▲", "◆", "●", "■"];
+const P = BBNet.params;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+// Same saved name, selfie and id as Bible Buzzer Blitz, so returning players join in one tap.
+let pid = store.get("bb_pid", "");
+if (!/^[a-z0-9]{6,20}$/.test(pid)) { pid = Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, "x").padEnd(8, "x"); store.set("bb_pid", pid); }
+let room = (P.get("r") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+let name = store.get("bb_name", ""), team = parseInt(store.get("bb_team", "-1"), 10), photo = store.get("bb_photo", "");
+let S = null, client = null, joining = false, editing = false, myPick = {}, lastKey = "", celebrated = "";
+
+function send(m) { if (client && client.connected) client.publish(BBNet.topicPlayers(room), JSON.stringify({ ...m, pid }), { qos: 1 }); }
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+
+function askRoom() {
+  $("view").innerHTML = `<img src="../logo.png" alt="" style="height:54px"><h1>Join the game</h1><p>Type the 4-letter code shown on the TV</p>
+    <input id="rc" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE"><button class="go" id="rgo">Join</button>`;
+  const go = () => { const v = $("rc").value.toUpperCase().replace(/[^A-Z]/g, ""); if (v.length === 4) { room = v; history.replaceState(null, "", "?r=" + v + (P.get("b") ? "&b=" + P.get("b") : "")); start(); } };
+  $("rgo").onclick = go; $("rc").onkeydown = (e) => e.key === "Enter" && go();
+}
+async function start() {
+  $("view").innerHTML = `<h2>Connecting…</h2><p>Room ${esc(room)}</p>`;
+  for (; !client;) {
+    client = await BBNet.playerConnect(room, {
+      onMessage: (t, m) => { if (m.v === 1 && m.game === "who" && m.room === room) { S = m; render(); } },
+      onStatus: (st) => { $("net").textContent = st === "online" ? "" : st === "reconnecting" ? "Reconnecting…" : "Connection lost, retrying…"; if (st === "online" && S) ensureJoined(); },
+    });
+    if (!client) { $("view").innerHTML = `<h2>Can't connect yet</h2><p>Check your phone's internet. Retrying…</p>`; await new Promise((r) => setTimeout(r, 2000)); }
+  }
+  setTimeout(() => { if (!S) $("view").innerHTML = `<h2>Waiting for the TV…</h2><p>Make sure the code <b>${esc(room)}</b> matches the TV screen.</p>`; }, 5000);
+  setInterval(() => { if (S && S.roster[pid]) send({ t: "hi" }); else if (S) ensureJoined(); }, 8000);
+}
+function sendJoin() {
+  if (photo && client && client.connected) client.publish(BBNet.topicPhoto(room, pid), JSON.stringify({ pid, img: photo }), { qos: 1, retain: true });
+  send({ t: "join", name, team });
+}
+function ensureJoined() { if (S && !S.roster[pid] && S.phase === "lobby" && name && photo && team >= 0 && team < S.teams.length && !editing) sendJoin(); }
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const s = Math.min(im.naturalWidth, im.naturalHeight), c = document.createElement("canvas"); c.width = c.height = 160;
+      c.getContext("2d").drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 160, 160); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.72)); };
+    im.onerror = rej; im.src = url;
+  });
+}
+function joinForm() {
+  let pick = team >= 0 && team < S.teams.length ? team : -1;
+  $("view").innerHTML = `<img src="../logo.png" alt="" style="height:54px"><h1>Who's playing?</h1>
+    <label class="selfie" id="selfie">${photo ? `<img src="${photo}" alt="">` : "<span>Tap to take<br>a selfie</span>"}<input type="file" id="cam" accept="image/*" capture="user" hidden></label>
+    <input id="nm" maxlength="16" placeholder="Your name" value="${esc(name)}" autocomplete="off">
+    <p>Pick your team</p>
+    <div class="teampick">${S.teams.map((t) => `<button data-t="${t.id}" style="--c:${t.color}" class="${pick === t.id ? "on" : ""}">${esc(t.name)}</button>`).join("")}</div>
+    <button class="go" id="jgo">I'm in!</button>`;
+  $("cam").onchange = async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { photo = await shrink(f); store.set("bb_photo", photo); $("selfie").classList.remove("need"); $("selfie").querySelector("span, img").outerHTML = `<img src="${photo}" alt="">`; } catch (err) {} };
+  document.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { pick = +b.dataset.t; document.querySelectorAll("[data-t]").forEach((x) => x.classList.toggle("on", x === b)); }));
+  $("jgo").onclick = () => {
+    const n = $("nm").value.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 16);
+    if (!photo) { $("selfie").animate([{ transform: "scale(1.08)" }, { transform: "none" }], 400); $("selfie").classList.add("need"); return; }
+    if (!n) { $("nm").focus(); return; }
+    if (pick < 0) { document.querySelector(".teampick").animate([{ transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "none" }], 300); return; }
+    name = n; team = pick; store.set("bb_name", name); store.set("bb_team", String(team));
+    editing = false; joining = true; lastKey = ""; sendJoin();
+    $("view").innerHTML = `<h2>Joining…</h2>`;
+    setTimeout(() => { if (S && !S.roster[pid]) { joining = false; render(); } }, 6000);
+  };
+}
+const ptsAt = (left) => Math.round((100 + 400 * Math.max(0, left) / 25) / 10) * 10;
+
+function render() {
+  if (!S) return;
+  const me = S.roster[pid];
+  if (me) joining = false;
+  if (!me && S.phase !== "lobby") { editing = false; joining = false; if (lastKey !== "locked") { lastKey = "locked"; $("view").innerHTML = `<div class="big">Game in progress</div><p>Joining is locked while a game is being played. You can join when the next game starts.</p>`; } return; }
+  if (!me && name && photo && team >= 0 && team < S.teams.length && !editing && !joining) { joining = true; sendJoin(); setTimeout(() => (joining = false), 5000); }
+  const top = $("top");
+  if (me && !editing) {
+    const t = S.teams[me.t]; top.className = "top"; top.style.setProperty("--tc", t.color);
+    $("tname").textContent = `${me.n} · ${t.name}`; $("tscore").textContent = t.score + " pts";
+    $("change").classList.toggle("hidden", S.phase !== "lobby");
+  } else { top.className = "top none"; $("tname").textContent = "VKMI Who Am I? Reveal"; $("tscore").textContent = ""; $("change").classList.add("hidden"); }
+  if (editing || (!me && !joining)) { if (lastKey !== "join") { lastKey = "join"; joinForm(); } return; }
+  if (!me) return;
+
+  const mp = myPick[S.qid];
+  const key = JSON.stringify([S.phase, S.qid, S.count, mp, me.t, S.phase === "final" && S.teams.map((t) => t.score)]);
+  const tl = $("tleft"); if (tl) tl.innerHTML = `${S.left}s<small>${mp === undefined ? `worth ${ptsAt(S.left)} pts` : ""}</small>`;
+  if (key === lastKey) return;
+  lastKey = key;
+  const v = $("view");
+  if (S.phase === "lobby") {
+    v.innerHTML = `<div class="big">You're in!</div><p>Team <b style="color:${S.teams[me.t].color}">${esc(S.teams[me.t].name)}</b></p><p>Look at the TV. The game starts soon.</p><p>Tip: answer early for more points!</p>`;
+  } else if (S.phase === "ready") {
+    v.innerHTML = `<img src="../logo.png" alt="" style="height:60px"><div class="big">${S.count > 0 ? S.count : "Go!"}</div><p>Character ${S.qn + 1} of ${S.total}. Watch the TV!</p>`;
+  } else if (S.phase === "q") {
+    v.innerHTML = `<div class="timer" id="tleft">${S.left}s<small>${mp === undefined ? `worth ${ptsAt(S.left)} pts` : ""}</small></div>
+      <div class="picks ${mp === undefined ? "" : "locked"}">${S.choices.map((n, i) => `<button data-c="${i}" class="${mp === i ? "on" : ""}" style="--c:${CH_COLORS[i]}"><span>${CH_KEYS[i]}</span>${esc(n)}</button>`).join("")}</div>
+      <p>${mp === undefined ? "Who is it? Tap a name. One try only!" : "Locked in! Watch the picture on the TV…"}</p>`;
+    if (mp === undefined) v.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); if (myPick[S.qid] !== undefined || S.phase !== "q") return;
+      myPick[S.qid] = +b.dataset.c; send({ t: "pick", qid: S.qid, c: myPick[S.qid] }); vib(50); render();
+    }));
+  } else if (S.phase === "ans" && S.res) {
+    const R = S.res, c = WHO_CHARS.find((x) => x.id === R.cid), pts = R.pts[pid];
+    const right = pts > 0;
+    v.innerHTML = (mp === undefined ? `<div class="big">Too slow!</div>` : right ? `<div class="big good">You got it! +${pts}</div>` : `<div class="big bad">Not this time</div>`) +
+      (c ? `<div class="pic">${whoSVG(c)}</div>` : "") + `<h2>It's ${esc(S.choices[R.ans] || "")}</h2>` +
+      (R.fast && R.fast.pid === pid ? `<p class="good">⚡ You were the fastest!</p>` : "");
+    if (celebrated !== S.qid) { celebrated = S.qid; if (right) { FX.confetti(); vib([40, 40, 40]); } else { FX.sad(mp === undefined ? "Too slow!" : "Not quite!"); vib(200); } }
+  } else if (S.phase === "final") {
+    const r = S.teams.slice().sort((a, b) => b.score - a.score), mine = S.teams[me.t];
+    const won = r[0].score === mine.score && mine.score > 0;
+    if (celebrated !== "final" + S.qid) { celebrated = "final" + S.qid; won ? FX.confetti(5000, 220) : FX.sad("Next time!"); }
+    v.innerHTML = `<div class="big ${won ? "good" : ""}">${won ? "Your team won!" : "Game over"}</div><p>Team ${esc(mine.name)}: ${mine.score} points</p><p>You scored ${(S.pp && S.pp[pid]) || 0} points</p><p>Look at the TV for the rankings</p>`;
+  }
+}
+$("change").onclick = (e) => { e.preventDefault(); editing = true; lastKey = ""; render(); };
+if (room.length === 4) start(); else askRoom();
+}
+</script>
+</body>
+</html>
