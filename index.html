@@ -47,7 +47,9 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .mode h4{font-family:"Lilita One";font-weight:400;font-size:1.45em;margin:0 0 .3em;color:var(--gold)}
 .mode p{margin:0;font-size:.85em;color:var(--dim);font-weight:700}
 .mode.on{border-color:var(--gold);background:var(--bg3)}
-.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vw}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1.2vw;align-items:center}
+.midwheel{display:grid;justify-items:center;gap:.6vh;text-align:center}.midwheel .wheel.small{width:min(44vh,20vw)}
+.tcard{align-self:stretch}
 .tcard{background:var(--bg2);border-radius:20px;padding:.8em 1em;border-top:8px solid var(--c)}
 .tcard h5{margin:0 0 .3em;font:400 1.3em "Lilita One";color:var(--c)}
 .tcard ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}.tcard li b{color:var(--c);margin-right:.2em}
@@ -78,7 +80,9 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .clock small{font:900 1.6vh Nunito,sans-serif;color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
 #spin{align-content:center;justify-items:center;text-align:center;gap:2vh}
 .wheel{position:relative;aspect-ratio:2/1;overflow:hidden;margin:0 auto}
-.wheel.big{width:min(120vh,80vw)}.wheel.small{width:min(46vh,100%);margin:0}
+.wheel.big{width:min(100vh,58vw)}
+.spinrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:2vw;width:100%}
+.sideteam{text-align:center;font-family:"Lilita One";color:var(--c);font-size:clamp(36px,4vw,100px);line-height:1}.sideteam b{display:block;font-weight:400;font-size:.7em;color:var(--ink);margin-top:1vh}.wheel.small{width:min(46vh,100%);margin:0}
 .wheel svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;display:block;filter:drop-shadow(0 0 2vh #0008)}
 .wheel .ptr{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:2.2vh solid transparent;border-right:2.2vh solid transparent;border-top:4.4vh solid #fff;filter:drop-shadow(0 .4vh 0 #0007);z-index:2}
 .wheel.small .ptr{border-left-width:1.2vh;border-right-width:1.2vh;border-top-width:2.4vh}
@@ -151,8 +155,6 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
         <div>2. Type the code <b class="codebig" id="code">····</b></div></div>
     </div>
     <div class="side">
-      <h3>The wheel picks every question</h3>
-      <div class="wheel small" id="lobbywheel"></div>
       <h3>Teams <span class="hint" id="pcount"></span></h3>
       <div class="teams" id="teams"></div>
       <div class="startrow">
@@ -167,7 +169,7 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
 
   <section id="spin" class="hidden">
     <div class="kicker" id="spinlabel">Spinning for question 1…</div>
-    <div class="wheel big" id="bigwheel"></div>
+    <div class="spinrow"><div class="sideteam" id="sideL"></div><div class="wheel big" id="bigwheel"></div><div class="sideteam" id="sideR"></div></div>
     <div class="spinres" id="spinres"></div>
   </section>
 
@@ -577,6 +579,7 @@ function renderSpin() {
   const w = $("bigwheel");
   if (!w.firstChild) w.innerHTML = wheelSVG();
   $("spinlabel").textContent = `Spinning for question ${S.qn + 1}…`;
+  [["sideL", 0], ["sideR", 1]].forEach(([id, i]) => { const t = S.teams[i], el = $(id); el.style.setProperty("--c", t.color); el.innerHTML = `${esc(t.name)}<b>${t.score} pts</b>`; });
   const g = w.querySelector(".rot");
   if (spunFor !== S.spin.id) {
     spunFor = S.spin.id;
@@ -592,7 +595,6 @@ function renderSpin() {
   if (S.spin.done && !$("spinres").textContent) { $("spinres").textContent = KIND_NAME[S.spin.kind] + "!"; $("spinres").classList.add("pop"); SFX.open(); }
 }
 function renderLobby() {
-  if (!$("lobbywheel").firstChild) $("lobbywheel").innerHTML = wheelSVG();
   $("len").innerHTML = LENGTHS.map((n) => `<button class="${S.total === n ? "on" : ""}" data-len="${n}">${n} Qs</button>`).join("");
   $("turns").innerHTML = S.turns ? "<b>Take turns: ON</b> · 1 vs 1 in sign-up order (key T)" : "<b>Take turns: OFF</b> · whole team can buzz (key T)";
   $("turns").classList.toggle("on", S.turns);
@@ -603,10 +605,11 @@ function renderTeams() {
   const now = Date.now();
   const n = Object.keys(S.roster).length;
   $("pcount").textContent = n ? `${n} player${n > 1 ? "s" : ""} joined` : "waiting for players…";
-  $("teams").innerHTML = S.teams.map((t) => {
+  const cards = S.teams.map((t) => {
     const ps = Object.entries(S.roster).filter(([, p]) => p.t === t.id);
     return `<div class="tcard" style="--c:${t.color}"><h5>${t.name}</h5>${ps.length ? `<ol>${ps.sort((a, b) => a[1].o - b[1].o).map(([pid, p], i) => `<li class="${seen[pid] && now - seen[pid] < 30000 ? "" : "away"}"><b>${i + 1}</b>${av(pid)} ${esc(p.n)}</li>`).join("")}</ol>` : `<div class="empty">No one yet</div>`}</div>`;
-  }).join("");
+  });
+  $("teams").innerHTML = `${cards[0]}<div class="midwheel"><div class="wheel small">${wheelSVG()}</div><div class="hint">The wheel picks every question</div></div>${cards[1]}`;
 }
 function renderStage() {
   $("question").textContent = S.q;
