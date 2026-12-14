@@ -9,7 +9,10 @@
 <link rel="stylesheet" href="style.css">
 <style>
 body{height:100vh;display:grid;grid-template-rows:auto 1fr auto;font-size:clamp(16px,1.25vw,30px)}
-header{display:flex;align-items:center;gap:1.2em;padding:1.1vh 2.2vw}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1.2em;padding:1.1vh 2.2vw}
+.crown{height:11vh;max-height:120px;filter:drop-shadow(0 .4vh 0 #0006)}
+header .right{display:flex;gap:.6em;align-items:center;justify-content:flex-end;flex-wrap:nowrap;font-size:.9em}
+header .right .pill,header .right button{white-space:nowrap}
 .logo{font-size:2.1em;color:var(--gold);text-shadow:0 .08em 0 #0006}
 .logo small{display:block;font:800 .38em Nunito,sans-serif;color:var(--dim);letter-spacing:.04em}
 .spacer{flex:1}
@@ -23,7 +26,19 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 #lobby{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3vw;align-items:center}
 .joinbox{background:var(--bg2);border-radius:28px;padding:3vh 2.4vw;text-align:center;box-shadow:0 20px 60px #0005}
 .joinbox h2{font-size:2.6em;color:var(--gold)}
-#qr{background:#fff;border-radius:22px;padding:14px;width:min(44vh,30vw);aspect-ratio:1;margin:2.2vh auto}
+.noscan{background:#0003;border-radius:18px;padding:1.2vh 1vw;text-align:left;display:grid;gap:.4em;font-size:1.05em}
+.ns-h{font-family:"Lilita One";color:var(--gold);font-size:1.3em}
+.noscan .url{color:var(--ink);word-break:break-all}.codebig{font-family:"Lilita One";font-weight:400;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
+.av{display:inline-grid;place-items:center;width:var(--s,1.6em);height:var(--s,1.6em);border-radius:50%;overflow:hidden;background:var(--c,#555);color:#1b1640;font-family:"Lilita One";border:.12em solid var(--c,#fff);vertical-align:middle;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.tcard li{display:inline-flex;align-items:center;gap:.4em}
+.duel{display:flex;justify-content:center;align-items:center;gap:3vw}
+.duel .p{display:grid;justify-items:center;gap:.6vh;font-family:"Lilita One";font-size:1.5em}
+.duel .p small{font:900 .55em Nunito,sans-serif;opacity:.9}
+.duel .vsx{font-family:"Lilita One";font-size:2em;color:var(--dim)}
+.duel .p.dim{opacity:.35}
+.banner .av{margin-right:.3em}
+#qr{background:#fff;border-radius:22px;padding:14px;width:min(38vh,28vw);aspect-ratio:1;margin:2.2vh auto}
 .url{font-size:1.15em;color:var(--dim);word-break:break-all}
 .code{font-size:1.6em}.code b{font-family:"Lilita One";color:var(--gold);font-size:1.6em;letter-spacing:.12em}
 .side h3{font-size:1.6em;margin:2.2vh 0 1.2vh}
@@ -100,12 +115,14 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
 <body>
 <header>
   <div class="logo">VKMI Bible Buzzer Blitz<small>Phones are the controllers</small></div>
-  <div class="spacer"></div>
+  <img class="crown" src="logo.png" alt="VKMI crown">
+  <div class="right">
   <div class="pill" id="round"></div>
   <div class="pill">Code <b id="hcode">····</b></div>
   <div class="pill" id="net">Connecting…</div>
   <div id="miniqr" class="hidden"></div>
   <button class="ghost" id="fs" style="background:var(--bg2);color:var(--ink)">Full screen</button>
+  </div>
 </header>
 
 <main>
@@ -113,8 +130,9 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
     <div class="joinbox">
       <h2>Scan to play</h2>
       <div id="qr"></div>
-      <div class="code">or open the link below and type code <b id="code">····</b></div>
-      <div class="url" id="url"></div>
+      <div class="noscan"><div class="ns-h">Phone can't scan?</div>
+        <div>1. Open <b class="url" id="url"></b></div>
+        <div>2. Type the code <b class="codebig" id="code">····</b></div></div>
     </div>
     <div class="side">
       <h3>Pick a game</h3>
@@ -161,7 +179,7 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const TEAMS = [
-  { id: 0, name: "Lions", color: "#ffc845" },
+  { id: 0, name: "Lions", color: "#ff6fb5" },
   { id: 1, name: "Doves", color: "#5ec8ff" },
 ];
 const MODES = [
@@ -174,6 +192,7 @@ const FOF_SECONDS = 15;
 const SAVE_KEY = "bb_host_v3";
 
 // ---------- state ----------
+let photos = {}; try { photos = JSON.parse(localStorage.getItem("bb_photos") || "{}"); } catch (e) {}
 let S, openAt = 0, votes = {}, deck = { buzz: [], fof: [] }, client = null, openTimer = null, fofTimer = null;
 const seen = {}; // pid -> last heard (ms)
 
@@ -238,7 +257,7 @@ function setNet(txt, cls) { const n = $("net"); n.textContent = txt; n.className
 async function connect() {
   setNet("Connecting…");
   const res = await BBNet.hostConnect(S.room, {
-    onMessage: (topic, m) => onPlayer(m),
+    onMessage: (topic, m) => (topic.includes("/photo/") ? onPhoto(m) : onPlayer(m)),
     onStatus: (st) => {
       if (st === "online") { setNet("● Online", "ok"); if (client) push(); }
       else if (st === "reconnecting" || st === "offline") setNet("Reconnecting…", "bad");
@@ -279,6 +298,19 @@ function drawQR() {
 
 // ---------- players ----------
 function cleanName(n) { return Array.from(String(n || "")).filter((ch) => { const c = ch.codePointAt(0); return c > 31 && !(c >= 127 && c <= 159) && !(c >= 0x200b && c <= 0x200f) && !(c >= 0x2028 && c <= 0x202e); }).join("").trim().slice(0, 16); }
+function onPhoto(m) {
+  if (typeof m.pid !== "string" || !/^[a-z0-9]{6,20}$/.test(m.pid)) return;
+  if (typeof m.img !== "string" || !m.img.startsWith("data:image/jpeg;base64,") || m.img.length > 60000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.img)) return;
+  photos[m.pid] = m.img;
+  try { localStorage.setItem("bb_photos", JSON.stringify(photos)); } catch (e) {}
+  render();
+}
+// A player's face (or first letter if no selfie yet).
+function av(pid, size) {
+  const p = S.roster[pid]; const c = p ? teamColor(p.t) : "#888";
+  const inner = photos[pid] ? `<img src="${photos[pid]}" alt="">` : esc(p ? p.n.slice(0, 1).toUpperCase() : "?");
+  return `<span class="av" style="--c:${c};--s:${size || "1.6em"}">${inner}</span>`;
+}
 function onPlayer(m) {
   const pid = typeof m.pid === "string" && /^[a-z0-9]{6,20}$/.test(m.pid) ? m.pid : null;
   if (!pid) return;
@@ -289,6 +321,7 @@ function onPlayer(m) {
     if (!name || !(team >= 0 && team < TEAMS.length)) return;
     const prev = S.roster[pid];
     if (!prev && Object.keys(S.roster).length >= 60) return;
+    if (S.phase !== "lobby" && (!prev || prev.t !== team)) return; // joining is locked once the game starts
     if (!prev || prev.n !== name || prev.t !== team) { S.roster[pid] = { n: name, t: team, o: prev && prev.t === team ? prev.o : ++S.seq }; push(); }
     else if (isNew) render();
     return;
@@ -390,10 +423,15 @@ function judge(ok) {
     B.result = "right"; B.revealed = true; B.open = false;
     SFX.right(); bump(B.wteam);
   } else {
-    B.out.push(B.wteam); B.result = "wrong"; B.lastWrong = B.wname; B.winner = null; B.wteam = null;
+    B.out.push(B.wteam); B.result = "wrong"; B.lastWrong = B.wname; B.winner = null; B.wteam = null; B.passed = false;
     SFX.wrong();
     const left = activeTeams().filter((t) => !B.out.includes(t));
+    const other = B.up && left.length ? B.up[left[0]] : null;
     if (!left.length) { B.revealed = true; }
+    else if (other && S.roster[other]) { // 1 vs 1: the other player gets to answer straight away
+      clearTimeout(openTimer);
+      B.open = false; B.pending = false; B.winner = other; B.wteam = S.roster[other].t; B.wname = S.roster[other].n; B.passed = true;
+    }
     else { B.open = false; B.pending = true; clearTimeout(openTimer); openTimer = setTimeout(openBuzzers, 1500); }
   }
   push();
@@ -457,7 +495,7 @@ function render() {
   $("code").textContent = S.room; $("hcode").textContent = S.room;
   ["lobby", "stage", "final"].forEach((id) => $(id).classList.add("hidden"));
   const inGame = S.phase === "buzz" || S.phase === "fof";
-  $("miniqr").classList.toggle("hidden", S.phase === "lobby");
+  $("miniqr").classList.add("hidden");
   $("round").textContent = inGame ? `Question ${S.qn} of ${S.total}` : S.phase === "final" ? "Game over" : "Lobby";
   if (S.phase === "lobby") { $("lobby").classList.remove("hidden"); renderLobby(); }
   else if (inGame) { $("stage").classList.remove("hidden"); renderStage(); }
@@ -478,7 +516,7 @@ function renderTeams() {
   $("pcount").textContent = n ? `${n} player${n > 1 ? "s" : ""} joined` : "waiting for players…";
   $("teams").innerHTML = S.teams.map((t) => {
     const ps = Object.entries(S.roster).filter(([, p]) => p.t === t.id);
-    return `<div class="tcard" style="--c:${t.color}"><h5>${t.name}</h5>${ps.length ? `<ol>${ps.sort((a, b) => a[1].o - b[1].o).map(([pid, p], i) => `<li class="${seen[pid] && now - seen[pid] < 30000 ? "" : "away"}"><b>${i + 1}</b> ${esc(p.n)}</li>`).join("")}</ol>` : `<div class="empty">No one yet</div>`}</div>`;
+    return `<div class="tcard" style="--c:${t.color}"><h5>${t.name}</h5>${ps.length ? `<ol>${ps.sort((a, b) => a[1].o - b[1].o).map(([pid, p], i) => `<li class="${seen[pid] && now - seen[pid] < 30000 ? "" : "away"}"><b>${i + 1}</b>${av(pid)} ${esc(p.n)}</li>`).join("")}</ol>` : `<div class="empty">No one yet</div>`}</div>`;
   }).join("");
 }
 function renderStage() {
@@ -489,14 +527,16 @@ function renderStage() {
     const pn = (pid) => (S.roster[pid] ? S.roster[pid].n : "?");
     let h = "";
     if (B.up) {
-      $("kicker").innerHTML = `<span class="vs">${Object.entries(B.up).map(([t, pid]) => `<span style="color:${teamColor(t)}">${esc(teamName(t))}: <b>${esc(pn(pid))}</b></span>`).join('<i>vs</i>')}</span>` +
+      $("kicker").innerHTML = `<div class="duel">${Object.entries(B.up).map(([t, pid]) => `<div class="p ${B.out.includes(+t) ? "dim" : ""}" style="color:${teamColor(t)}">${av(pid, "11vh")}<span>${esc(pn(pid))}</span><small>Team ${esc(teamName(t))}</small></div>`).join('<div class="vsx">VS</div>')}</div>` +
         (B.next ? `<div class="nextup">Next up: ${Object.entries(B.next).map(([t, pid]) => esc(pn(pid))).join(" vs ")}</div>` : "");
     } else $("kicker").textContent = "Buzzer Blitz · first team to buzz answers out loud";
     if (B.revealed) {
-      if (B.result === "right") h = `<div><div class="banner team" style="--c:${teamColor(B.wteam)}">${esc(teamName(B.wteam))} got it! +100<small>${esc(B.wname || "")}</small></div><div class="answer" style="margin-top:2vh">${esc(B.a)}<small>${esc(B.ref)}</small></div></div>`;
+      if (B.result === "right") h = `<div><div class="banner team" style="--c:${teamColor(B.wteam)}">${av(B.winner, "1.2em")}${esc(B.wname || "")} got it! +100<small>Team ${esc(teamName(B.wteam))}</small></div><div class="answer" style="margin-top:2vh">${esc(B.a)}<small>${esc(B.ref)}</small></div></div>`;
       else h = `<div class="answer">Answer: ${esc(B.a)}<small>${esc(B.ref)}</small></div>`;
     } else if (B.winner) {
-      h = `<div class="banner team" style="--c:${teamColor(B.wteam)}">${esc(B.wname)} buzzed first!<small>Team ${esc(teamName(B.wteam))} · answer out loud</small></div>`;
+      h = B.passed
+        ? `<div class="banner team" style="--c:${teamColor(B.wteam)}">${av(B.winner, "1.2em")}${esc(B.wname)}, your turn!<small>${esc(B.lastWrong || "")} was wrong · Team ${esc(teamName(B.wteam))} answers now</small></div>`
+        : `<div class="banner team" style="--c:${teamColor(B.wteam)}">${av(B.winner, "1.2em")}${esc(B.wname)} buzzed first!<small>Team ${esc(teamName(B.wteam))} · answer out loud</small></div>`;
     } else if (B.open) {
       h = `<div class="banner open">BUZZERS OPEN!</div>`;
     } else {

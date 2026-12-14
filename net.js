@@ -53,6 +53,7 @@
     params,
     topicState: (room) => NS + room + "/state",
     topicPlayers: (room) => NS + room + "/p",
+    topicPhoto: (room, pid) => NS + room + "/photo/" + pid,
     brokerFromUrl,
     // Host: try brokers in order until one answers. Returns {client, url, index}.
     async hostConnect(room, handlers) {
@@ -60,7 +61,7 @@
       const list = custom ? [custom] : BROKERS;
       for (let i = 0; i < list.length; i++) {
         handlers.onStatus && handlers.onStatus("connecting", list[i]);
-        const c = await open(list[i], { subs: [NS + room + "/p"], ...handlers, timeout: 7000 });
+        const c = await open(list[i], { subs: [NS + room + "/p", NS + room + "/photo/+"], ...handlers, timeout: 7000 });
         if (c) return { client: c, url: list[i], index: custom ? -1 : i };
       }
       return null;

@@ -40,6 +40,8 @@ input:focus{outline:none;border-color:var(--gold)}
 .stmt{color:var(--ink);font-size:19px;font-weight:800}
 .big{font-family:"Lilita One";font-size:44px;line-height:1.05}
 .good{color:var(--leaf)}.bad{color:var(--coral)}
+.selfie{width:132px;height:132px;border-radius:50%;background:var(--bg2);border:4px dashed var(--gold);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--gold);font-weight:900;font-size:15px;line-height:1.2}
+.selfie img{width:100%;height:100%;object-fit:cover}.selfie.need{border-color:var(--coral);color:var(--coral)}
 .net{font-size:13px;color:var(--dim);padding:6px;text-align:center}
 </style>
 </head>
@@ -89,27 +91,52 @@ async function start() {
   setTimeout(() => { if (!S) $("view").innerHTML = `<h2>Waiting for the TV…</h2><p>Make sure the code <b>${esc(room)}</b> matches the TV screen.</p>`; }, 5000);
   setInterval(() => { if (S && S.roster[pid]) send({ t: "hi" }); else if (S) ensureJoined(); }, 8000);
 }
+let photo = store.get("bb_photo", "");
+function sendJoin() {
+  if (photo && client && client.connected) client.publish(BBNet.topicPhoto(room, pid), JSON.stringify({ pid, img: photo }), { qos: 1, retain: true });
+  send({ t: "join", name, team });
+}
 function ensureJoined() {
-  if (S && !S.roster[pid] && name && team >= 0 && team < S.teams.length && !editing) send({ t: "join", name, team });
+  if (S && !S.roster[pid] && S.phase === "lobby" && name && team >= 0 && team < S.teams.length && !editing) sendJoin();
+}
+// Shrink a selfie to a small square JPEG (about 5 KB).
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const s = Math.min(im.naturalWidth, im.naturalHeight), c = document.createElement("canvas");
+      c.width = c.height = 160;
+      c.getContext("2d").drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 160, 160);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.72));
+    };
+    im.onerror = rej; im.src = url;
+  });
 }
 
 // ----- screens -----
 function joinForm() {
   const teams = S.teams;
   let pick = team >= 0 && team < teams.length ? team : -1;
-  $("view").innerHTML = `<h1>Who's playing?</h1>
+  $("view").innerHTML = `<img src="logo.png" alt="" style="height:54px"><h1>Who's playing?</h1>
+    <label class="selfie" id="selfie">${photo ? `<img src="${photo}" alt="">` : "<span>Tap to take<br>a selfie</span>"}
+      <input type="file" id="cam" accept="image/*" capture="user" hidden></label>
     <input id="nm" maxlength="16" placeholder="Your name" value="${esc(name)}" autocomplete="off">
     <p>Pick your team</p>
     <div class="teampick">${teams.map((t) => `<button data-t="${t.id}" style="--c:${t.color}" class="${pick === t.id ? "on" : ""}">${esc(t.name)}</button>`).join("")}</div>
     <button class="go" id="jgo">I'm in!</button>`;
+  $("cam").onchange = async (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { photo = await shrink(f); store.set("bb_photo", photo); $("selfie").querySelector("span, img").outerHTML = `<img src="${photo}" alt="">`; } catch (err) {}
+  };
   document.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { pick = +b.dataset.t; document.querySelectorAll("[data-t]").forEach((x) => x.classList.toggle("on", x === b)); }));
   $("jgo").onclick = () => {
     const n = $("nm").value.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 16);
+    if (!photo) { $("selfie").animate([{ transform: "scale(1.08)" }, { transform: "none" }], 400); $("selfie").classList.add("need"); return; }
     if (!n) { $("nm").focus(); return; }
     if (pick < 0) { document.querySelector(".teampick").animate([{ transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "none" }], 300); return; }
     name = n; team = pick; store.set("bb_name", name); store.set("bb_team", String(team));
     editing = false; joining = true; lastKey = "";
-    send({ t: "join", name, team });
+    sendJoin();
     $("view").innerHTML = `<h2>Joining…</h2>`;
     setTimeout(() => { if (S && !S.roster[pid]) { joining = false; render(); } }, 6000);
   };
@@ -119,7 +146,8 @@ function render() {
   if (!S) return;
   const me = S.roster[pid];
   if (me) joining = false;
-  if (!me && name && team >= 0 && team < S.teams.length && !editing && !joining) { joining = true; send({ t: "join", name, team }); setTimeout(() => (joining = false), 5000); }
+  if (!me && S.phase !== "lobby") { editing = false; joining = false; if (lastKey !== "locked") { lastKey = "locked"; $("view").innerHTML = `<div class="big">Game in progress</div><p>Joining is locked while a game is being played. You can join when the next game starts.</p>`; } return; }
+  if (!me && name && photo && team >= 0 && team < S.teams.length && !editing && !joining) { joining = true; sendJoin(); setTimeout(() => (joining = false), 5000); }
   // header
   const top = $("top");
   if (me && !editing) {
@@ -134,7 +162,7 @@ function render() {
 
   // Only rebuild the screen when something that matters changed (keeps taps responsive).
   const B = S.buzz, F = S.fof;
-  const key = JSON.stringify([S.phase, S.qid, me.t, B && [B.open, B.pending, B.winner, B.out, B.revealed, B.result, B.up], F && [F.open, F.revealed, myVote[S.qid]], S.phase === "final" && S.teams.map((t) => t.score)]);
+  const key = JSON.stringify([S.phase, S.qid, me.t, B && [B.open, B.pending, B.winner, B.passed, B.out, B.revealed, B.result, B.up], F && [F.open, F.revealed, myVote[S.qid]], S.phase === "final" && S.teams.map((t) => t.score)]);
   if (key === lastKey) { if (F && F.open) { const l = $("left"); if (l) l.textContent = F.left + "s"; } return; }
   lastKey = key;
   const v = $("view");
@@ -148,7 +176,7 @@ function render() {
         ? (B.wteam === me.t ? `<div class="big good">+100 for your team!</div>` : `<div class="big">${esc(S.teams[B.wteam].name)} got it</div>`) + `<p>Answer: ${esc(B.a)}</p>`
         : `<div class="big">Answer</div><p style="font-size:22px;color:var(--ink)">${esc(B.a)}</p>`;
     } else if (B.winner) {
-      if (B.winner === pid) { v.innerHTML = `<div class="big good">You're first!</div><h2>Say your answer out loud</h2>`; }
+      if (B.winner === pid) { v.innerHTML = `<div class="big good">${B.passed ? "Your turn!" : "You're first!"}</div><h2>Say your answer out loud</h2>`; vib(150); }
       else if (B.wteam === me.t) v.innerHTML = `<div class="big good">${esc(B.wname)} buzzed!</div><p>Your teammate is answering</p>`;
       else v.innerHTML = `<div class="big">${esc(S.teams[B.wteam].name)} buzzed first</div><p>Listen… if they're wrong, you may get a chance!</p>`;
     } else if (B.up && !Object.values(B.up).includes(pid)) {
