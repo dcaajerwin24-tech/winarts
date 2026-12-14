@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bible Buzzer Blitz – TV screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{height:100vh;display:grid;grid-template-rows:auto 1fr auto;font-size:clamp(16px,1.25vw,30px)}
+header{display:flex;align-items:center;gap:1.2em;padding:1.1vh 2.2vw}
+.logo{font-size:2.1em;color:var(--gold);text-shadow:0 .08em 0 #0006}
+.logo small{display:block;font:800 .38em Nunito,sans-serif;color:var(--dim);letter-spacing:.04em}
+.spacer{flex:1}
+.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:900;font-size:1.05em;white-space:nowrap}
+.pill b{color:var(--gold)}
+#net.ok{color:var(--leaf)}#net.bad{color:var(--coral)}
+#miniqr{background:#fff;border-radius:10px;padding:5px;width:7.5vh;height:7.5vh}
+#miniqr img,#qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+main{padding:0 2.2vw;display:grid;min-height:0}
+/* lobby */
+#lobby{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3vw;align-items:center}
+.joinbox{background:var(--bg2);border-radius:28px;padding:3vh 2.4vw;text-align:center;box-shadow:0 20px 60px #0005}
+.joinbox h2{font-size:2.6em;color:var(--gold)}
+#qr{background:#fff;border-radius:22px;padding:14px;width:min(44vh,30vw);aspect-ratio:1;margin:2.2vh auto}
+.url{font-size:1.15em;color:var(--dim);word-break:break-all}
+.code{font-size:1.6em}.code b{font-family:"Lilita One";color:var(--gold);font-size:1.6em;letter-spacing:.12em}
+.side h3{font-size:1.6em;margin:2.2vh 0 1.2vh}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw}
+.mode{background:var(--bg2);color:var(--ink);text-align:left;padding:1.1em;border:4px solid transparent;border-radius:22px}
+.mode h4{font-family:"Lilita One";font-weight:400;font-size:1.45em;margin:0 0 .3em;color:var(--gold)}
+.mode p{margin:0;font-size:.85em;color:var(--dim);font-weight:700}
+.mode.on{border-color:var(--gold);background:var(--bg3)}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vw}
+.tcard{background:var(--bg2);border-radius:20px;padding:.8em 1em;border-top:8px solid var(--c)}
+.tcard h5{margin:0 0 .3em;font:400 1.3em "Lilita One";color:var(--c)}
+.tcard ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}
+.tcard li{background:#0003;border-radius:99px;padding:.15em .7em;font-size:.95em}
+.tcard li.away{opacity:.4}
+.tcard .empty{color:var(--dim);font-size:.85em}
+.startrow{display:flex;gap:1vw;align-items:center;margin-top:2.6vh;flex-wrap:wrap}
+.startrow button.big{font-size:1.5em;padding:.55em 1.6em}
+.len button{background:var(--bg2);color:var(--ink);padding:.45em .9em}
+.len button.on{background:var(--bg3);outline:3px solid var(--gold)}
+.hint{color:var(--dim);font-size:.85em}
+/* stage */
+#stage{grid-template-rows:auto auto auto;align-content:center;text-align:center;gap:3.5vh;padding-bottom:3vh}
+.kicker{font-family:"Lilita One";font-size:1.5em;color:var(--sky);letter-spacing:.02em}
+.question{font-family:"Lilita One";font-size:clamp(34px,4.3vw,110px);line-height:1.12;max-width:85vw;margin:0 auto;text-wrap:balance}
+.status{min-height:26vh;display:grid;place-items:start center}
+.banner{font-family:"Lilita One";font-size:clamp(30px,3.6vw,96px);padding:.35em 1em;border-radius:28px;display:inline-block;animation:pop .35s ease-out}
+.banner.wait{background:var(--bg2);color:var(--dim);font-size:clamp(24px,2.4vw,60px)}
+.banner.open{background:var(--coral);color:#fff;animation:pulse 1s infinite}
+.banner.team{background:var(--c);color:#1b1640}
+.banner small{display:block;font:900 .4em Nunito,sans-serif;opacity:.85}
+.answer{font-size:clamp(28px,3vw,80px);font-family:"Lilita One";color:var(--leaf)}
+.answer small{display:block;font:800 .45em Nunito,sans-serif;color:var(--dim);margin-top:.3em}
+.answer.no{color:var(--coral)}
+.outlist{margin-top:1vh;color:var(--dim);font-size:1em}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+/* fact or fake */
+.tally{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2vw;width:min(1100px,80vw);margin:0 auto}
+.tbox{border-radius:26px;padding:2vh 1vw;min-height:22vh;display:grid;place-items:center;font-family:"Lilita One";font-size:clamp(30px,3vw,80px);background:var(--bg2);position:relative;overflow:hidden}
+.tbox .fill{position:absolute;left:0;bottom:0;right:0;height:0;transition:height .5s}
+.tbox span{position:relative}
+.tbox.tr .fill{background:#2f9e5a}.tbox.fk .fill{background:#c2413a}
+.tbox.win{outline:8px solid var(--gold)}
+.tbox.lose{opacity:.35}
+.timer{font-family:"Lilita One";font-size:clamp(28px,2.6vw,70px);color:var(--gold)}
+.votes{color:var(--dim);font-size:1.2em;margin-top:1vh}
+.results{display:flex;justify-content:center;gap:1vw;flex-wrap:wrap;margin-top:1.4vh}
+.results .r{background:var(--bg2);border-left:8px solid var(--c);border-radius:14px;padding:.3em .9em;font-size:1.05em}
+/* final */
+#final{place-items:center;text-align:center}
+#final h2{font-size:clamp(48px,6vw,150px);color:var(--gold)}
+#final .podium{display:flex;gap:2vw;justify-content:center;align-items:flex-end;margin:4vh 0}
+.pod{background:var(--c);color:#1b1640;border-radius:24px 24px 0 0;width:16vw;padding:1.2em .5em;font-family:"Lilita One";font-size:1.6em}
+.pod b{display:block;font-size:1.6em}
+/* footer */
+footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wrap:wrap}
+.scores{display:flex;gap:1vw;flex:1;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:.6em;background:var(--bg2);border-radius:18px;padding:.35em 1em .35em .45em;font-size:1.3em}
+.score i{width:1.3em;height:1.3em;border-radius:50%;background:var(--c)}
+.score b{font-family:"Lilita One";font-weight:400;font-size:1.25em;color:var(--c)}
+.score.bump{animation:pop .5s}
+.controls{display:flex;gap:.5vw;flex-wrap:wrap}
+.controls button{font-size:.95em;padding:.5em .9em}
+.controls .ok{background:var(--leaf)}.controls .no{background:var(--coral);color:#fff}
+.controls .ghost{background:var(--bg2);color:var(--ink)}
+.controls kbd{font:900 .75em Nunito;opacity:.65;margin-left:.3em}
+#err{position:fixed;inset:auto 2vw 2vh auto;background:var(--coral);color:#fff;padding:1em 1.4em;border-radius:16px;max-width:40vw}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Bible Buzzer Blitz<small>Phones are the controllers</small></div>
+  <div class="spacer"></div>
+  <div class="pill" id="round"></div>
+  <div class="pill">Code <b id="hcode">····</b></div>
+  <div class="pill" id="net">Connecting…</div>
+  <div id="miniqr" class="hidden"></div>
+  <button class="ghost" id="fs" style="background:var(--bg2);color:var(--ink)">Full screen</button>
+</header>
+
+<main>
+  <section id="lobby" style="display:grid">
+    <div class="joinbox">
+      <h2>Scan to play</h2>
+      <div id="qr"></div>
+      <div class="code">or open the link below and type code <b id="code">····</b></div>
+      <div class="url" id="url"></div>
+    </div>
+    <div class="side">
+      <h3>Pick a game</h3>
+      <div class="modes" id="modes"></div>
+      <h3>Teams <span class="hint" id="pcount"></span></h3>
+      <div class="teams" id="teams"></div>
+      <div class="startrow">
+        <button class="big" id="start">Start game</button>
+        <span class="len" id="len"></span>
+        <span class="hint">Press Space for the next step during the game</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="stage" class="hidden">
+    <div class="kicker" id="kicker"></div>
+    <div class="question" id="question"></div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section id="final" class="hidden">
+    <div>
+      <h2 id="fwin"></h2>
+      <div class="podium" id="podium"></div>
+      <button class="big" id="again" style="font-size:1.6em">Play again</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="scores" id="scores"></div>
+  <div class="controls" id="controls"></div>
+</footer>
+<div id="err" class="hidden"></div>
+
+<script src="vendor/mqtt.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="data.js"></script>
+<script src="net.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const TEAMS = [
+  { id: 0, name: "Lions", color: "#ffc845" },
+  { id: 1, name: "Doves", color: "#5ec8ff" },
+  { id: 2, name: "Olives", color: "#7bd88f" },
+  { id: 3, name: "Flames", color: "#ff6b5b" },
+];
+const MODES = [
+  { id: "buzz", name: "Buzzer Blitz", text: "Fastest team to buzz answers out loud. You judge right or wrong." },
+  { id: "fof", name: "Fact or Fake", text: "Everyone votes True or False on their phone. Teams score for every right vote." },
+  { id: "mix", name: "Mix it up", text: "Takes turns: one buzzer question, then one Fact or Fake." },
+];
+const LENGTHS = [5, 10, 15, 20];
+const FOF_SECONDS = 15;
+const SAVE_KEY = "bb_host_v1";
+
+// ---------- state ----------
+let S, votes = {}, deck = { buzz: [], fof: [] }, client = null, openTimer = null, fofTimer = null;
+const seen = {}; // pid -> last heard (ms)
+
+function newRoom() {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  let r = ""; for (let i = 0; i < 4; i++) r += A[Math.floor(Math.random() * A.length)];
+  return r;
+}
+function freshState(room) {
+  return { v: 1, room, phase: "lobby", mode: "buzz", total: 10, qn: 0, qid: "", kind: "", q: "",
+    teams: TEAMS.map((t) => ({ ...t, score: 0 })), roster: {}, buzz: null, fof: null, saved: Date.now() };
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+  if (saved && saved.v === 1 && Date.now() - saved.saved < 8 * 3600e3) S = saved;
+} catch (e) {}
+if (!S) S = freshState(newRoom());
+if (S.phase === "fof" && S.fof && !S.fof.revealed) { S.fof.revealed = true; } // timer lost on reload: show answer
+if (S.phase === "buzz" && S.buzz) { S.buzz.open = false; S.buzz.pending = false; }
+const P = BBNet.params;
+if (P.get("room") && /^[A-Z]{4}$/.test(P.get("room"))) { if (S.room !== P.get("room")) S = freshState(P.get("room")); }
+
+// ---------- sound ----------
+let ac = null;
+function tone(freqs, dur = 0.18, type = "square", vol = 0.12) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
+    let t = ac.currentTime;
+    for (const f of freqs) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur); t += dur * 0.85;
+    }
+  } catch (e) {}
+}
+const SFX = {
+  buzz: () => tone([220, 220], 0.25, "sawtooth", 0.18),
+  right: () => tone([523, 659, 784, 1046], 0.13, "triangle", 0.2),
+  wrong: () => tone([200, 140], 0.3, "sawtooth", 0.14),
+  open: () => tone([880], 0.12, "sine", 0.15),
+  tick: () => tone([1200], 0.04, "sine", 0.06),
+  win: () => tone([523, 659, 784, 1046, 784, 1046], 0.16, "triangle", 0.2),
+};
+document.addEventListener("pointerdown", () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} }, { once: true });
+
+// ---------- network ----------
+let pushQueued = false;
+function push() {
+  S.saved = Date.now();
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {}
+  render();
+  if (pushQueued) return;
+  pushQueued = true;
+  setTimeout(() => {
+    pushQueued = false;
+    if (client && client.connected) client.publish(BBNet.topicState(S.room), JSON.stringify(S), { qos: 1, retain: true });
+  }, 40);
+}
+function setNet(txt, cls) { const n = $("net"); n.textContent = txt; n.className = "pill " + (cls || ""); }
+
+async function connect() {
+  setNet("Connecting…");
+  const res = await BBNet.hostConnect(S.room, {
+    onMessage: (topic, m) => onPlayer(m),
+    onStatus: (st) => {
+      if (st === "online") { setNet("● Online", "ok"); if (client) push(); }
+      else if (st === "reconnecting" || st === "offline") setNet("Reconnecting…", "bad");
+    },
+  });
+  if (!res) {
+    setNet("Offline", "bad");
+    showErr("Can't reach the game server. Check the laptop's internet connection, then reload this page.");
+    return;
+  }
+  client = res.client;
+  S.broker = res.index;
+  setNet("● Online", "ok");
+  drawQR();
+  push();
+}
+function showErr(msg) { const e = $("err"); e.textContent = msg; e.classList.remove("hidden"); }
+
+function joinUrl() {
+  const u = new URL("play.html", location.href);
+  u.search = "";
+  u.searchParams.set("r", S.room);
+  if (S.broker >= 0) u.searchParams.set("b", S.broker);
+  else if (P.get("broker")) u.searchParams.set("broker", P.get("broker"));
+  return u.toString();
+}
+function qrImg(text, cell) {
+  const q = qrcode(0, "M"); q.addData(text); q.make();
+  return q.createImgTag(cell, 0);
+}
+function drawQR() {
+  const url = joinUrl();
+  $("qr").innerHTML = qrImg(url, 10);
+  $("miniqr").innerHTML = qrImg(url, 4);
+  const short = new URL("play.html", location.href);
+  $("url").textContent = short.host + short.pathname;
+}
+
+// ---------- players ----------
+function cleanName(n) { return Array.from(String(n || "")).filter((ch) => { const c = ch.codePointAt(0); return c > 31 && !(c >= 127 && c <= 159) && !(c >= 0x200b && c <= 0x200f) && !(c >= 0x2028 && c <= 0x202e); }).join("").trim().slice(0, 16); }
+function onPlayer(m) {
+  const pid = typeof m.pid === "string" && /^[a-z0-9]{6,20}$/.test(m.pid) ? m.pid : null;
+  if (!pid) return;
+  const isNew = !seen[pid];
+  seen[pid] = Date.now();
+  if (m.t === "join") {
+    const name = cleanName(m.name), team = Number(m.team);
+    if (!name || !(team >= 0 && team < 4)) return;
+    const prev = S.roster[pid];
+    if (!prev && Object.keys(S.roster).length >= 60) return;
+    if (!prev || prev.n !== name || prev.t !== team) { S.roster[pid] = { n: name, t: team }; push(); }
+    else if (isNew) render();
+    return;
+  }
+  const me = S.roster[pid];
+  if (!me) return;
+  if (isNew) render();
+  if (m.t === "buzz") onBuzz(pid, me, m.qid);
+  else if (m.t === "vote") onVote(pid, m.qid, m.v);
+}
+setInterval(() => { if (S.phase === "lobby") renderTeams(); }, 5000);
+
+// ---------- game flow ----------
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function buildDecks() {
+  let used = {};
+  try { used = JSON.parse(localStorage.getItem("bb_used") || "{}"); } catch (e) {}
+  const make = (arr, key) => {
+    const idx = arr.map((_, i) => i);
+    const u = new Set(used[key] || []);
+    let fresh = shuffle(idx.filter((i) => !u.has(i)));
+    if (fresh.length < S.total) { used[key] = []; fresh = fresh.concat(shuffle(idx.filter((i) => u.has(i)))); }
+    return fresh;
+  };
+  deck.buzz = make(BUZZ_QUESTIONS, "buzz");
+  deck.fof = make(FOF_QUESTIONS, "fof");
+  try { localStorage.setItem("bb_used", JSON.stringify(used)); } catch (e) {}
+}
+function markUsed(key, i) {
+  try { const u = JSON.parse(localStorage.getItem("bb_used") || "{}"); (u[key] = u[key] || []).push(i); localStorage.setItem("bb_used", JSON.stringify(u)); } catch (e) {}
+}
+function activeTeams() { const s = new Set(Object.values(S.roster).map((p) => p.t)); return TEAMS.map((t) => t.id).filter((id) => s.has(id)); }
+
+function startGame() {
+  S.teams.forEach((t) => (t.score = 0));
+  S.qn = 0;
+  buildDecks();
+  nextQuestion();
+}
+function nextQuestion() {
+  clearTimeout(openTimer); clearInterval(fofTimer);
+  if (S.qn >= S.total) return finish();
+  S.qn++;
+  const kind = S.mode === "mix" ? (S.qn % 2 ? "buzz" : "fof") : S.mode;
+  S.kind = kind;
+  S.qid = S.room + "-" + Date.now().toString(36);
+  if (kind === "buzz") {
+    if (!deck.buzz.length) buildDecks();
+    const i = deck.buzz.shift(); markUsed("buzz", i);
+    const Q = BUZZ_QUESTIONS[i];
+    S.phase = "buzz"; S.q = Q.q;
+    S.buzz = { open: false, pending: true, winner: null, wteam: null, out: [], revealed: false, result: null, a: Q.a, ref: Q.ref, i };
+    S.fof = null;
+    const delay = Math.min(7000, 2500 + Q.q.length * 35);
+    openTimer = setTimeout(openBuzzers, delay);
+  } else {
+    if (!deck.fof.length) buildDecks();
+    const i = deck.fof.shift(); markUsed("fof", i);
+    const Q = FOF_QUESTIONS[i];
+    votes = {};
+    S.phase = "fof"; S.q = Q.s; S.buzz = null;
+    S.fof = { open: true, left: FOF_SECONDS, revealed: false, t: Q.t, why: Q.why, nt: 0, nf: 0, res: null, i };
+    fofTimer = setInterval(() => {
+      if (!S.fof || !S.fof.open) return clearInterval(fofTimer);
+      S.fof.left--;
+      if (S.fof.left <= 3 && S.fof.left > 0) SFX.tick();
+      if (S.fof.left <= 0) revealFof(); else push();
+    }, 1000);
+  }
+  push();
+}
+function openBuzzers() {
+  if (S.phase !== "buzz" || !S.buzz || S.buzz.revealed || S.buzz.winner) return;
+  clearTimeout(openTimer);
+  S.buzz.open = true; S.buzz.pending = false; S.buzz.result = null;
+  SFX.open(); push();
+}
+function onBuzz(pid, me, qid) {
+  const B = S.buzz;
+  if (S.phase !== "buzz" || !B || qid !== S.qid || !B.open || B.winner || B.out.includes(me.t)) return;
+  B.winner = pid; B.wteam = me.t; B.wname = me.n; B.open = false;
+  SFX.buzz(); push();
+}
+function judge(ok) {
+  const B = S.buzz;
+  if (S.phase !== "buzz" || !B || B.winner == null) return;
+  if (ok) {
+    S.teams[B.wteam].score += 100;
+    B.result = "right"; B.revealed = true; B.open = false;
+    SFX.right(); bump(B.wteam);
+  } else {
+    B.out.push(B.wteam); B.result = "wrong"; B.lastWrong = B.wname; B.winner = null; B.wteam = null;
+    SFX.wrong();
+    const left = activeTeams().filter((t) => !B.out.includes(t));
+    if (!left.length) { B.revealed = true; }
+    else { B.open = false; B.pending = true; clearTimeout(openTimer); openTimer = setTimeout(openBuzzers, 1500); }
+  }
+  push();
+}
+function revealBuzz() {
+  if (S.phase !== "buzz" || !S.buzz) return;
+  clearTimeout(openTimer);
+  Object.assign(S.buzz, { open: false, pending: false, revealed: true, winner: null });
+  if (S.buzz.result !== "right") S.buzz.result = "none";
+  push();
+}
+function onVote(pid, qid, v) {
+  if (S.phase !== "fof" || !S.fof || !S.fof.open || qid !== S.qid || typeof v !== "boolean") return;
+  votes[pid] = v;
+  const vals = Object.values(votes);
+  S.fof.nt = vals.filter((x) => x).length; S.fof.nf = vals.length - S.fof.nt;
+  if (vals.length >= Object.keys(S.roster).length && S.fof.left > 3) S.fof.left = 3; // everyone voted: wrap up fast
+  push();
+}
+function revealFof() {
+  const F = S.fof;
+  if (S.phase !== "fof" || !F || F.revealed) return;
+  clearInterval(fofTimer);
+  F.open = false; F.revealed = true; F.left = 0;
+  const res = {};
+  for (const [pid, p] of Object.entries(S.roster)) {
+    const r = (res[p.t] = res[p.t] || { right: 0, n: 0, pts: 0 });
+    r.n++; if (votes[pid] === F.t) r.right++;
+  }
+  for (const [t, r] of Object.entries(res)) { r.pts = Math.round((100 * r.right) / r.n); S.teams[t].score += r.pts; if (r.pts) bump(+t); }
+  F.res = res;
+  F.who = Object.fromEntries(Object.entries(votes).map(([pid, v]) => [pid, v === F.t ? 1 : 0]));
+  SFX.right(); push();
+}
+function finish() {
+  clearTimeout(openTimer); clearInterval(fofTimer);
+  S.phase = "final"; S.buzz = null; S.fof = null; S.q = "";
+  SFX.win(); push();
+}
+function toLobby() { clearTimeout(openTimer); clearInterval(fofTimer); S.phase = "lobby"; S.qn = 0; S.buzz = null; S.fof = null; S.q = ""; S.teams.forEach((t) => (t.score = 0)); push(); }
+let bumped = null;
+function bump(t) { bumped = t; setTimeout(() => (bumped = null), 600); }
+
+function mainAction() {
+  if (S.phase === "lobby") return startGame();
+  if (S.phase === "final") return toLobby();
+  if (S.phase === "buzz") {
+    const B = S.buzz;
+    if (B.revealed) return nextQuestion();
+    if (B.winner) return; // host must judge
+    if (!B.open) return openBuzzers();
+    return revealBuzz();
+  }
+  if (S.phase === "fof") return S.fof.revealed ? nextQuestion() : revealFof();
+}
+
+// ---------- render ----------
+function teamName(t) { return S.teams[t] ? S.teams[t].name : "?"; }
+function teamColor(t) { return S.teams[t] ? S.teams[t].color : "#fff"; }
+function render() {
+  $("code").textContent = S.room; $("hcode").textContent = S.room;
+  ["lobby", "stage", "final"].forEach((id) => $(id).classList.add("hidden"));
+  const inGame = S.phase === "buzz" || S.phase === "fof";
+  $("miniqr").classList.toggle("hidden", S.phase === "lobby");
+  $("round").textContent = inGame ? `Question ${S.qn} of ${S.total}` : S.phase === "final" ? "Game over" : "Lobby";
+  if (S.phase === "lobby") { $("lobby").classList.remove("hidden"); renderLobby(); }
+  else if (inGame) { $("stage").classList.remove("hidden"); renderStage(); }
+  else { $("final").classList.remove("hidden"); renderFinal(); }
+  renderScores(); renderControls();
+}
+function renderLobby() {
+  $("modes").innerHTML = MODES.map((m, i) => `<button class="mode ${S.mode === m.id ? "on" : ""}" data-mode="${m.id}"><h4>${m.name}</h4><p>${m.text}</p><p style="margin-top:.4em">Key ${i + 1}</p></button>`).join("");
+  $("len").innerHTML = LENGTHS.map((n) => `<button class="${S.total === n ? "on" : ""}" data-len="${n}">${n} Qs</button>`).join("");
+  renderTeams();
+}
+function renderTeams() {
+  if (S.phase !== "lobby") return;
+  const now = Date.now();
+  const n = Object.keys(S.roster).length;
+  $("pcount").textContent = n ? `${n} player${n > 1 ? "s" : ""} joined` : "waiting for players…";
+  $("teams").innerHTML = S.teams.map((t) => {
+    const ps = Object.entries(S.roster).filter(([, p]) => p.t === t.id);
+    return `<div class="tcard" style="--c:${t.color}"><h5>${t.name}</h5>${ps.length ? `<ul>${ps.map(([pid, p]) => `<li class="${seen[pid] && now - seen[pid] < 30000 ? "" : "away"}">${esc(p.n)}</li>`).join("")}</ul>` : `<div class="empty">No one yet</div>`}</div>`;
+  }).join("");
+}
+function renderStage() {
+  $("question").textContent = S.q;
+  const st = $("status");
+  if (S.phase === "buzz") {
+    const B = S.buzz;
+    $("kicker").textContent = "Buzzer Blitz · first team to buzz answers out loud";
+    let h = "";
+    if (B.revealed) {
+      if (B.result === "right") h = `<div><div class="banner team" style="--c:${teamColor(B.wteam)}">${esc(teamName(B.wteam))} got it! +100<small>${esc(B.wname || "")}</small></div><div class="answer" style="margin-top:2vh">${esc(B.a)}<small>${esc(B.ref)}</small></div></div>`;
+      else h = `<div class="answer">Answer: ${esc(B.a)}<small>${esc(B.ref)}</small></div>`;
+    } else if (B.winner) {
+      h = `<div class="banner team" style="--c:${teamColor(B.wteam)}">${esc(teamName(B.wteam))} buzzed first!<small>${esc(B.wname)}, answer out loud</small></div>`;
+    } else if (B.open) {
+      h = `<div class="banner open">BUZZERS OPEN!</div>`;
+    } else {
+      h = `<div class="banner wait">${B.result === "wrong" ? `Not quite, ${esc(B.lastWrong || "")}! Buzzers reopen for the other teams…` : "Read the question… buzzers open in a moment"}</div>`;
+    }
+    if (B.out.length && !B.revealed) h += `<div class="outlist">Out this question: ${B.out.map((t) => esc(teamName(t))).join(", ")}</div>`;
+    st.innerHTML = `<div>${h}</div>`;
+  } else {
+    const F = S.fof;
+    $("kicker").textContent = "Fact or Fake · vote on your phone";
+    const total = F.nt + F.nf;
+    const pt = total ? (100 * F.nt) / total : 0, pf = total ? (100 * F.nf) / total : 0;
+    const cls = (isTrue) => (F.revealed ? (F.t === isTrue ? "win" : "lose") : "");
+    let h = `<div style="width:100%"><div class="tally">
+      <div class="tbox tr ${cls(true)}"><div class="fill" style="height:${pt}%"></div><span>TRUE${F.revealed ? ` · ${F.nt}` : ""}</span></div>
+      <div class="tbox fk ${cls(false)}"><div class="fill" style="height:${pf}%"></div><span>FAKE${F.revealed ? ` · ${F.nf}` : ""}</span></div></div>`;
+    if (F.revealed) {
+      h += `<div class="answer ${F.t ? "" : "no"}" style="margin-top:2vh">It's ${F.t ? "TRUE" : "FAKE"}!<small>${esc(F.why)}</small></div>`;
+      if (F.res) h += `<div class="results">${Object.entries(F.res).map(([t, r]) => `<div class="r" style="--c:${teamColor(t)}">${esc(teamName(t))}: ${r.right}/${r.n} right · +${r.pts}</div>`).join("")}</div>`;
+    } else {
+      const n = Object.keys(S.roster).length;
+      h += `<div class="timer" style="margin-top:1.6vh">${F.left}s</div><div class="votes">${total} of ${n} voted</div>`;
+    }
+    st.innerHTML = h + "</div>";
+  }
+}
+function renderFinal() {
+  const ranked = S.teams.filter((t) => activeTeams().includes(t.id) || t.score).sort((a, b) => b.score - a.score);
+  if (!ranked.length) { $("fwin").textContent = "Game over!"; $("podium").innerHTML = ""; return; }
+  const top = ranked[0], tie = ranked.filter((t) => t.score === top.score);
+  $("fwin").textContent = tie.length > 1 ? "It's a tie!" : `${top.name} win!`;
+  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${Math.max(14, 34 - i * 7)}vh">${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
+}
+function renderScores() {
+  const act = activeTeams();
+  const ts = S.teams.filter((t) => act.includes(t.id) || t.score);
+  $("scores").innerHTML = ts.map((t) => `<div class="score ${bumped === t.id ? "bump" : ""}" style="--c:${t.color}"><i></i>${t.name}<b>${t.score}</b></div>`).join("") || `<div class="hint">Scores show up here once players join</div>`;
+}
+function renderControls() {
+  const c = [];
+  const b = (id, label, key, cls = "") => c.push(`<button class="${cls}" data-act="${id}">${label}<kbd>${key}</kbd></button>`);
+  if (S.phase === "buzz") {
+    const B = S.buzz;
+    if (B.winner) { b("right", "✓ Correct", "C", "ok"); b("wrong", "✗ Wrong", "W", "no"); }
+    else if (B.revealed) b("next", S.qn >= S.total ? "Final scores" : "Next question", "Space");
+    else { if (!B.open) b("open", "Open buzzers", "Space"); b("reveal", "Show answer", "R", "ghost"); }
+    if (!B.revealed) b("next", "Skip", "N", "ghost");
+  } else if (S.phase === "fof") {
+    if (S.fof.revealed) b("next", S.qn >= S.total ? "Final scores" : "Next statement", "Space");
+    else b("reveal", "Reveal now", "Space");
+  }
+  if (S.phase === "buzz" || S.phase === "fof") b("lobby", "End game", "Esc", "ghost");
+  $("controls").innerHTML = c.join("");
+}
+
+// ---------- input ----------
+document.addEventListener("click", (e) => {
+  const m = e.target.closest("[data-mode]"); if (m) { S.mode = m.dataset.mode; return push(); }
+  const l = e.target.closest("[data-len]"); if (l) { S.total = +l.dataset.len; return push(); }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  act(a.dataset.act);
+});
+function act(x) {
+  if (x === "right") judge(true);
+  else if (x === "wrong") judge(false);
+  else if (x === "open") openBuzzers();
+  else if (x === "reveal") S.phase === "fof" ? revealFof() : revealBuzz();
+  else if (x === "next") nextQuestion();
+  else if (x === "lobby") toLobby();
+}
+$("start").onclick = () => startGame();
+$("again").onclick = () => toLobby();
+$("fs").onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input,textarea")) return;
+  const k = e.key.toLowerCase();
+  if (k === " " || k === "enter") { e.preventDefault(); mainAction(); }
+  else if (k === "c" && S.phase === "buzz") judge(true);
+  else if (k === "w" && S.phase === "buzz") judge(false);
+  else if (k === "r") act("reveal");
+  else if (k === "n" && S.phase !== "lobby" && S.phase !== "final") nextQuestion();
+  else if (k === "escape" && S.phase !== "lobby") toLobby();
+  else if (S.phase === "lobby" && ["1", "2", "3"].includes(k)) { S.mode = MODES[+k - 1].id; push(); }
+  else if (k === "f") $("fs").click();
+});
+
+window.__bb = { get S() { return S; }, act, mainAction }; // for testing
+render();
+drawQR();
+connect();
+// a resumed buzzer question: offer to reopen
+if (S.phase === "buzz" && S.buzz && !S.buzz.revealed && !S.buzz.winner) openTimer = setTimeout(openBuzzers, 2000);
+}
+</script>
+</body>
+</html>

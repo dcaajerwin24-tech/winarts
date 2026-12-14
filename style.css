@@ -1,0 +1,12 @@
+:root{--bg:#16123d;--bg2:#221c5c;--bg3:#2e2775;--ink:#fff8e7;--dim:#b9b3e6;--gold:#ffc845;--coral:#ff6b5b;--sky:#5ec8ff;--leaf:#7bd88f;
+  --t0:#ffc845;--t1:#5ec8ff;--t2:#7bd88f;--t3:#ff6b5b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 700px at 80% -10%,#3a2f96 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#3b1f6b 0%,transparent 55%),var(--bg);
+  color:var(--ink);font-family:"Nunito",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:700;overflow-x:clip}
+h1,h2,h3,.display{font-family:"Lilita One","Nunito",system-ui,sans-serif;font-weight:400;letter-spacing:.01em;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;color:#1b1640;background:var(--gold);padding:.6em 1.1em;font-weight:900}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
