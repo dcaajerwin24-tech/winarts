@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#16123d">
-<title>Bible Buzzer Blitz – controller</title>
+<title>VKMI Bible Buzzer Blitz – controller</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -44,7 +44,7 @@ input:focus{outline:none;border-color:var(--gold)}
 </style>
 </head>
 <body>
-<div class="top none" id="top"><b id="tname">Bible Buzzer Blitz</b><span id="tscore"></span><a href="#" id="change" class="hidden">Change</a></div>
+<div class="top none" id="top"><b id="tname">VKMI Bible Buzzer Blitz</b><span id="tscore"></span><a href="#" id="change" class="hidden">Change</a></div>
 <div class="wrap" id="view"><h2>Connecting…</h2></div>
 <div class="net" id="net"></div>
 
@@ -127,7 +127,7 @@ function render() {
     top.className = "top"; top.style.setProperty("--tc", t.color);
     $("tname").textContent = `${me.n} · ${t.name}`; $("tscore").textContent = t.score + " pts";
     $("change").classList.toggle("hidden", S.phase !== "lobby");
-  } else { top.className = "top none"; $("tname").textContent = "Bible Buzzer Blitz"; $("tscore").textContent = ""; $("change").classList.add("hidden"); }
+  } else { top.className = "top none"; $("tname").textContent = "VKMI Bible Buzzer Blitz"; $("tscore").textContent = ""; $("change").classList.add("hidden"); }
 
   if (editing || (!me && !joining)) { if (lastKey !== "join") { lastKey = "join"; joinForm(); } return; }
   if (!me) return;

@@ -1,4 +1,4 @@
-# Bible Buzzer Blitz
+# VKMI Bible Buzzer Blitz
 
 A Christian party game for the TV. Open `index.html` on the laptop connected to the TV, players scan the QR code, and their phones become buzzers and answer pads.
 
