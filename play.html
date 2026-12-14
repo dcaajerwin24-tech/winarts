@@ -163,12 +163,16 @@ function render() {
 
   // Only rebuild the screen when something that matters changed (keeps taps responsive).
   const B = S.buzz, F = S.fof;
-  const key = JSON.stringify([S.phase, S.qid, me.t, B && [B.open, B.pending, B.winner, B.passed, B.out, B.revealed, B.result, B.up], F && [F.open, F.revealed, myVote[S.qid]], S.phase === "final" && S.teams.map((t) => t.score)]);
+  const key = JSON.stringify([S.phase, S.qid, S.spin && S.spin.id, S.spin && S.spin.done, me.t, B && [B.open, B.pending, B.winner, B.passed, B.out, B.revealed, B.result, B.up], F && [F.open, F.revealed, myVote[S.qid]], S.phase === "final" && S.teams.map((t) => t.score)]);
   if (key === lastKey) { if (F && F.open) { const l = $("left"); if (l) l.textContent = F.left + "s"; } return; }
   lastKey = key;
   const v = $("view");
 
-  if (S.phase === "lobby") {
+  if (S.phase === "spin") {
+    v.innerHTML = S.spin && S.spin.done
+      ? `<div class="big good">${S.spin.kind === "buzz" ? "Buzzer Blitz!" : "Fact or Fake!"}</div><p>Get ready…</p>`
+      : `<img src="logo.png" alt="" style="height:60px"><div class="big">The wheel is spinning…</div><p>Watch the TV!</p>`;
+  } else if (S.phase === "lobby") {
     v.innerHTML = `<div class="big">You're in!</div><p>Team <b style="color:${S.teams[me.t].color}">${esc(S.teams[me.t].name)}</b></p><p>Look at the TV. The game starts soon.</p>`;
   } else if (S.phase === "buzz") {
     const out = B.out.includes(me.t);

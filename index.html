@@ -74,6 +74,14 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .answer small{display:block;font:800 .45em Nunito,sans-serif;color:var(--dim);margin-top:.3em}
 .answer.no{color:var(--coral)}
 .outlist{margin-top:1vh;color:var(--dim);font-size:1em}
+#spin{align-content:center;justify-items:center;text-align:center;gap:2vh}
+.wheel{position:relative;aspect-ratio:2/1;overflow:hidden;margin:0 auto}
+.wheel.big{width:min(120vh,80vw)}.wheel.small{width:min(46vh,100%);margin:0}
+.wheel svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;display:block;filter:drop-shadow(0 0 2vh #0008)}
+.wheel .ptr{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:2.2vh solid transparent;border-right:2.2vh solid transparent;border-top:4.4vh solid #fff;filter:drop-shadow(0 .4vh 0 #0007);z-index:2}
+.wheel.small .ptr{border-left-width:1.2vh;border-right-width:1.2vh;border-top-width:2.4vh}
+.spinres{font-family:"Lilita One";font-size:clamp(40px,4.5vw,110px);color:var(--gold);min-height:1.2em}
+.spinres.pop{animation:pop .4s ease-out}
 .vs{display:inline-flex;gap:1.2em;align-items:baseline;font-size:1.5em;flex-wrap:wrap;justify-content:center}.vs i{font-style:normal;color:var(--dim);font-size:.7em}.vs b{font-weight:400;font-size:1.25em}
 .nextup{font:800 .7em Nunito,sans-serif;color:var(--dim);margin-top:.4em}
 .border{display:flex;gap:.8vw;justify-content:center;flex-wrap:wrap;margin-top:2vh}.border span{background:var(--bg2);border-left:8px solid var(--c);border-radius:14px;padding:.3em .9em;font-size:1.15em}.border em{font-style:normal;color:var(--dim)}
@@ -93,9 +101,15 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .results .r{background:var(--bg2);border-left:8px solid var(--c);border-radius:14px;padding:.3em .9em;font-size:1.05em}
 /* final */
 #final{place-items:center;text-align:center}
-#final h2{font-size:clamp(48px,6vw,150px);color:var(--gold)}
-#final .podium{display:flex;gap:2vw;justify-content:center;align-items:flex-end;margin:4vh 0}
-.pod{background:var(--c);color:#1b1640;border-radius:24px 24px 0 0;width:16vw;padding:1.2em .5em;font-family:"Lilita One";font-size:1.6em}
+#final h2{font-size:clamp(44px,4.6vw,120px);color:var(--gold)}
+#final .podium{display:flex;gap:2vw;justify-content:center;align-items:flex-end;margin:2.5vh 0}
+.upnext{margin-top:2.5vh;background:var(--bg2);border-radius:24px;padding:1.4vh 2vw;display:inline-block}.upnext .ns-h{font-family:"Lilita One";color:var(--gold);font-size:1.3em}.upnext .duel{font-size:.85em}
+.ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;width:min(1300px,90vw);margin:0 auto 2.5vh;text-align:left}
+.rank{background:var(--bg2);border-radius:20px;padding:1.2vh 1.2vw;border-top:8px solid var(--c)}
+.rank h5{margin:0 0 .5vh;font:400 1.5em "Lilita One";color:var(--c)}
+.rank ol{margin:0;padding:0;list-style:none;display:grid;gap:.5vh}
+.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:"Lilita One";font-weight:400;color:var(--c)}
+.pod{background:var(--c);color:#1b1640;border-radius:24px 24px 0 0;width:16vw;padding:.8em .5em;font-family:"Lilita One";font-size:1.6em}
 .pod b{display:block;font-size:1.6em}
 /* footer */
 footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wrap:wrap}
@@ -135,8 +149,8 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
         <div>2. Type the code <b class="codebig" id="code">····</b></div></div>
     </div>
     <div class="side">
-      <h3>Pick a game</h3>
-      <div class="modes" id="modes"></div>
+      <h3>The wheel picks every question</h3>
+      <div class="wheel small" id="lobbywheel"></div>
       <h3>Teams <span class="hint" id="pcount"></span></h3>
       <div class="teams" id="teams"></div>
       <div class="startrow">
@@ -149,6 +163,12 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
     </div>
   </section>
 
+  <section id="spin" class="hidden">
+    <div class="kicker" id="spinlabel">Spinning for question 1…</div>
+    <div class="wheel big" id="bigwheel"></div>
+    <div class="spinres" id="spinres"></div>
+  </section>
+
   <section id="stage" class="hidden">
     <div class="kicker" id="kicker"></div>
     <div class="question" id="question"></div>
@@ -159,6 +179,7 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
     <div>
       <h2 id="fwin"></h2>
       <div class="podium" id="podium"></div>
+      <div class="ranks" id="ranks"></div>
       <button class="big" id="again" style="font-size:1.6em">Play again</button>
     </div>
   </section>
@@ -361,15 +382,40 @@ function activeTeams() { const s = new Set(Object.values(S.roster).map((p) => p.
 
 function startGame() {
   S.teams.forEach((t) => (t.score = 0));
-  S.qn = 0; S.tc = 0;
+  S.qn = 0; S.tc = 0; S.pp = {};
   buildDecks();
   nextQuestion();
 }
+// Half roulette wheel: 8 slices, alternating the two question types.
+const SLICES = ["buzz", "fof", "buzz", "fof", "buzz", "fof", "buzz", "fof"];
+const KIND_NAME = { buzz: "Buzzer Blitz", fof: "Fact or Fake" };
+function wheelSVG() {
+  const pt = (a, r) => [(r * Math.sin((a * Math.PI) / 180)).toFixed(2), (-r * Math.cos((a * Math.PI) / 180)).toFixed(2)];
+  const n = SLICES.length, w = 360 / n;
+  const segs = SLICES.map((k, i) => {
+    const a0 = i * w, a1 = a0 + w, c = a0 + w / 2, [x0, y0] = pt(a0, 98), [x1, y1] = pt(a1, 98);
+    const fill = k === "buzz" ? "#ffc845" : "#5ec8ff";
+    return `<path d="M0 0 L${x0} ${y0} A98 98 0 0 1 ${x1} ${y1} Z" fill="${fill}" stroke="#1b1640" stroke-width="1.5"/>
+      <g transform="rotate(${c})"><text x="0" y="-60" transform="rotate(-90 0 -60)" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One, sans-serif" font-size="10" fill="#1b1640">${KIND_NAME[k]}</text></g>`;
+  }).join("");
+  return `<div class="ptr"></div><svg viewBox="-100 -100 200 200"><circle r="99.5" fill="#1b1640"/><g class="rot">${segs}</g><circle r="16" fill="#1b1640" stroke="#ffc845" stroke-width="3"/><image href="logo.png" x="-12" y="-7" width="24" height="11"/></svg>`;
+}
+let wheelRot = 0, spunFor = "", spinTimer = null;
 function nextQuestion() {
+  clearTimeout(openTimer); clearInterval(fofTimer); clearTimeout(spinTimer);
+  if (S.qn >= S.total) return finish();
+  const slice = Math.floor(Math.random() * SLICES.length);
+  S.phase = "spin"; S.buzz = null; S.fof = null; S.q = "";
+  S.spin = { id: Date.now().toString(36), slice, kind: SLICES[slice], done: false };
+  push();
+  spinTimer = setTimeout(() => { S.spin.done = true; push(); spinTimer = setTimeout(() => showQuestion(S.spin.kind), 1600); }, 4300);
+}
+function showQuestion(kindArg) {
+  clearTimeout(spinTimer); clearTimeout(openTimer); clearInterval(fofTimer);
   clearTimeout(openTimer); clearInterval(fofTimer);
   if (S.qn >= S.total) return finish();
   S.qn++;
-  const kind = S.mode === "mix" ? (S.qn % 2 ? "buzz" : "fof") : S.mode;
+  const kind = kindArg;
   S.kind = kind;
   S.qid = S.room + "-" + Date.now().toString(36);
   if (kind === "buzz") {
@@ -422,6 +468,7 @@ function judge(ok) {
   if (ok) {
     S.teams[B.wteam].score += 100;
     B.result = "right"; B.revealed = true; B.open = false;
+    S.pp = S.pp || {}; S.pp[B.winner] = (S.pp[B.winner] || 0) + 100;
     SFX.right(); bump(B.wteam); FX.confetti();
   } else {
     FX.sad(B.wname + " was wrong");
@@ -461,7 +508,7 @@ function revealFof() {
   const res = {};
   for (const [pid, p] of Object.entries(S.roster)) {
     const r = (res[p.t] = res[p.t] || { right: 0, n: 0, pts: 0 });
-    r.n++; if (votes[pid] === F.t) r.right++;
+    r.n++; if (votes[pid] === F.t) { r.right++; S.pp = S.pp || {}; S.pp[pid] = (S.pp[pid] || 0) + 100; }
   }
   for (const [t, r] of Object.entries(res)) { r.pts = Math.round((100 * r.right) / r.n); S.teams[t].score += r.pts; if (r.pts) bump(+t); }
   F.res = res;
@@ -470,16 +517,17 @@ function revealFof() {
   SFX.right(); push();
 }
 function finish() {
-  clearTimeout(openTimer); clearInterval(fofTimer);
+  clearTimeout(openTimer); clearInterval(fofTimer); clearTimeout(spinTimer);
   S.phase = "final"; S.buzz = null; S.fof = null; S.q = "";
   SFX.win(); push(); FX.confetti(6000, 320);
 }
-function toLobby() { clearTimeout(openTimer); clearInterval(fofTimer); S.phase = "lobby"; S.qn = 0; S.buzz = null; S.fof = null; S.q = ""; S.teams.forEach((t) => (t.score = 0)); push(); }
+function toLobby() { clearTimeout(spinTimer); clearTimeout(openTimer); clearInterval(fofTimer); S.phase = "lobby"; S.qn = 0; S.buzz = null; S.fof = null; S.q = ""; S.teams.forEach((t) => (t.score = 0)); push(); }
 let bumped = null;
 function bump(t) { bumped = t; setTimeout(() => (bumped = null), 600); }
 
 function mainAction() {
   if (S.phase === "lobby") return startGame();
+  if (S.phase === "spin") return showQuestion(S.spin.kind);
   if (S.phase === "final") return toLobby();
   if (S.phase === "buzz") {
     const B = S.buzz;
@@ -496,17 +544,36 @@ function teamName(t) { return S.teams[t] ? S.teams[t].name : "?"; }
 function teamColor(t) { return S.teams[t] ? S.teams[t].color : "#fff"; }
 function render() {
   $("code").textContent = S.room; $("hcode").textContent = S.room;
-  ["lobby", "stage", "final"].forEach((id) => $(id).classList.add("hidden"));
+  ["lobby", "spin", "stage", "final"].forEach((id) => $(id).classList.add("hidden"));
   const inGame = S.phase === "buzz" || S.phase === "fof";
   $("miniqr").classList.add("hidden");
-  $("round").textContent = inGame ? `Question ${S.qn} of ${S.total}` : S.phase === "final" ? "Game over" : "Lobby";
+  $("round").textContent = inGame ? `Question ${S.qn} of ${S.total}` : S.phase === "spin" ? `Question ${S.qn + 1} of ${S.total}` : S.phase === "final" ? "Game over" : "Lobby";
   if (S.phase === "lobby") { $("lobby").classList.remove("hidden"); renderLobby(); }
   else if (inGame) { $("stage").classList.remove("hidden"); renderStage(); }
+  else if (S.phase === "spin") { $("spin").classList.remove("hidden"); renderSpin(); }
   else { $("final").classList.remove("hidden"); renderFinal(); }
   renderScores(); renderControls();
 }
+function renderSpin() {
+  const w = $("bigwheel");
+  if (!w.firstChild) w.innerHTML = wheelSVG();
+  $("spinlabel").textContent = `Spinning for question ${S.qn + 1}…`;
+  const g = w.querySelector(".rot");
+  if (spunFor !== S.spin.id) {
+    spunFor = S.spin.id;
+    const w8 = 360 / SLICES.length, center = S.spin.slice * w8 + w8 / 2 + (Math.random() - 0.5) * w8 * 0.6;
+    const target = wheelRot + 360 * 5 + ((((-center - wheelRot) % 360) + 360) % 360);
+    g.style.transition = "none"; g.style.transform = `rotate(${wheelRot}deg)`;
+    void g.getBoundingClientRect();
+    g.style.transition = "transform 4.2s cubic-bezier(.12,.75,.16,1)"; g.style.transform = `rotate(${target}deg)`;
+    wheelRot = target % 360;
+    for (let i = 1; i <= 16; i++) setTimeout(SFX.tick, Math.pow(i / 16, 2.2) * 4000);
+    $("spinres").textContent = ""; $("spinres").classList.remove("pop");
+  }
+  if (S.spin.done && !$("spinres").textContent) { $("spinres").textContent = KIND_NAME[S.spin.kind] + "!"; $("spinres").classList.add("pop"); SFX.open(); }
+}
 function renderLobby() {
-  $("modes").innerHTML = MODES.map((m, i) => `<button class="mode ${S.mode === m.id ? "on" : ""}" data-mode="${m.id}"><h4>${m.name}</h4><p>${m.text}</p><p style="margin-top:.4em">Key ${i + 1}</p></button>`).join("");
+  if (!$("lobbywheel").firstChild) $("lobbywheel").innerHTML = wheelSVG();
   $("len").innerHTML = LENGTHS.map((n) => `<button class="${S.total === n ? "on" : ""}" data-len="${n}">${n} Qs</button>`).join("");
   $("turns").innerHTML = S.turns ? "<b>Take turns: ON</b> · 1 vs 1 in sign-up order (key T)" : "<b>Take turns: OFF</b> · whole team can buzz (key T)";
   $("turns").classList.toggle("on", S.turns);
@@ -529,7 +596,9 @@ function renderStage() {
     const B = S.buzz;
     const pn = (pid) => (S.roster[pid] ? S.roster[pid].n : "?");
     let h = "";
-    if (B.up) {
+    if (B.revealed && B.next && S.qn < S.total) {
+      $("kicker").innerHTML = `<div class="ns-h" style="font-size:1.4em;color:var(--gold)">Next up</div><div class="duel">${Object.entries(B.next).map(([t, pid]) => `<div class="p" style="color:${teamColor(t)}">${av(pid, "11vh")}<span>${esc(pn(pid))}</span><small>Team ${esc(teamName(t))}</small></div>`).join('<div class="vsx">VS</div>')}</div>`;
+    } else if (B.up) {
       $("kicker").innerHTML = `<div class="duel">${Object.entries(B.up).map(([t, pid]) => `<div class="p ${B.out.includes(+t) ? "dim" : ""}" style="color:${teamColor(t)}">${av(pid, "11vh")}<span>${esc(pn(pid))}</span><small>Team ${esc(teamName(t))}</small></div>`).join('<div class="vsx">VS</div>')}</div>` +
         (B.next ? `<div class="nextup">Next up: ${Object.entries(B.next).map(([t, pid]) => esc(pn(pid))).join(" vs ")}</div>` : "");
     } else $("kicker").textContent = "Buzzer Blitz · first team to buzz answers out loud";
@@ -545,8 +614,11 @@ function renderStage() {
     } else {
       h = `<div class="banner wait">${B.result === "wrong" ? `Not quite, ${esc(B.lastWrong || "")}! Buzzers reopen for the other teams…` : "Read the question… buzzers open in a moment"}</div>`;
     }
+    if (false) {
+      h += `<div class="upnext"><div class="ns-h">Next up</div><div class="duel">${Object.entries(B.next).map(([t, pid]) => `<div class="p" style="color:${teamColor(t)}">${av(pid, "8vh")}<span>${esc(pn(pid))}</span></div>`).join('<div class="vsx">VS</div>')}</div></div>`;
+    }
     if (B.out.length && !B.revealed) h += `<div class="outlist">Out this question: ${B.out.map((t) => esc(teamName(t))).join(", ")}</div>`;
-    if (B.order && B.order.length && !B.open) h += `<div class="border">${B.order.map((x, i) => `<span style="--c:${teamColor(x.t)}">${["1st", "2nd", "3rd"][i] || i + 1 + "th"} ${esc(x.n)} <em>${(x.ms / 1000).toFixed(2)}s</em></span>`).join("")}</div>`;
+    if (B.order && B.order.length && !B.open && !B.revealed) h += `<div class="border">${B.order.map((x, i) => `<span style="--c:${teamColor(x.t)}">${["1st", "2nd", "3rd"][i] || i + 1 + "th"} ${esc(x.n)} <em>${(x.ms / 1000).toFixed(2)}s</em></span>`).join("")}</div>`;
     st.innerHTML = `<div>${h}</div>`;
   } else {
     const F = S.fof;
@@ -569,10 +641,15 @@ function renderStage() {
 }
 function renderFinal() {
   const ranked = S.teams.filter((t) => activeTeams().includes(t.id) || t.score).sort((a, b) => b.score - a.score);
+  const pp = S.pp || {};
+  $("ranks").innerHTML = ranked.map((t) => {
+    const ps = Object.keys(S.roster).filter((pid) => S.roster[pid].t === t.id).sort((a, b) => (pp[b] || 0) - (pp[a] || 0) || S.roster[a].o - S.roster[b].o).slice(0, 8);
+    return `<div class="rank" style="--c:${t.color}"><h5>Team ${esc(t.name)} · ${t.score} pts</h5><ol>${ps.map((pid, i) => `<li><span class="n">${i + 1}.</span>${av(pid, "1.7em")}${esc(S.roster[pid].n)}<b>${pp[pid] || 0}</b></li>`).join("") || "<li>No players</li>"}</ol></div>`;
+  }).join("");
   if (!ranked.length) { $("fwin").textContent = "Game over!"; $("podium").innerHTML = ""; return; }
   const top = ranked[0], tie = ranked.filter((t) => t.score === top.score);
   $("fwin").textContent = tie.length > 1 ? "It's a tie!" : `${top.name} win!`;
-  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${Math.max(14, 34 - i * 7)}vh">${t.score < top.score ? `<div style="width:9vh;margin:0 auto .4em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
+  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:6vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
 }
 function renderScores() {
   const act = activeTeams();
@@ -582,23 +659,23 @@ function renderScores() {
 function renderControls() {
   const c = [];
   const b = (id, label, key, cls = "") => c.push(`<button class="${cls}" data-act="${id}">${label}<kbd>${key}</kbd></button>`);
+  if (S.phase === "spin") b("skip", "Skip spin", "Space");
   if (S.phase === "buzz") {
     const B = S.buzz;
-    if (B.winner) { b("right", "✓ Correct", "C", "ok"); b("wrong", "✗ Wrong", "W", "no"); }
-    else if (B.revealed) b("next", S.qn >= S.total ? "Final scores" : "Next question", "Space");
+    if (B.revealed) b("next", S.qn >= S.total ? "Final scores" : "Next question", "Space");
+    else if (B.winner) { b("right", "✓ Correct", "C", "ok"); b("wrong", "✗ Wrong", "W", "no"); }
     else { if (!B.open) b("open", "Open buzzers", "Space"); b("reveal", "Show answer", "R", "ghost"); }
     if (!B.revealed) b("next", "Skip", "N", "ghost");
   } else if (S.phase === "fof") {
     if (S.fof.revealed) b("next", S.qn >= S.total ? "Final scores" : "Next statement", "Space");
     else b("reveal", "Reveal now", "Space");
   }
-  if (S.phase === "buzz" || S.phase === "fof") b("lobby", "End game", "Esc", "ghost");
+  if (S.phase === "buzz" || S.phase === "fof" || S.phase === "spin") b("lobby", "End game", "Esc", "ghost");
   $("controls").innerHTML = c.join("");
 }
 
 // ---------- input ----------
 document.addEventListener("click", (e) => {
-  const m = e.target.closest("[data-mode]"); if (m) { S.mode = m.dataset.mode; return push(); }
   const l = e.target.closest("[data-len]"); if (l) { S.total = +l.dataset.len; return push(); }
   if (e.target.closest("[data-turns]")) { S.turns = !S.turns; return push(); }
   const a = e.target.closest("[data-act]"); if (!a) return;
@@ -610,7 +687,8 @@ function act(x) {
   else if (x === "open") openBuzzers();
   else if (x === "reveal") S.phase === "fof" ? revealFof() : revealBuzz();
   else if (x === "next") nextQuestion();
-  else if (x === "lobby") toLobby();
+  else if (x === "skip") mainAction();
+  else if (x === "lobby") finish();
 }
 $("start").onclick = () => startGame();
 $("again").onclick = () => toLobby();
@@ -622,10 +700,9 @@ document.addEventListener("keydown", (e) => {
   else if (k === "c" && S.phase === "buzz") judge(true);
   else if (k === "w" && S.phase === "buzz") judge(false);
   else if (k === "r") act("reveal");
-  else if (k === "n" && S.phase !== "lobby" && S.phase !== "final") nextQuestion();
-  else if (k === "escape" && S.phase !== "lobby") toLobby();
+  else if (k === "n" && (S.phase === "buzz" || S.phase === "fof")) nextQuestion();
+  else if (k === "escape" && (S.phase === "buzz" || S.phase === "fof" || S.phase === "spin")) finish();
   else if (S.phase === "lobby" && k === "t") { S.turns = !S.turns; push(); }
-  else if (S.phase === "lobby" && ["1", "2", "3"].includes(k)) { S.mode = MODES[+k - 1].id; push(); }
   else if (k === "f") $("fs").click();
 });
 
@@ -635,6 +712,7 @@ drawQR();
 connect();
 // a resumed buzzer question: offer to reopen
 if (S.phase === "buzz" && S.buzz && !S.buzz.revealed && !S.buzz.winner) openTimer = setTimeout(openBuzzers, 2000);
+if (S.phase === "spin" && S.spin) spinTimer = setTimeout(() => showQuestion(S.spin.kind), 1500);
 }
 </script>
 </body>
