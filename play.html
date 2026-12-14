@@ -52,6 +52,7 @@ input:focus{outline:none;border-color:var(--gold)}
 
 <script src="vendor/mqtt.min.js"></script>
 <script src="net.js"></script>
+<script src="fx.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -175,7 +176,9 @@ function render() {
       v.innerHTML = B.result === "right"
         ? (B.wteam === me.t ? `<div class="big good">+100 for your team!</div>` : `<div class="big">${esc(S.teams[B.wteam].name)} got it</div>`) + `<p>Answer: ${esc(B.a)}</p>`
         : `<div class="big">Answer</div><p style="font-size:22px;color:var(--ink)">${esc(B.a)}</p>`;
+      if (B.result === "right") B.wteam === me.t ? FX.confetti() : FX.sad();
     } else if (B.winner) {
+      if (B.passed && B.lastWrong === me.n && B.wteam !== me.t) FX.sad("Not quite!");
       if (B.winner === pid) { v.innerHTML = `<div class="big good">${B.passed ? "Your turn!" : "You're first!"}</div><h2>Say your answer out loud</h2>`; vib(150); }
       else if (B.wteam === me.t) v.innerHTML = `<div class="big good">${esc(B.wname)} buzzed!</div><p>Your teammate is answering</p>`;
       else v.innerHTML = `<div class="big">${esc(S.teams[B.wteam].name)} buzzed first</div><p>Listen… if they're wrong, you may get a chance!</p>`;
@@ -186,6 +189,7 @@ function render() {
       const away = cur < 0 ? 0 : (mine.indexOf(pid) - cur + mine.length) % mine.length;
       v.innerHTML = `<div class="big">Watch!</div><h2>${Object.values(B.up).map((id) => esc(pn(id))).join(" vs ")}</h2><p>${away === 1 ? "You're up next!" : `You're up in ${away} questions`}</p>`;
     } else if (out) {
+      if (B.result === "wrong" && B.lastWrong === me.n) FX.sad("Not quite!");
       v.innerHTML = `<div class="big bad">Your team is out</div><p>Wait for the next question</p>`;
     } else {
       v.innerHTML = `<button id="buzz" ${B.open ? 'class="live"' : "disabled"}>${B.open ? "BUZZ!" : "Wait for it…"}</button><p>${B.up ? "<b style=\"color:var(--gold)\">You're up!</b> " : ""}${B.open ? "Tap fast!" : "Read the question on the TV"}</p>`;
@@ -207,6 +211,7 @@ function render() {
       v.innerHTML = (mv === undefined ? `<div class="big">Too slow!</div>` : right ? `<div class="big good">You got it!</div>` : `<div class="big bad">Not this time</div>`) +
         `<h2>It's ${F.t ? "TRUE" : "FAKE"}</h2><p>${esc(F.why)}</p>`;
       if (mv !== undefined) vib(right ? [40, 40, 40] : 200);
+      right ? FX.confetti() : FX.sad();
     } else {
       v.innerHTML = `<p class="stmt">${esc(S.q)}</p><div class="tf ${mv === undefined ? "" : "voted"}" style="grid-template-rows:1fr 1fr">
         <button class="t ${mv === true ? "on" : ""}" data-v="1">TRUE</button><button class="f ${mv === false ? "on" : ""}" data-v="0">FAKE</button></div>
@@ -220,6 +225,7 @@ function render() {
     const r = S.teams.slice().sort((a, b) => b.score - a.score);
     const mine = S.teams[me.t];
     const won = r[0].score === mine.score && mine.score > 0;
+    won ? FX.confetti(5000, 220) : FX.sad("Next time!");
     v.innerHTML = `<div class="big ${won ? "good" : ""}">${won ? "Your team won!" : "Game over"}</div><p>${esc(mine.name)}: ${mine.score} points</p><p>Look at the TV for the final scores</p>`;
   }
 }

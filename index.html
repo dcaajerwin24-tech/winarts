@@ -174,6 +174,7 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
 <script src="vendor/qrcode.js"></script>
 <script src="data.js"></script>
 <script src="net.js"></script>
+<script src="fx.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -421,8 +422,9 @@ function judge(ok) {
   if (ok) {
     S.teams[B.wteam].score += 100;
     B.result = "right"; B.revealed = true; B.open = false;
-    SFX.right(); bump(B.wteam);
+    SFX.right(); bump(B.wteam); FX.confetti();
   } else {
+    FX.sad(B.wname + " was wrong");
     B.out.push(B.wteam); B.result = "wrong"; B.lastWrong = B.wname; B.winner = null; B.wteam = null; B.passed = false;
     SFX.wrong();
     const left = activeTeams().filter((t) => !B.out.includes(t));
@@ -463,13 +465,14 @@ function revealFof() {
   }
   for (const [t, r] of Object.entries(res)) { r.pts = Math.round((100 * r.right) / r.n); S.teams[t].score += r.pts; if (r.pts) bump(+t); }
   F.res = res;
+  if (Object.values(res).some((r) => r.right)) FX.confetti(); else FX.sad("Nobody got it");
   F.who = Object.fromEntries(Object.entries(votes).map(([pid, v]) => [pid, v === F.t ? 1 : 0]));
   SFX.right(); push();
 }
 function finish() {
   clearTimeout(openTimer); clearInterval(fofTimer);
   S.phase = "final"; S.buzz = null; S.fof = null; S.q = "";
-  SFX.win(); push();
+  SFX.win(); push(); FX.confetti(6000, 320);
 }
 function toLobby() { clearTimeout(openTimer); clearInterval(fofTimer); S.phase = "lobby"; S.qn = 0; S.buzz = null; S.fof = null; S.q = ""; S.teams.forEach((t) => (t.score = 0)); push(); }
 let bumped = null;
@@ -569,7 +572,7 @@ function renderFinal() {
   if (!ranked.length) { $("fwin").textContent = "Game over!"; $("podium").innerHTML = ""; return; }
   const top = ranked[0], tie = ranked.filter((t) => t.score === top.score);
   $("fwin").textContent = tie.length > 1 ? "It's a tie!" : `${top.name} win!`;
-  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${Math.max(14, 34 - i * 7)}vh">${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
+  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${Math.max(14, 34 - i * 7)}vh">${t.score < top.score ? `<div style="width:9vh;margin:0 auto .4em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
 }
 function renderScores() {
   const act = activeTeams();
