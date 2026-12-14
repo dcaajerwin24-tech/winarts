@@ -134,7 +134,7 @@ function render() {
 
   // Only rebuild the screen when something that matters changed (keeps taps responsive).
   const B = S.buzz, F = S.fof;
-  const key = JSON.stringify([S.phase, S.qid, me.t, B && [B.open, B.pending, B.winner, B.out, B.revealed, B.result], F && [F.open, F.revealed, myVote[S.qid]], S.phase === "final" && S.teams.map((t) => t.score)]);
+  const key = JSON.stringify([S.phase, S.qid, me.t, B && [B.open, B.pending, B.winner, B.out, B.revealed, B.result, B.up], F && [F.open, F.revealed, myVote[S.qid]], S.phase === "final" && S.teams.map((t) => t.score)]);
   if (key === lastKey) { if (F && F.open) { const l = $("left"); if (l) l.textContent = F.left + "s"; } return; }
   lastKey = key;
   const v = $("view");
@@ -151,10 +151,16 @@ function render() {
       if (B.winner === pid) { v.innerHTML = `<div class="big good">You're first!</div><h2>Say your answer out loud</h2>`; }
       else if (B.wteam === me.t) v.innerHTML = `<div class="big good">${esc(B.wname)} buzzed!</div><p>Your teammate is answering</p>`;
       else v.innerHTML = `<div class="big">${esc(S.teams[B.wteam].name)} buzzed first</div><p>Listen… if they're wrong, you may get a chance!</p>`;
+    } else if (B.up && !Object.values(B.up).includes(pid)) {
+      const pn = (id) => (S.roster[id] ? S.roster[id].n : "?");
+      const mine = Object.entries(S.roster).filter(([, p]) => p.t === me.t).sort((a, b) => a[1].o - b[1].o).map(([id]) => id);
+      const cur = mine.indexOf(B.up[me.t]);
+      const away = cur < 0 ? 0 : (mine.indexOf(pid) - cur + mine.length) % mine.length;
+      v.innerHTML = `<div class="big">Watch!</div><h2>${Object.values(B.up).map((id) => esc(pn(id))).join(" vs ")}</h2><p>${away === 1 ? "You're up next!" : `You're up in ${away} questions`}</p>`;
     } else if (out) {
       v.innerHTML = `<div class="big bad">Your team is out</div><p>Wait for the next question</p>`;
     } else {
-      v.innerHTML = `<button id="buzz" ${B.open ? 'class="live"' : "disabled"}>${B.open ? "BUZZ!" : "Wait for it…"}</button><p>${B.open ? "Tap fast!" : "Read the question on the TV"}</p>`;
+      v.innerHTML = `<button id="buzz" ${B.open ? 'class="live"' : "disabled"}>${B.open ? "BUZZ!" : "Wait for it…"}</button><p>${B.up ? "<b style=\"color:var(--gold)\">You're up!</b> " : ""}${B.open ? "Tap fast!" : "Read the question on the TV"}</p>`;
       const btn = $("buzz");
       const fire = (e) => {
         e.preventDefault();

@@ -35,7 +35,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vw}
 .tcard{background:var(--bg2);border-radius:20px;padding:.8em 1em;border-top:8px solid var(--c)}
 .tcard h5{margin:0 0 .3em;font:400 1.3em "Lilita One";color:var(--c)}
-.tcard ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}
+.tcard ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}.tcard li b{color:var(--c);margin-right:.2em}
 .tcard li{background:#0003;border-radius:99px;padding:.15em .7em;font-size:.95em}
 .tcard li.away{opacity:.4}
 .tcard .empty{color:var(--dim);font-size:.85em}
@@ -44,6 +44,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .len button{background:var(--bg2);color:var(--ink);padding:.45em .9em}
 .len button.on{background:var(--bg3);outline:3px solid var(--gold)}
 .hint{color:var(--dim);font-size:.85em}
+.tbtn{background:var(--bg2);color:var(--ink);font-weight:700;padding:.55em 1em}.tbtn.on{outline:3px solid var(--gold)}.tbtn b{color:var(--gold)}
 /* stage */
 #stage{grid-template-rows:auto auto auto;align-content:center;text-align:center;gap:3.5vh;padding-bottom:3vh}
 .kicker{font-family:"Lilita One";font-size:1.5em;color:var(--sky);letter-spacing:.02em}
@@ -58,6 +59,9 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .answer small{display:block;font:800 .45em Nunito,sans-serif;color:var(--dim);margin-top:.3em}
 .answer.no{color:var(--coral)}
 .outlist{margin-top:1vh;color:var(--dim);font-size:1em}
+.vs{display:inline-flex;gap:1.2em;align-items:baseline;font-size:1.5em;flex-wrap:wrap;justify-content:center}.vs i{font-style:normal;color:var(--dim);font-size:.7em}.vs b{font-weight:400;font-size:1.25em}
+.nextup{font:800 .7em Nunito,sans-serif;color:var(--dim);margin-top:.4em}
+.border{display:flex;gap:.8vw;justify-content:center;flex-wrap:wrap;margin-top:2vh}.border span{background:var(--bg2);border-left:8px solid var(--c);border-radius:14px;padding:.3em .9em;font-size:1.15em}.border em{font-style:normal;color:var(--dim)}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes pulse{50%{transform:scale(1.05)}}
 /* fact or fake */
@@ -122,6 +126,8 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
         <span class="len" id="len"></span>
         <span class="hint">Press Space for the next step during the game</span>
       </div>
+      <div class="startrow" style="margin-top:1.4vh"><button class="len tbtn" id="turns" data-turns="1"></button>
+      </div>
     </div>
   </section>
 
@@ -165,10 +171,10 @@ const MODES = [
 ];
 const LENGTHS = [5, 10, 15, 20];
 const FOF_SECONDS = 15;
-const SAVE_KEY = "bb_host_v2";
+const SAVE_KEY = "bb_host_v3";
 
 // ---------- state ----------
-let S, votes = {}, deck = { buzz: [], fof: [] }, client = null, openTimer = null, fofTimer = null;
+let S, openAt = 0, votes = {}, deck = { buzz: [], fof: [] }, client = null, openTimer = null, fofTimer = null;
 const seen = {}; // pid -> last heard (ms)
 
 function newRoom() {
@@ -178,7 +184,7 @@ function newRoom() {
 }
 function freshState(room) {
   return { v: 1, room, phase: "lobby", mode: "buzz", total: 10, qn: 0, qid: "", kind: "", q: "",
-    teams: TEAMS.map((t) => ({ ...t, score: 0 })), roster: {}, buzz: null, fof: null, saved: Date.now() };
+    teams: TEAMS.map((t) => ({ ...t, score: 0 })), roster: {}, seq: 0, turns: true, tc: 0, buzz: null, fof: null, saved: Date.now() };
 }
 try {
   const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
@@ -283,7 +289,7 @@ function onPlayer(m) {
     if (!name || !(team >= 0 && team < TEAMS.length)) return;
     const prev = S.roster[pid];
     if (!prev && Object.keys(S.roster).length >= 60) return;
-    if (!prev || prev.n !== name || prev.t !== team) { S.roster[pid] = { n: name, t: team }; push(); }
+    if (!prev || prev.n !== name || prev.t !== team) { S.roster[pid] = { n: name, t: team, o: prev && prev.t === team ? prev.o : ++S.seq }; push(); }
     else if (isNew) render();
     return;
   }
@@ -314,11 +320,14 @@ function buildDecks() {
 function markUsed(key, i) {
   try { const u = JSON.parse(localStorage.getItem("bb_used") || "{}"); (u[key] = u[key] || []).push(i); localStorage.setItem("bb_used", JSON.stringify(u)); } catch (e) {}
 }
+// Sign-up line for a team: first to register plays first.
+function line(t) { return Object.entries(S.roster).filter(([, p]) => p.t === t).sort((a, b) => a[1].o - b[1].o).map(([pid]) => pid); }
+function pickUp(k) { const up = {}; for (const t of activeTeams()) { const l = line(t); up[t] = l[k % l.length]; } return up; }
 function activeTeams() { const s = new Set(Object.values(S.roster).map((p) => p.t)); return TEAMS.map((t) => t.id).filter((id) => s.has(id)); }
 
 function startGame() {
   S.teams.forEach((t) => (t.score = 0));
-  S.qn = 0;
+  S.qn = 0; S.tc = 0;
   buildDecks();
   nextQuestion();
 }
@@ -334,7 +343,9 @@ function nextQuestion() {
     const i = deck.buzz.shift(); markUsed("buzz", i);
     const Q = BUZZ_QUESTIONS[i];
     S.phase = "buzz"; S.q = Q.q;
-    S.buzz = { open: false, pending: true, winner: null, wteam: null, out: [], revealed: false, result: null, a: Q.a, ref: Q.ref, i };
+    S.buzz = { open: false, pending: true, winner: null, wteam: null, out: [], revealed: false, result: null, a: Q.a, ref: Q.ref, i, order: [],
+      up: S.turns ? pickUp(S.tc) : null, next: S.turns ? pickUp(S.tc + 1) : null };
+    S.tc++;
     S.fof = null;
     const delay = Math.min(7000, 2500 + Q.q.length * 35);
     openTimer = setTimeout(openBuzzers, delay);
@@ -357,12 +368,17 @@ function nextQuestion() {
 function openBuzzers() {
   if (S.phase !== "buzz" || !S.buzz || S.buzz.revealed || S.buzz.winner) return;
   clearTimeout(openTimer);
-  S.buzz.open = true; S.buzz.pending = false; S.buzz.result = null;
+  S.buzz.open = true; S.buzz.pending = false; S.buzz.result = null; S.buzz.order = []; openAt = Date.now();
   SFX.open(); push();
 }
 function onBuzz(pid, me, qid) {
   const B = S.buzz;
-  if (S.phase !== "buzz" || !B || qid !== S.qid || !B.open || B.winner || B.out.includes(me.t)) return;
+  if (S.phase !== "buzz" || !B || qid !== S.qid || B.revealed || B.out.includes(me.t)) return;
+  if (B.up && !Object.values(B.up).includes(pid)) return; // not this player's turn
+  if (!B.open && !B.winner) return;
+  if (B.order.some((x) => x.pid === pid) || B.order.length >= 8) return;
+  B.order.push({ pid, n: me.n, t: me.t, ms: Date.now() - openAt });
+  if (B.winner) return push(); // too late, but shown in the buzz order
   B.winner = pid; B.wteam = me.t; B.wname = me.n; B.open = false;
   SFX.buzz(); push();
 }
@@ -451,6 +467,8 @@ function render() {
 function renderLobby() {
   $("modes").innerHTML = MODES.map((m, i) => `<button class="mode ${S.mode === m.id ? "on" : ""}" data-mode="${m.id}"><h4>${m.name}</h4><p>${m.text}</p><p style="margin-top:.4em">Key ${i + 1}</p></button>`).join("");
   $("len").innerHTML = LENGTHS.map((n) => `<button class="${S.total === n ? "on" : ""}" data-len="${n}">${n} Qs</button>`).join("");
+  $("turns").innerHTML = S.turns ? "<b>Take turns: ON</b> · 1 vs 1 in sign-up order (key T)" : "<b>Take turns: OFF</b> · whole team can buzz (key T)";
+  $("turns").classList.toggle("on", S.turns);
   renderTeams();
 }
 function renderTeams() {
@@ -460,7 +478,7 @@ function renderTeams() {
   $("pcount").textContent = n ? `${n} player${n > 1 ? "s" : ""} joined` : "waiting for players…";
   $("teams").innerHTML = S.teams.map((t) => {
     const ps = Object.entries(S.roster).filter(([, p]) => p.t === t.id);
-    return `<div class="tcard" style="--c:${t.color}"><h5>${t.name}</h5>${ps.length ? `<ul>${ps.map(([pid, p]) => `<li class="${seen[pid] && now - seen[pid] < 30000 ? "" : "away"}">${esc(p.n)}</li>`).join("")}</ul>` : `<div class="empty">No one yet</div>`}</div>`;
+    return `<div class="tcard" style="--c:${t.color}"><h5>${t.name}</h5>${ps.length ? `<ol>${ps.sort((a, b) => a[1].o - b[1].o).map(([pid, p], i) => `<li class="${seen[pid] && now - seen[pid] < 30000 ? "" : "away"}"><b>${i + 1}</b> ${esc(p.n)}</li>`).join("")}</ol>` : `<div class="empty">No one yet</div>`}</div>`;
   }).join("");
 }
 function renderStage() {
@@ -468,19 +486,24 @@ function renderStage() {
   const st = $("status");
   if (S.phase === "buzz") {
     const B = S.buzz;
-    $("kicker").textContent = "Buzzer Blitz · first team to buzz answers out loud";
+    const pn = (pid) => (S.roster[pid] ? S.roster[pid].n : "?");
     let h = "";
+    if (B.up) {
+      $("kicker").innerHTML = `<span class="vs">${Object.entries(B.up).map(([t, pid]) => `<span style="color:${teamColor(t)}">${esc(teamName(t))}: <b>${esc(pn(pid))}</b></span>`).join('<i>vs</i>')}</span>` +
+        (B.next ? `<div class="nextup">Next up: ${Object.entries(B.next).map(([t, pid]) => esc(pn(pid))).join(" vs ")}</div>` : "");
+    } else $("kicker").textContent = "Buzzer Blitz · first team to buzz answers out loud";
     if (B.revealed) {
       if (B.result === "right") h = `<div><div class="banner team" style="--c:${teamColor(B.wteam)}">${esc(teamName(B.wteam))} got it! +100<small>${esc(B.wname || "")}</small></div><div class="answer" style="margin-top:2vh">${esc(B.a)}<small>${esc(B.ref)}</small></div></div>`;
       else h = `<div class="answer">Answer: ${esc(B.a)}<small>${esc(B.ref)}</small></div>`;
     } else if (B.winner) {
-      h = `<div class="banner team" style="--c:${teamColor(B.wteam)}">${esc(teamName(B.wteam))} buzzed first!<small>${esc(B.wname)}, answer out loud</small></div>`;
+      h = `<div class="banner team" style="--c:${teamColor(B.wteam)}">${esc(B.wname)} buzzed first!<small>Team ${esc(teamName(B.wteam))} · answer out loud</small></div>`;
     } else if (B.open) {
       h = `<div class="banner open">BUZZERS OPEN!</div>`;
     } else {
       h = `<div class="banner wait">${B.result === "wrong" ? `Not quite, ${esc(B.lastWrong || "")}! Buzzers reopen for the other teams…` : "Read the question… buzzers open in a moment"}</div>`;
     }
     if (B.out.length && !B.revealed) h += `<div class="outlist">Out this question: ${B.out.map((t) => esc(teamName(t))).join(", ")}</div>`;
+    if (B.order && B.order.length && !B.open) h += `<div class="border">${B.order.map((x, i) => `<span style="--c:${teamColor(x.t)}">${["1st", "2nd", "3rd"][i] || i + 1 + "th"} ${esc(x.n)} <em>${(x.ms / 1000).toFixed(2)}s</em></span>`).join("")}</div>`;
     st.innerHTML = `<div>${h}</div>`;
   } else {
     const F = S.fof;
@@ -534,6 +557,7 @@ function renderControls() {
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-mode]"); if (m) { S.mode = m.dataset.mode; return push(); }
   const l = e.target.closest("[data-len]"); if (l) { S.total = +l.dataset.len; return push(); }
+  if (e.target.closest("[data-turns]")) { S.turns = !S.turns; return push(); }
   const a = e.target.closest("[data-act]"); if (!a) return;
   act(a.dataset.act);
 });
@@ -557,6 +581,7 @@ document.addEventListener("keydown", (e) => {
   else if (k === "r") act("reveal");
   else if (k === "n" && S.phase !== "lobby" && S.phase !== "final") nextQuestion();
   else if (k === "escape" && S.phase !== "lobby") toLobby();
+  else if (S.phase === "lobby" && k === "t") { S.turns = !S.turns; push(); }
   else if (S.phase === "lobby" && ["1", "2", "3"].includes(k)) { S.mode = MODES[+k - 1].id; push(); }
   else if (k === "f") $("fs").click();
 });
