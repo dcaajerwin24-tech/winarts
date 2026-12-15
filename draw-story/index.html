@@ -145,6 +145,7 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
         <button class="big" id="start">Start game</button>
         <span class="len" id="len"></span>
       </div>
+      <div id="needmore" class="hidden" style="margin-top:1.2vh;background:var(--coral);color:#fff;border-radius:14px;padding:.5em .9em;font-weight:900"></div>
       <div class="startrow" style="margin-top:1.4vh"><span class="hint">60 seconds to draw · Space = next step · S = skip artist · R = reveal now · Esc = end game · F = full screen</span></div>
       <div class="startrow" style="margin-top:.8vh"><a class="swap" href="../">Switch to Bible Buzzer Blitz</a><a class="swap" href="../who-am-i/">Switch to Who Am I? Reveal</a><a class="swap" href="../verse-race/">Switch to Verse Scramble Race</a><a class="swap" href="../fact-or-fake/">Switch to Fact or Fake</a></div>
     </div>
@@ -407,7 +408,9 @@ function nextDrawer() {
   return Object.keys(S.roster)[0] || "";
 }
 function startGame() {
-  if (!Object.keys(S.roster).length) return;
+  const n = Object.keys(S.roster).length;
+  if (n < 2) { const w = $("needmore"); w.textContent = n ? "Need at least 2 players: one draws, the others guess. Scan the QR code with another phone." : "No players yet. Scan the QR code with your phones first (at least 2 players)."; w.classList.remove("hidden"); w.animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], 300); SFX.wrong(); return; }
+  $("needmore").classList.add("hidden");
   S.teams.forEach((t) => (t.score = 0)); S.qn = 0; S.pp = {}; S.turn = 0; buildDeck(); newTurn();
 }
 function newTurn() {
