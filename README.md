@@ -11,3 +11,7 @@ Realtime runs through a free public MQTT broker over secure WebSockets (HiveMQ, 
 ## Game 2: VKMI Who Am I? Reveal (`/who-am-i/`)
 
 A blurred cartoon of a Bible character sharpens over 25 seconds while four clues appear. Everyone picks the name from 4 choices on their phone; earlier right answers score more (500 down to 100). Team score per character is the average of its players. Characters, clues and the original SVG art live in `who-am-i/chars.js`. Host keys: Space = next, R = reveal now, Esc = end game, F = full screen.
+
+## Game 3: VKMI Verse Scramble Race (`/verse-race/`)
+
+The words of a Bible verse (KJV) land on every phone in jumbled order. Players tap or drag them back into order within 25 seconds; words in the right spot from the start turn green. The TV shows a live race lane per team with each player's face moving toward the finish flag. Finishing earlier scores more (500 down to 100); unfinished players get 10 points per word in the right spot. Team score per verse is the average of its players. Verses live in `verse-race/verses.js` (` / ` marks the tile breaks). Host keys: Space = next, R = stop the race, Esc = end game, F = full screen.

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#8fd3ff">
+<title>VKMI Verse Scramble Race – controller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{min-height:100dvh;display:flex;flex-direction:column;font-size:18px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--tc,var(--bg2));color:var(--on)}
+.top.none{color:var(--ink)}
+.top b{font-family:var(--fd);font-weight:400;font-size:22px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top span{font-weight:900}
+.top a{color:inherit;font-weight:900;font-size:14px;text-decoration:underline}
+.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:18px;text-align:center}
+.wrap.game{justify-content:flex-start;gap:12px;padding:12px 14px}
+h1{font-size:34px;color:var(--gold)}
+h2{font-size:26px}
+p{margin:0;color:var(--dim);font-size:17px}
+input{font:800 22px var(--fb);width:100%;max-width:340px;padding:14px 16px;border-radius:16px;border:3px solid var(--bg3);background:#0003;color:var(--ink);text-align:center}
+input:focus{outline:none;border-color:var(--gold)}
+.teampick{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px}
+.teampick button{background:var(--c);min-height:70px;font-size:22px;font-family:var(--fd);font-weight:400;border:5px solid transparent}
+.teampick button.on{border-color:#fff;box-shadow:0 0 0 4px #0005 inset}
+.go{font-size:24px;width:100%;max-width:360px;min-height:64px}
+.timer{font-family:var(--fd);font-size:26px;color:var(--gold);display:flex;align-items:baseline;gap:10px}.timer small{font:800 15px var(--fb);color:var(--leaf)}
+.ref{font-family:var(--fd);font-size:24px;color:var(--ink)}
+.lbl{font:900 13px var(--fb);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;align-self:flex-start;margin:4px 0 -6px 4px}
+.line,.pool{width:100%;max-width:560px;display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start;justify-content:flex-start;border-radius:20px;padding:12px}
+.line{min-height:150px;background:#fff;border:3px dashed #1d2a5b33}
+.line.over{border-color:var(--gold);background:#fffbe9}
+.line .empty{color:var(--dim);font-size:16px;margin:auto}
+.pool{min-height:90px;background:#ffffff66}
+.pool.over{background:#ffffffaa}
+.chip{background:var(--bg3);color:var(--ink);border-radius:14px;padding:10px 13px;font:600 20px/1.1 var(--fd);box-shadow:0 3px 0 #1d2a5b33;touch-action:none;cursor:grab;transition:background .2s,transform .15s}
+.pool .chip{background:#fff;border:2px solid #1d2a5b18}
+.chip.ok{background:var(--leaf);color:#fff;box-shadow:0 3px 0 #0f6b37}
+.chip.src{opacity:.25}
+.chip.ph{background:transparent;box-shadow:none;border:3px dashed var(--gold);color:transparent;padding:10px 6px;min-width:44px}
+.chip.shake{animation:shake .4s}
+.drag{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.12) rotate(-2deg);box-shadow:0 10px 24px #1d2a5b55}
+.note{min-height:24px;font-size:16px}
+.big{font-family:var(--fd);font-size:42px;line-height:1.05}
+.good{color:var(--leaf)}.bad{color:var(--coral)}
+.verse{background:#fff;border-radius:20px;padding:14px 16px;font:600 22px/1.3 var(--fd);max-width:520px}
+.verse small{display:block;font:800 14px var(--fb);color:var(--dim);margin-top:6px}
+.selfie{width:132px;height:132px;border-radius:50%;background:var(--bg2);border:4px dashed var(--gold);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--gold);font-weight:900;font-size:15px;line-height:1.2}
+.selfie img{width:100%;height:100%;object-fit:cover}.selfie.need{border-color:var(--coral);color:var(--coral)}
+.net{font-size:13px;color:var(--dim);padding:6px;text-align:center}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="top none" id="top"><b id="tname">VKMI Verse Scramble Race</b><span id="tscore"></span><a href="#" id="change" class="hidden">Change</a></div>
+<div class="wrap" id="view"><h2>Connecting…</h2></div>
+<div class="net" id="net"></div>
+
+<script>window.BB_NS = "vkmiverse/v1/";</script>
+<script src="../vendor/mqtt.min.js"></script>
+<script src="../net.js"></script>
+<script src="../fx.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const P = BBNet.params;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+// Same saved name, selfie and id as the other VKMI games, so returning players join in one tap.
+let pid = store.get("bb_pid", "");
+if (!/^[a-z0-9]{6,20}$/.test(pid)) { pid = Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, "x").padEnd(8, "x"); store.set("bb_pid", pid); }
+let room = (P.get("r") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+let name = store.get("bb_name", ""), team = parseInt(store.get("bb_team", "-1"), 10), photo = store.get("bb_photo", "");
+let S = null, client = null, joining = false, editing = false, lastKey = "", celebrated = "";
+// This phone's board for the current verse: `line` is the order being built (tile indexes); the rest stay in the pool.
+let board = { qid: "", line: [], seq: 0, sent: {} }, drag = null, boardKey = "";
+
+function send(m) { if (client && client.connected) client.publish(BBNet.topicPlayers(room), JSON.stringify({ ...m, pid }), { qos: 1 }); }
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+
+function askRoom() {
+  $("view").innerHTML = `<img src="../logo.png" alt="" style="height:54px"><h1>Join the game</h1><p>Type the 4-letter code shown on the TV</p>
+    <input id="rc" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE"><button class="go" id="rgo">Join</button>`;
+  const go = () => { const v = $("rc").value.toUpperCase().replace(/[^A-Z]/g, ""); if (v.length === 4) { room = v; history.replaceState(null, "", "?r=" + v + (P.get("b") ? "&b=" + P.get("b") : "")); start(); } };
+  $("rgo").onclick = go; $("rc").onkeydown = (e) => e.key === "Enter" && go();
+}
+async function start() {
+  $("view").innerHTML = `<h2>Connecting…</h2><p>Room ${esc(room)}</p>`;
+  for (; !client;) {
+    client = await BBNet.playerConnect(room, {
+      onMessage: (t, m) => { if (m.v === 1 && m.game === "verse" && m.room === room) { S = m; render(); } },
+      onStatus: (st) => { $("net").textContent = st === "online" ? "" : st === "reconnecting" ? "Reconnecting…" : "Connection lost, retrying…"; if (st === "online" && S) ensureJoined(); },
+    });
+    if (!client) { $("view").innerHTML = `<h2>Can't connect yet</h2><p>Check your phone's internet. Retrying…</p>`; await new Promise((r) => setTimeout(r, 2000)); }
+  }
+  setTimeout(() => { if (!S) $("view").innerHTML = `<h2>Waiting for the TV…</h2><p>Make sure the code <b>${esc(room)}</b> matches the TV screen.</p>`; }, 5000);
+  setInterval(() => {
+    if (S && S.roster[pid]) { send({ t: "hi" }); resendIfLost(); } else if (S) ensureJoined();
+  }, 4000);
+}
+function sendJoin() {
+  if (photo && client && client.connected) client.publish(BBNet.topicPhoto(room, pid), JSON.stringify({ pid, img: photo }), { qos: 1, retain: true });
+  send({ t: "join", name, team });
+}
+function ensureJoined() { if (S && !S.roster[pid] && S.phase === "lobby" && name && photo && team >= 0 && team < S.teams.length && !editing) sendJoin(); }
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const s = Math.min(im.naturalWidth, im.naturalHeight), c = document.createElement("canvas"); c.width = c.height = 160;
+      c.getContext("2d").drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 160, 160); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.72)); };
+    im.onerror = rej; im.src = url;
+  });
+}
+function joinForm() {
+  let pick = team >= 0 && team < S.teams.length ? team : -1;
+  $("view").className = "wrap";
+  $("view").innerHTML = `<img src="../logo.png" alt="" style="height:54px"><h1>Who's playing?</h1>
+    <label class="selfie" id="selfie">${photo ? `<img src="${photo}" alt="">` : "<span>Tap to take<br>a selfie</span>"}<input type="file" id="cam" accept="image/*" capture="user" hidden></label>
+    <input id="nm" maxlength="16" placeholder="Your name" value="${esc(name)}" autocomplete="off">
+    <p>Pick your team</p>
+    <div class="teampick">${S.teams.map((t) => `<button data-t="${t.id}" style="--c:${t.color}" class="${pick === t.id ? "on" : ""}">${esc(t.name)}</button>`).join("")}</div>
+    <button class="go" id="jgo">I'm in!</button>`;
+  $("cam").onchange = async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { photo = await shrink(f); store.set("bb_photo", photo); $("selfie").classList.remove("need"); $("selfie").querySelector("span, img").outerHTML = `<img src="${photo}" alt="">`; } catch (err) {} };
+  document.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { pick = +b.dataset.t; document.querySelectorAll("[data-t]").forEach((x) => x.classList.toggle("on", x === b)); }));
+  $("jgo").onclick = () => {
+    const n = $("nm").value.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 16);
+    if (!photo) { $("selfie").animate([{ transform: "scale(1.08)" }, { transform: "none" }], 400); $("selfie").classList.add("need"); return; }
+    if (!n) { $("nm").focus(); return; }
+    if (pick < 0) { document.querySelector(".teampick").animate([{ transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "none" }], 300); return; }
+    name = n; team = pick; store.set("bb_name", name); store.set("bb_team", String(team));
+    editing = false; joining = true; lastKey = ""; sendJoin();
+    $("view").innerHTML = `<h2>Joining…</h2>`;
+    setTimeout(() => { if (S && !S.roster[pid]) { joining = false; render(); } }, 6000);
+  };
+}
+const ptsAt = (left) => Math.round((100 + 400 * Math.max(0, left) / 25) / 10) * 10;
+
+// ---------- the word board ----------
+function sendOrder() { board.seq = Math.max(board.seq + 1, Date.now()); board.sentAt = Date.now(); board.sent[board.seq] = board.line.slice(); send({ t: "ord", qid: S.qid, o: board.line, s: board.seq }); }
+function resendIfLost() { // if the TV never saw our latest order (lost message), send it again
+  if (!S || S.phase !== "q" || board.qid !== S.qid || !board.seq) return;
+  const g = S.prog[pid]; if (g && g.f) return;
+  if ((!g || g.s < board.seq) && Date.now() - board.sentAt > 2500) sendOrder();
+}
+// Green words: the TV told us how many words were right for an order we sent; keep them green while the start of the line is unchanged.
+function greens() {
+  const g = S.prog && S.prog[pid]; if (!g) return 0; if (g.f) return board.line.length;
+  const L = board.sent[g.s]; if (!L) return 0;
+  let k = 0; while (k < g.c && board.line[k] === L[k]) k++; return k;
+}
+function drawBoard() {
+  const g = S.prog[pid] || {}, n = S.tiles.length, ok = greens();
+  const line = board.line, inLine = new Set(line), pool = S.tiles.map((_, i) => i).filter((i) => !inLine.has(i));
+  const key = JSON.stringify([S.qid, line, ok, !!g.f]);
+  if (key === boardKey && $("line")) return;
+  boardKey = key;
+  const chip = (i, z, k) => `<span class="chip ${z === "line" && k < ok ? "ok" : ""}" data-i="${i}" data-z="${z}">${esc(S.tiles[i])}</span>`;
+  let note = "Tap a word or drag it into place";
+  if (g.f) note = "";
+  else if (line.length === n && g.s === board.seq) note = ok ? `<b class="good">${ok} right so far.</b> Fix the words after the green ones!` : `<span class="bad">The first word isn't right yet.</span>`;
+  else if (ok) note = `<b class="good">${ok} word${ok > 1 ? "s" : ""} in the right spot!</b>`;
+  $("view").className = "wrap game";
+  $("view").innerHTML = `<div class="timer" id="tleft"></div><div class="ref">${esc(S.ref)}</div>
+    <div class="lbl">Your verse</div>
+    <div class="line" id="line">${line.length ? line.map((i, k) => chip(i, "line", k)).join("") : `<span class="empty">Tap or drag the words here, in order</span>`}</div>
+    ${g.f ? `<div class="big good">Finished! #${S.fin.indexOf(pid) + 1}</div><p>Watch the race on the TV…</p>` :
+      `<div class="lbl">Words</div><div class="pool" id="pool">${pool.map((i) => chip(i, "pool")).join("") || `<span class="empty" style="color:var(--dim);font-size:15px;margin:auto">All words placed</span>`}</div>`}
+    <p class="note">${note}</p>`;
+  if (line.length === n && !g.f && g.s === board.seq && ok < n) { const bad = $("line").children[ok]; if (bad) bad.classList.add("shake"); }
+  drawTimer();
+}
+function drawTimer() { const tl = $("tleft"); if (tl && S) tl.innerHTML = `${S.left}s<small>${S.prog[pid] && S.prog[pid].f ? "" : `finish now for ${ptsAt(S.left)} pts`}</small>`; }
+function changed() { sendOrder(); vib(15); drawBoard(); }
+
+// Drag and drop with pointer events (works for touch and mouse). A short tap moves the word between the pool and the verse.
+document.addEventListener("pointerdown", (e) => {
+  const c = e.target.closest(".chip[data-i]");
+  if (!c || !S || S.phase !== "q" || (S.prog[pid] && S.prog[pid].f)) return;
+  e.preventDefault();
+  drag = { i: +c.dataset.i, z: c.dataset.z, x0: e.clientX, y0: e.clientY, el: c, on: false, id: e.pointerId };
+});
+document.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.on) {
+    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 8) return;
+    drag.on = true; drag.ghost = drag.el.cloneNode(true); drag.ghost.classList.add("drag"); drag.ghost.classList.remove("shake"); document.body.appendChild(drag.ghost);
+    drag.el.classList.add("src"); vib(10);
+  }
+  e.preventDefault();
+  drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+  const zone = dropZone(e.clientX, e.clientY);
+  $("line").classList.toggle("over", zone === "line"); const pl = $("pool"); if (pl) pl.classList.toggle("over", zone === "pool");
+  placeHolder(zone === "line" ? insertAt(e.clientX, e.clientY, drag.i) : -1);
+}, { passive: false });
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if (d.ghost) d.ghost.remove();
+  const line = board.line.filter((x) => x !== d.i);
+  if (!d.on) { // tap
+    board.line = d.z === "pool" ? board.line.concat(d.i) : line;
+    return changed();
+  }
+  const zone = e.type === "pointercancel" ? "" : dropZone(e.clientX, e.clientY);
+  if (zone === "line") { const at = insertAt(e.clientX, e.clientY, d.i); line.splice(at, 0, d.i); board.line = line; }
+  else if (zone === "pool" && d.z === "line") board.line = line;
+  boardKey = ""; // redraw (also clears the placeholder)
+  if (zone) changed(); else drawBoard();
+}
+document.addEventListener("pointerup", endDrag);
+document.addEventListener("pointercancel", endDrag);
+function dropZone(x, y) {
+  const inR = (el, pad) => { if (!el) return false; const r = el.getBoundingClientRect(); return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad; };
+  if (inR($("line"), 24)) return "line";
+  if (inR($("pool"), 24)) return "pool";
+  return "";
+}
+// Where in the verse line would the word go? Reading order: rows top to bottom, then left to right.
+function insertAt(x, y, skip) {
+  const chips = [...$("line").querySelectorAll(".chip[data-i]")].filter((c) => +c.dataset.i !== skip);
+  for (let k = 0; k < chips.length; k++) {
+    const r = chips[k].getBoundingClientRect();
+    if (y < r.top) return k;
+    if (y <= r.bottom && x < r.left + r.width / 2) return k;
+  }
+  return chips.length;
+}
+function placeHolder(at) {
+  const line = $("line"); let ph = line.querySelector(".ph");
+  if (at < 0) { if (ph) ph.remove(); return; }
+  if (!ph) { ph = document.createElement("span"); ph.className = "chip ph"; ph.textContent = "·"; }
+  const empty = line.querySelector(".empty"); if (empty) empty.remove();
+  const chips = [...line.querySelectorAll(".chip[data-i]")].filter((c) => +c.dataset.i !== drag.i);
+  const before = chips[at];
+  if (before) { if (ph.nextSibling !== before) line.insertBefore(ph, before); } else if (line.lastChild !== ph) line.appendChild(ph);
+}
+
+function render() {
+  if (!S) return;
+  const me = S.roster[pid];
+  if (me) joining = false;
+  if (!me && S.phase !== "lobby") { editing = false; joining = false; if (lastKey !== "locked") { lastKey = "locked"; $("view").className = "wrap"; $("view").innerHTML = `<div class="big">Game in progress</div><p>Joining is locked while a game is being played. You can join when the next game starts.</p>`; } return; }
+  if (!me && name && photo && team >= 0 && team < S.teams.length && !editing && !joining) { joining = true; sendJoin(); setTimeout(() => (joining = false), 5000); }
+  const top = $("top");
+  if (me && !editing) {
+    const t = S.teams[me.t]; top.className = "top"; top.style.setProperty("--tc", t.color);
+    $("tname").textContent = `${me.n} · ${t.name}`; $("tscore").textContent = t.score + " pts";
+    $("change").classList.toggle("hidden", S.phase !== "lobby");
+  } else { top.className = "top none"; $("tname").textContent = "VKMI Verse Scramble Race"; $("tscore").textContent = ""; $("change").classList.add("hidden"); }
+  if (editing || (!me && !joining)) { if (lastKey !== "join") { lastKey = "join"; joinForm(); } return; }
+  if (!me) return;
+
+  if (S.phase === "q") {
+    if (board.qid !== S.qid) { board = { qid: S.qid, line: [], seq: 0, sent: {} }; boardKey = ""; }
+    lastKey = "q" + S.qid;
+    if (!drag || !drag.on) drawBoard(); else drawTimer();
+    return;
+  }
+  if (drag) { if (drag.ghost) drag.ghost.remove(); drag = null; }
+  const key = JSON.stringify([S.phase, S.qid, S.count, me.t, S.phase === "final" && S.teams.map((t) => t.score)]);
+  if (key === lastKey) return;
+  lastKey = key;
+  const v = $("view"); v.className = "wrap";
+  if (S.phase === "lobby") {
+    v.innerHTML = `<div class="big">You're in!</div><p>Team <b style="color:${S.teams[me.t].color}">${esc(S.teams[me.t].name)}</b></p><p>Look at the TV. The game starts soon.</p><p>Tip: tap the words in order, or drag them around. Green means right!</p>`;
+  } else if (S.phase === "ready") {
+    v.innerHTML = `<img src="../logo.png" alt="" style="height:60px"><div class="big">${S.count > 0 ? S.count : "Go!"}</div><p>Verse ${S.qn + 1} of ${S.total}. Get ready to unscramble!</p>`;
+  } else if (S.phase === "ans" && S.res) {
+    const R = S.res, pts = R.pts[pid] || 0, g = S.prog[pid], done = !!(g && g.f);
+    v.innerHTML = (done ? `<div class="big good">Finished! +${pts}</div>` : pts ? `<div class="big">Almost! +${pts}</div>` : `<div class="big bad">Out of time</div>`) +
+      `<div class="verse">${esc(R.verse.join(" "))}<small>${esc(S.ref)} (KJV)</small></div>` +
+      (R.fast && R.fast.pid === pid ? `<p class="good">⚡ You were the first to finish!</p>` : done ? `<p>You finished #${S.fin.indexOf(pid) + 1}</p>` : `<p>Words in the right spot earn ${10} pts each</p>`);
+    if (celebrated !== S.qid) { celebrated = S.qid; if (done) { FX.confetti(); vib([40, 40, 40]); } else { FX.sad(pts ? "So close!" : "Out of time!"); vib(200); } }
+  } else if (S.phase === "final") {
+    const r = S.teams.slice().sort((a, b) => b.score - a.score), mine = S.teams[me.t];
+    const won = r[0].score === mine.score && mine.score > 0;
+    if (celebrated !== "final" + S.qid) { celebrated = "final" + S.qid; won ? FX.confetti(5000, 220) : FX.sad("Next time!"); }
+    v.innerHTML = `<div class="big ${won ? "good" : ""}">${won ? "Your team won!" : "Game over"}</div><p>Team ${esc(mine.name)}: ${mine.score} points</p><p>You scored ${(S.pp && S.pp[pid]) || 0} points</p><p>Look at the TV for the rankings</p>`;
+  }
+}
+$("change").onclick = (e) => { e.preventDefault(); editing = true; lastKey = ""; render(); };
+window.__vp = { get S() { return S; }, get board() { return board; } }; // for testing
+if (room.length === 4) start(); else askRoom();
+}
+</script>
+</body>
+</html>
