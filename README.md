@@ -15,3 +15,7 @@ A blurred cartoon of a Bible character sharpens over 25 seconds while four clues
 ## Game 3: VKMI Verse Scramble Race (`/verse-race/`)
 
 The words of a Bible verse (NKJV, credit line shown on the TV) land on every phone in jumbled order. Players tap or drag them back into order within 25 seconds; words in the right spot from the start turn green. The TV shows a live race lane per team with each player's face moving toward the finish flag. Finishing earlier scores more (500 down to 100); unfinished players get 10 points per word in the right spot. Team score per verse is the average of its players. Verses live in `verse-race/verses.js` (` / ` marks the tile breaks). Host keys: Space = next, R = stop the race, Esc = end game, F = full screen.
+
+## Game 4: VKMI Fact or Fake (`/fact-or-fake/`)
+
+The TV shows a statement about the Bible. Everyone swipes their phone card right for FACT or left for FAKE (one swipe each, within 25 seconds). The TV shows a live tally: a tug-of-war bar and each player's face dropping into the FAKE or FACT zone. After a short drum roll the answer is stamped on the card with a short explanation. Right answers score more the faster they were swiped (500 down to 100); team score per statement is the average of its players. Statements live in `fact-or-fake/facts.js`; the look lives in `fact-or-fake/theme.css`. Host keys: Space = next, R = stop voting / reveal now, Esc = end game, F = full screen.

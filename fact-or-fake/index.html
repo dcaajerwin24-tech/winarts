@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VKMI Fact or Fake – TV screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--fact:#2fb36a;--fake:#e8453c;--on:#1b1640;--fd:"Lilita One",system-ui,sans-serif;--fb:"Nunito",system-ui,sans-serif;--card:var(--bg2);--cardink:var(--ink)}
+body{height:100vh;display:grid;grid-template-rows:auto 1fr auto;font-size:clamp(16px,1.25vw,30px);font-family:var(--fb)}
+h1,h2,h3,.logo{font-family:var(--fd)}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1.2em;padding:1.1vh 2.2vw}
+.crown{height:11vh;max-height:120px;filter:drop-shadow(0 .4vh 0 #0006)}
+header .right{display:flex;gap:.6em;align-items:center;justify-content:flex-end;font-size:.9em}
+.logo{font-size:2.1em;color:var(--gold);line-height:1}
+.logo small{display:block;font:800 .38em var(--fb);color:var(--dim);letter-spacing:.04em;margin-top:.3em}
+.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:900;font-size:1.05em;white-space:nowrap}
+.pill b{color:var(--gold)}
+#net.ok{color:var(--leaf)}#net.bad{color:var(--coral)}
+#qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+main{padding:0 2.2vw;display:grid;min-height:0}
+/* lobby */
+#lobby{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3vw;align-items:center}
+.joinbox{background:var(--bg2);border-radius:28px;padding:3vh 2.4vw;text-align:center;box-shadow:0 20px 60px #0005}
+.joinbox h2{font-size:2.6em;color:var(--gold)}
+#qr{background:#fff;border-radius:22px;padding:14px;width:min(38vh,28vw);aspect-ratio:1;margin:2.2vh auto}
+.noscan{background:#0003;border-radius:18px;padding:1.2vh 1vw;text-align:left;display:grid;gap:.4em;font-size:1.05em}
+.ns-h{font-family:var(--fd);color:var(--gold);font-size:1.3em}
+.url{color:var(--ink);word-break:break-all}.codebig{font-family:var(--fd);font-weight:400;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
+.av{display:inline-grid;place-items:center;width:var(--s,1.6em);height:var(--s,1.6em);border-radius:50%;overflow:hidden;background:var(--c,#555);color:#fff;font-family:var(--fd);border:.12em solid var(--c,#fff);vertical-align:middle;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.side h3{font-size:1.6em;margin:2.2vh 0 1.2vh}
+.how{background:var(--bg2);border-radius:22px;padding:1em 1.2em;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2em;align-items:center}
+.how .mini{display:flex;gap:.4em;transform:rotate(-4deg)}
+.how .mini span{border-radius:10px;padding:.2em .6em;font:400 1.1em var(--fd);color:#fff}
+.how p{margin:0;color:var(--dim);font-size:.95em}.how p b{color:var(--ink)}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2vw;margin-top:2vh}
+.tcard{background:var(--bg2);border-radius:20px;padding:.8em 1em;border-top:8px solid var(--c)}
+.tcard h5{margin:0 0 .3em;font:400 1.3em var(--fd);color:var(--c)}
+.tcard ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}
+.tcard li{background:#0003;border-radius:99px;padding:.15em .7em;font-size:.95em;display:inline-flex;align-items:center;gap:.4em}.tcard li b{color:var(--c)}
+.tcard li.away{opacity:.4}.tcard .empty{color:var(--dim);font-size:.85em}
+.startrow{display:flex;gap:1vw;align-items:center;margin-top:2.4vh;flex-wrap:wrap}
+.startrow button.big{font-size:1.5em;padding:.55em 1.6em}
+.len button{background:var(--bg2);color:var(--ink);padding:.45em .9em}
+.len button.on{background:var(--bg3);outline:3px solid var(--gold)}
+.hint{color:var(--dim);font-size:.85em}
+.credit{color:var(--dim);font:700 .7em var(--fb);opacity:.85}
+.swap{color:var(--sky);font-size:.9em}
+/* round */
+#round,#ready,#final{display:grid}
+#round{grid-template-rows:auto minmax(0,1fr);gap:2vh;padding-bottom:1vh;align-content:stretch}
+.qtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.6vw;align-items:center}
+.stmt{position:relative;background:var(--card);color:var(--cardink);border-radius:26px;padding:2.2vh 2.4vw;min-height:20vh;display:grid;align-content:center;box-shadow:0 1.2vh 3vh #0004}
+.stmt .tag{font:900 .8em var(--fb);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.stmt h2{font:400 2.7em/1.15 var(--fd);margin:.15em 0 0;animation:pop .45s ease-out}
+.stmt .why{font-size:1.25em;margin-top:.8vh;font-weight:800;animation:pop .45s ease-out .5s backwards}
+.stmt.ans{padding-right:24vw}
+.stamp{position:absolute;right:2.5vw;top:50%;transform:translateY(-50%) rotate(-12deg);font:400 4.4em/1 var(--fd);color:var(--sc);border:.12em solid var(--sc);border-radius:.18em;padding:.06em .3em;background:color-mix(in srgb,var(--card) 80%,transparent);animation:stamp .5s cubic-bezier(.2,1.8,.4,1) both;letter-spacing:.04em;pointer-events:none}
+.clock{width:12vh;height:12vh;border-radius:50%;display:grid;place-content:center;background:var(--bg2);border:.8vh solid var(--gold);font-family:var(--fd);font-size:5.6vh;line-height:.9;color:var(--gold);text-align:center}
+.clock small{font:900 1.6vh var(--fb);color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
+.clock.drum{font-size:3vh;animation:shake .25s infinite}
+/* tally */
+.tally{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.4vh;min-height:0}
+.tug{position:relative;height:5.5vh;border-radius:99px;overflow:hidden;display:flex;background:var(--bg3);box-shadow:inset 0 0 0 .4vh #0002}
+.tug div{transition:flex-grow .6s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:center;font:400 1.5em var(--fd);color:#fff;padding:0 1em;white-space:nowrap;overflow:hidden;min-width:0}
+.tug .tf{background:var(--fake)}.tug .tt{background:var(--fact);justify-content:flex-end}
+.tug .tw{background:transparent;padding:0}
+.zones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2vw;min-height:0}
+.zone{position:relative;border-radius:28px;padding:1.4vh 1.4vw;background:color-mix(in srgb,var(--zc) 16%,var(--bg2));border:.5vh solid color-mix(in srgb,var(--zc) 55%,transparent);display:grid;grid-template-rows:auto minmax(0,1fr);gap:1vh;min-height:0;transition:opacity .5s,filter .5s,transform .5s}
+.zone h3{display:flex;align-items:center;gap:.4em;font:400 2.6em/1 var(--fd);color:var(--zc)}
+.zone h3 .n{margin-left:auto;font-size:1.2em}
+.zone h3 .arrow{font-size:.6em;opacity:.7}
+.faces{display:flex;flex-wrap:wrap;gap:1.2vh;align-content:flex-start;overflow:hidden}
+.face{position:relative;animation:drop .5s cubic-bezier(.2,1.5,.4,1) backwards}
+.face i{position:absolute;left:50%;bottom:-.9vh;transform:translateX(-50%);background:var(--gold);color:var(--on);font:400 1.7vh var(--fd);font-style:normal;border-radius:99px;padding:0 .5em;white-space:nowrap;border:.25vh solid #fff}
+.zone.win{transform:scale(1.02);box-shadow:0 0 0 .6vh var(--zc),0 0 6vh color-mix(in srgb,var(--zc) 60%,transparent)}
+.zone.lose{opacity:.45;filter:grayscale(.8)}
+.zones.drum .zone{animation:shake .3s infinite}
+.zones.drum .zone:nth-child(2){animation-delay:.15s}
+.waiting{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;color:var(--dim);font-size:1.05em;min-height:2.4em}
+.waiting .av{opacity:.55}
+.sum{display:flex;gap:1.4vw;flex-wrap:wrap;align-items:center;justify-content:center;font-size:1.15em}
+.sum>span{background:var(--bg2);border-left:8px solid var(--c);border-radius:14px;padding:.3em .9em}
+.sum b{color:var(--leaf)}
+/* get ready */
+#ready{place-items:center;text-align:center}
+#ready .big{font-family:var(--fd);font-size:clamp(60px,9vw,220px);color:var(--gold);animation:pop .4s}
+#ready .sub{font-size:1.6em;color:var(--dim)}
+/* final */
+#final{place-items:center;text-align:center}
+#final h2{font-size:clamp(44px,4.6vw,120px);color:var(--gold)}
+#final .podium{display:flex;gap:2vw;justify-content:center;align-items:flex-end;margin:2.5vh 0}
+.pod{background:var(--c);color:#fff;border-radius:24px 24px 0 0;width:16vw;padding:.8em .5em;font-family:var(--fd);font-size:1.6em}.pod b{display:block;font-size:1.6em}
+.ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;width:min(1300px,90vw);margin:0 auto 2.5vh;text-align:left}
+.rank{background:var(--bg2);border-radius:20px;padding:1.2vh 1.2vw;border-top:8px solid var(--c)}
+.rank h5{margin:0 0 .5vh;font:400 1.5em var(--fd);color:var(--c)}
+.rank ol{margin:0;padding:0;list-style:none;display:grid;gap:.5vh}
+.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:var(--fd);font-weight:400;color:var(--c)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-.4vh) rotate(-.4deg)}75%{transform:translateX(.4vh) rotate(.4deg)}}
+@keyframes drop{from{transform:translateY(-12vh) scale(.6);opacity:0}}
+@keyframes stamp{from{transform:translateY(-50%) rotate(-12deg) scale(3);opacity:0}to{transform:translateY(-50%) rotate(-12deg) scale(1);opacity:1}}
+footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wrap:wrap}
+.scores{display:flex;gap:1vw;flex:1;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:.6em;background:var(--bg2);border-radius:18px;padding:.35em 1em .35em .45em;font-size:1.3em}
+.score i{width:1.3em;height:1.3em;border-radius:50%;background:var(--c)}
+.score b{font-family:var(--fd);font-weight:400;font-size:1.25em;color:var(--c)}
+.score.bump{animation:pop .5s}
+.controls{display:flex;gap:.5vw;flex-wrap:wrap}
+.controls button{font-size:.95em;padding:.5em .9em}
+.controls .ghost{background:var(--bg2);color:var(--ink)}
+.controls kbd{font:900 .75em var(--fb);opacity:.65;margin-left:.3em}
+#err{position:fixed;inset:auto 2vw 2vh auto;background:var(--coral);color:#fff;padding:1em 1.4em;border-radius:16px;max-width:40vw}
+</style>
+<link rel="stylesheet" href="theme.css" id="theme">
+</head>
+<body>
+<header>
+  <div class="logo">VKMI Fact or Fake<small>Swipe your phone: is it in the Bible, or not?</small></div>
+  <img class="crown" src="../logo.png" alt="VKMI crown">
+  <div class="right">
+    <div class="pill" id="rnd"></div>
+    <div class="pill">Code <b id="hcode">····</b></div>
+    <div class="pill" id="net">Connecting…</div>
+    <button id="fs" class="ghostbtn" style="background:var(--bg2);color:var(--ink)">Full screen</button>
+  </div>
+</header>
+
+<main>
+  <section id="lobby" style="display:grid">
+    <div class="joinbox">
+      <h2>Scan to play</h2>
+      <div id="qr"></div>
+      <div class="noscan"><div class="ns-h">Phone can't scan?</div>
+        <div>1. Open <b class="url" id="url"></b></div>
+        <div>2. Type the code <b class="codebig" id="code">····</b></div></div>
+    </div>
+    <div class="side">
+      <div class="how"><div class="mini"><span style="background:var(--fake)">◀ FAKE</span><span style="background:var(--fact)">FACT ▶</span></div>
+        <p><b>The TV shows a statement about the Bible.</b> Swipe right if it's a <b>FACT</b>, swipe left if it's a <b>FAKE</b>. You get one swipe, so think fast but careful! Watch the <b>live tally</b> on the TV, then the big reveal. <b>Right answers score more the faster you swipe</b> (500 down to 100). Team score is the average of its players, so team sizes don't matter.</p></div>
+      <h3>Teams <span class="hint" id="pcount"></span></h3>
+      <div class="teams" id="teams"></div>
+      <div class="startrow">
+        <button class="big" id="start">Start game</button>
+        <span class="len" id="len"></span>
+      </div>
+      <div class="startrow" style="margin-top:1.4vh"><span class="hint">Space = next step · R = reveal now · Esc = end game · F = full screen</span></div>
+      <div class="credit" style="margin-top:1.2vh">Scripture quotations taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</div>
+      <div class="startrow" style="margin-top:.8vh"><a class="swap" href="../">Switch to Bible Buzzer Blitz</a><a class="swap" href="../who-am-i/">Switch to Who Am I? Reveal</a><a class="swap" href="../verse-race/">Switch to Verse Scramble Race</a></div>
+    </div>
+  </section>
+
+  <section id="ready" class="hidden"><div><div class="sub" id="rsub"></div><div class="big" id="rbig"></div></div></section>
+
+  <section id="round" class="hidden">
+    <div class="qtop" id="qtop"></div>
+    <div class="tally" id="tally"></div>
+  </section>
+
+  <section id="final" class="hidden">
+    <div>
+      <h2 id="fwin"></h2>
+      <div class="podium" id="podium"></div>
+      <div class="ranks" id="ranks"></div>
+      <button id="again" style="font-size:1.6em">Play again</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="scores" id="scores"></div>
+  <div class="controls" id="controls"></div>
+</footer>
+<div id="err" class="hidden"></div>
+
+<script>window.BB_NS = "vkmifof/v1/";</script>
+<script src="../vendor/mqtt.min.js"></script>
+<script src="../vendor/qrcode.js"></script>
+<script src="../net.js"></script>
+<script src="../fx.js"></script>
+<script src="facts.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const TEAMS = [{ id: 0, name: "Lions", color: "#ff6fb5", icon: "🦁" }, { id: 1, name: "Doves", color: "#5ec8ff", icon: "🕊️" }];
+const LENGTHS = [5, 10, 15, 20];
+const ROUND = 25, DRUM = 3, AUTO_NEXT = 10, MAX_PTS = 500, MIN_PTS = 100;
+const SAVE_KEY = "fof_host_v1", HKEY = "fof_host_secret_v1";
+
+// ---------- state ----------
+// S is broadcast to the phones. H holds the statement index and start time; the answer stays on the TV until the reveal.
+let photos = {}; try { photos = JSON.parse(localStorage.getItem("bb_photos") || "{}"); } catch (e) {}
+let S, H = { fi: -1, t0: 0 }, client = null;
+const seen = {};
+function newRoom() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ"; let r = ""; for (let i = 0; i < 4; i++) r += A[Math.floor(Math.random() * A.length)]; return r; }
+function freshState(room) {
+  return { v: 1, game: "fof", room, phase: "lobby", total: 10, qn: 0, qid: "", s: "", left: ROUND, votes: {}, res: null,
+    teams: TEAMS.map((t) => ({ ...t, score: 0 })), roster: {}, seq: 0, pp: {}, saved: Date.now() };
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+  if (saved && saved.v === 1 && saved.game === "fof" && Date.now() - saved.saved < 8 * 3600e3) S = saved;
+  const h = JSON.parse(localStorage.getItem(HKEY) || "null"); if (h) H = h;
+} catch (e) {}
+if (!S) S = freshState(newRoom());
+const P = BBNet.params;
+
+// ---------- sound ----------
+let ac = null;
+function tone(freqs, dur = 0.18, type = "square", vol = 0.12) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume();
+    let t = ac.currentTime;
+    for (const f of freqs) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur); t += dur * 0.85; }
+  } catch (e) {}
+}
+const SFX = { right: () => tone([523, 659, 784, 1046], 0.13, "triangle", 0.2), wrong: () => tone([200, 140], 0.3, "sawtooth", 0.14),
+  vote: () => tone([880], 0.05, "sine", 0.07), tick: () => tone([1200], 0.04, "sine", 0.06),
+  drum: () => tone(Array(12).fill(0).map((_, i) => 90 + (i % 2) * 12), 0.08, "triangle", 0.25),
+  win: () => tone([523, 659, 784, 1046, 784, 1046], 0.16, "triangle", 0.2), go: () => tone([392, 523, 784], 0.12, "triangle", 0.18) };
+document.addEventListener("pointerdown", () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} }, { once: true });
+
+// ---------- network ----------
+let pushQueued = false;
+function save() { S.saved = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); localStorage.setItem(HKEY, JSON.stringify(H)); } catch (e) {} }
+function push() {
+  save(); render();
+  if (pushQueued) return; pushQueued = true;
+  setTimeout(() => { pushQueued = false; if (client && client.connected) client.publish(BBNet.topicState(S.room), JSON.stringify(S), { qos: 1, retain: true }); }, 60);
+}
+function setNet(txt, cls) { const n = $("net"); n.textContent = txt; n.className = "pill " + (cls || ""); }
+async function connect() {
+  setNet("Connecting…");
+  const res = await BBNet.hostConnect(S.room, {
+    onMessage: (topic, m) => (topic.includes("/photo/") ? onPhoto(m) : onPlayer(m)),
+    onStatus: (st) => { if (st === "online") { setNet("● Online", "ok"); if (client) push(); } else if (st === "reconnecting" || st === "offline") setNet("Reconnecting…", "bad"); },
+  });
+  if (!res) { setNet("Offline", "bad"); showErr("Can't reach the game server. Check the laptop's internet connection, then reload this page."); return; }
+  client = res.client; S.broker = res.index; setNet("● Online", "ok"); drawQR(); push();
+}
+function showErr(msg) { const e = $("err"); e.textContent = msg; e.classList.remove("hidden"); }
+function joinUrl() {
+  const u = new URL("play.html", location.href); u.search = ""; u.searchParams.set("r", S.room);
+  if (S.broker >= 0) u.searchParams.set("b", S.broker); else if (P.get("broker")) u.searchParams.set("broker", P.get("broker"));
+  return u.toString();
+}
+function drawQR() {
+  const q = qrcode(0, "M"); q.addData(joinUrl()); q.make(); $("qr").innerHTML = q.createImgTag(10, 0);
+  const short = new URL("play.html", location.href); $("url").textContent = short.host + short.pathname;
+}
+
+// ---------- players ----------
+function cleanName(n) { return Array.from(String(n || "")).filter((ch) => { const c = ch.codePointAt(0); return c > 31 && !(c >= 127 && c <= 159) && !(c >= 0x200b && c <= 0x200f) && !(c >= 0x2028 && c <= 0x202e); }).join("").trim().slice(0, 16); }
+function onPhoto(m) {
+  if (typeof m.pid !== "string" || !/^[a-z0-9]{6,20}$/.test(m.pid)) return;
+  if (typeof m.img !== "string" || m.img.length > 60000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.img)) return;
+  photos[m.pid] = m.img; try { localStorage.setItem("bb_photos", JSON.stringify(photos)); } catch (e) {}
+  tallyFor = ""; render();
+}
+function avInner(pid) { const p = S.roster[pid]; return photos[pid] ? `<img src="${photos[pid]}" alt="">` : esc(p ? p.n.slice(0, 1).toUpperCase() : "?"); }
+function av(pid, size) {
+  const p = S.roster[pid]; const c = p ? teamColor(p.t) : "#888";
+  return `<span class="av" style="--c:${c};--s:${size || "1.6em"}">${avInner(pid)}</span>`;
+}
+function onPlayer(m) {
+  const pid = typeof m.pid === "string" && /^[a-z0-9]{6,20}$/.test(m.pid) ? m.pid : null;
+  if (!pid) return;
+  const isNew = !seen[pid]; seen[pid] = Date.now();
+  if (m.t === "join") {
+    const name = cleanName(m.name), team = Number(m.team);
+    if (!name || !(team >= 0 && team < TEAMS.length)) return;
+    const prev = S.roster[pid];
+    if (!prev && Object.keys(S.roster).length >= 60) return;
+    if (S.phase !== "lobby" && (!prev || prev.t !== team)) return; // joining is locked once the game starts
+    if (!prev || prev.n !== name || prev.t !== team) { S.roster[pid] = { n: name, t: team, o: prev && prev.t === team ? prev.o : ++S.seq }; push(); }
+    else if (isNew) render();
+    return;
+  }
+  if (!S.roster[pid]) return;
+  if (isNew) render();
+  if (m.t === "vote") onVote(pid, m.qid, m.v);
+}
+setInterval(() => { if (S.phase === "lobby") renderTeams(); }, 5000);
+
+// ---------- game flow ----------
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let deck = [];
+function buildDeck() {
+  let used = []; try { used = JSON.parse(localStorage.getItem("fof_used") || "[]"); } catch (e) {}
+  const all = FACTS.map((_, i) => i), u = new Set(used);
+  let fresh = shuffle(all.filter((i) => !u.has(i)));
+  if (fresh.length < S.total) { try { localStorage.setItem("fof_used", "[]"); } catch (e) {} fresh = fresh.concat(shuffle(all.filter((i) => u.has(i)))); }
+  // Avoid long runs of the same answer: no more than 2 FACTs or FAKEs in a row where possible.
+  const out = [];
+  while (fresh.length) {
+    const run = out.length >= 2 && FACTS[out[out.length - 1]].t === FACTS[out[out.length - 2]].t ? FACTS[out[out.length - 1]].t : null;
+    let k = run === null ? 0 : fresh.findIndex((i) => FACTS[i].t !== run); if (k < 0) k = 0;
+    out.push(fresh.splice(k, 1)[0]);
+  }
+  deck = out;
+}
+function markUsed(i) { try { const u = JSON.parse(localStorage.getItem("fof_used") || "[]"); u.push(i); localStorage.setItem("fof_used", JSON.stringify(u)); } catch (e) {} }
+function activeTeams() { const s = new Set(Object.values(S.roster).map((p) => p.t)); return TEAMS.map((t) => t.id).filter((id) => s.has(id)); }
+
+function startGame() { S.teams.forEach((t) => (t.score = 0)); S.qn = 0; S.pp = {}; buildDeck(); getReady(); }
+function getReady() {
+  if (S.qn >= S.total) return finish();
+  S.phase = "ready"; S.count = 3; S.res = null; S.s = ""; S.votes = {}; push(); SFX.tick();
+}
+function startRound() {
+  if (!deck.length) buildDeck();
+  const fi = deck.shift(); markUsed(fi);
+  H = { fi, t0: Date.now() };
+  S.qn++; S.qid = S.room + "-" + Date.now().toString(36);
+  S.phase = "q"; S.left = ROUND; S.s = FACTS[fi].s; S.votes = {}; S.res = null; S.next = 0;
+  SFX.go(); push();
+}
+function ptsAt(ms) { const f = Math.max(0, Math.min(1, 1 - ms / (ROUND * 1000))); return Math.round((MIN_PTS + (MAX_PTS - MIN_PTS) * f) / 10) * 10; }
+// One swipe per phone per statement: 1 = FACT, 0 = FAKE. The first vote counts.
+function onVote(pid, qid, v) {
+  if (S.phase !== "q" || qid !== S.qid || (v !== 0 && v !== 1) || S.votes[pid]) return;
+  S.votes[pid] = { v, ms: Date.now() - H.t0, o: Object.keys(S.votes).length };
+  SFX.vote();
+  if (Object.keys(S.votes).length >= Object.keys(S.roster).length && S.left > 2) S.left = 2; // everyone voted: go to the reveal soon
+  push();
+}
+// Stop voting, then a short drum roll with the tally on screen before the answer.
+function stopVoting() {
+  if (S.phase !== "q") return;
+  S.phase = "drum"; S.left = 0; S.drum = DRUM; SFX.drum(); push();
+}
+function reveal() {
+  if (S.phase === "q") return stopVoting();
+  if (S.phase !== "drum") return;
+  const f = FACTS[H.fi], ans = f.t ? 1 : 0, pts = {}, res = {};
+  for (const [pid, p] of Object.entries(S.roster)) {
+    const r = (res[p.t] = res[p.t] || { sum: 0, n: 0, ok: 0 });
+    r.n++;
+    const g = S.votes[pid];
+    if (g && g.v === ans) { const v = ptsAt(g.ms); pts[pid] = v; r.sum += v; r.ok++; S.pp[pid] = (S.pp[pid] || 0) + v; }
+  }
+  const tres = {};
+  for (const [t, r] of Object.entries(res)) { tres[t] = { pts: Math.round(r.sum / r.n), ok: r.ok, n: r.n }; S.teams[t].score += tres[t].pts; if (tres[t].pts) bump(+t); }
+  let fast = null;
+  for (const pid of Object.keys(pts)) if (!fast || S.votes[pid].ms < S.votes[fast].ms) fast = pid;
+  S.res = { t: f.t, why: f.why, pts, tres, fast: fast ? { pid: fast, ms: S.votes[fast].ms } : null };
+  S.phase = "ans"; S.next = AUTO_NEXT;
+  if (Object.keys(pts).length) { FX.confetti(); SFX.right(); } else { FX.sad(Object.keys(S.votes).length ? "It fooled everyone!" : "Nobody swiped!"); SFX.wrong(); }
+  push();
+}
+function finish() { S.phase = "final"; S.res = null; S.s = ""; SFX.win(); push(); FX.confetti(6000, 320); }
+function toLobby() { S.phase = "lobby"; S.qn = 0; S.res = null; S.s = ""; S.votes = {}; S.teams.forEach((t) => (t.score = 0)); push(); }
+let bumped = null;
+function bump(t) { bumped = t; setTimeout(() => (bumped = null), 600); }
+
+// Game clock: one tick per second.
+setInterval(() => {
+  if (S.phase === "ready") { S.count--; if (S.count <= 0) startRound(); else { SFX.tick(); push(); } }
+  else if (S.phase === "q") {
+    S.left--;
+    if (S.left <= 5 && S.left > 0) SFX.tick();
+    if (S.left <= 0) stopVoting(); else push();
+  } else if (S.phase === "drum") { S.drum--; if (S.drum <= 0) reveal(); else { SFX.drum(); push(); } }
+  else if (S.phase === "ans" && S.next > 0) { S.next--; if (S.next <= 0) getReady(); else push(); }
+}, 1000);
+
+function mainAction() {
+  if (S.phase === "lobby") startGame();
+  else if (S.phase === "ready") startRound();
+  else if (S.phase === "q") stopVoting();
+  else if (S.phase === "drum") reveal();
+  else if (S.phase === "ans") getReady();
+  else if (S.phase === "final") toLobby();
+}
+
+// ---------- render ----------
+const teamName = (t) => (S.teams[t] ? S.teams[t].name : "?"), teamColor = (t) => (S.teams[t] ? S.teams[t].color : "#fff");
+function render() {
+  $("code").textContent = S.room; $("hcode").textContent = S.room;
+  ["lobby", "ready", "round", "final"].forEach((id) => $(id).classList.add("hidden"));
+  $("rnd").textContent = S.phase === "lobby" ? "Lobby" : S.phase === "final" ? "Game over" : `Statement ${Math.max(1, S.qn + (S.phase === "ready" ? 1 : 0))} of ${S.total}`;
+  if (S.phase === "lobby") { $("lobby").classList.remove("hidden"); renderLobby(); }
+  else if (S.phase === "ready") { $("ready").classList.remove("hidden"); $("rsub").textContent = `Statement ${S.qn + 1} of ${S.total} · get your phones ready`; $("rbig").textContent = S.count > 0 ? S.count : "Go!"; }
+  else if (["q", "drum", "ans"].includes(S.phase)) { $("round").classList.remove("hidden"); renderRound(); }
+  else { $("final").classList.remove("hidden"); renderFinal(); }
+  renderScores(); renderControls();
+}
+function renderLobby() {
+  $("len").innerHTML = LENGTHS.map((n) => `<button class="${S.total === n ? "on" : ""}" data-len="${n}">${n} statements</button>`).join("");
+  renderTeams();
+}
+function renderTeams() {
+  if (S.phase !== "lobby") return;
+  const now = Date.now(), n = Object.keys(S.roster).length;
+  $("pcount").textContent = n ? `${n} player${n > 1 ? "s" : ""} joined` : "waiting for players…";
+  $("teams").innerHTML = S.teams.map((t) => {
+    const ps = Object.entries(S.roster).filter(([, p]) => p.t === t.id).sort((a, b) => a[1].o - b[1].o);
+    return `<div class="tcard" style="--c:${t.color}"><h5>${t.icon} Team ${t.name}</h5>${ps.length ? `<ol>${ps.map(([pid, p], i) => `<li class="${seen[pid] && now - seen[pid] < 30000 ? "" : "away"}"><b>${i + 1}</b>${av(pid)} ${esc(p.n)}</li>`).join("")}</ol>` : `<div class="empty">No one yet</div>`}</div>`;
+  }).join("");
+}
+function renderRound() {
+  const R = S.res, np = Object.keys(S.roster).length, nv = Object.keys(S.votes).length;
+  const stamp = S.phase === "ans" ? `<div class="stamp" style="--sc:var(${R.t ? "--fact" : "--fake"})">${R.t ? "FACT" : "FAKE"}</div>` : "";
+  const why = S.phase === "ans" ? `<div class="why">${esc(R.why)}</div>` : "";
+  const clock = S.phase === "q" ? `<div class="clock ${S.left <= 5 ? "low" : ""}">${S.left}<small>sec</small></div>`
+    : S.phase === "drum" ? `<div class="clock drum">🥁</div>` : `<div class="clock" style="font-size:3.4vh">${S.next > 0 ? S.next : "✓"}<small>${S.next > 0 ? "next" : ""}</small></div>`;
+  setHTML($("qtop"), `<div class="stmt ${S.phase === "ans" ? "ans" : ""}"><div class="tag">${S.phase === "drum" ? "And the answer is…" : S.phase === "ans" ? "The answer" : "Fact or fake?"}</div><h2>${esc(S.s)}</h2>${why}${stamp}</div><!--|-->${clock}`);
+  renderTally(np, nv);
+}
+// The tally keeps its own elements so faces drop in one by one instead of the whole board redrawing.
+let tallyFor = "";
+function renderTally(np, nv) {
+  const el = $("tally");
+  if (tallyFor !== S.qid) {
+    tallyFor = S.qid;
+    el.innerHTML = `<div class="tug"><div class="tf"></div><div class="tw"></div><div class="tt"></div></div>
+      <div class="zones"><div class="zone" style="--zc:var(--fake)" data-z="0"><h3><span class="arrow">◀</span>FAKE<span class="n">0</span></h3><div class="faces"></div></div>
+      <div class="zone" style="--zc:var(--fact)" data-z="1"><h3>FACT<span class="arrow">▶</span><span class="n">0</span></h3><div class="faces"></div></div></div>
+      <div class="waiting"></div>`;
+  }
+  const by = [[], []];
+  Object.keys(S.votes).sort((a, b) => S.votes[a].o - S.votes[b].o).forEach((pid) => S.roster[pid] && by[S.votes[pid].v].push(pid));
+  const [nf, nt] = [by[0].length, by[1].length], tot = Math.max(1, np);
+  const tug = el.querySelector(".tug").children;
+  tug[0].style.flexGrow = nf; tug[0].textContent = nf ? `${Math.round((nf / tot) * 100)}%` : "";
+  tug[2].style.flexGrow = nt; tug[2].textContent = nt ? `${Math.round((nt / tot) * 100)}%` : "";
+  tug[1].style.flexGrow = Math.max(0, np - nf - nt) || (nf + nt ? 0 : 1);
+  const size = np > 24 ? "6vh" : np > 12 ? "8vh" : "10vh";
+  [0, 1].forEach((z) => {
+    const zone = el.querySelector(`[data-z="${z}"]`), faces = zone.querySelector(".faces");
+    zone.querySelector(".n").textContent = by[z].length;
+    for (const pid of by[z]) {
+      let f = faces.querySelector(`[data-pid="${pid}"]`);
+      if (!f) { f = document.createElement("div"); f.className = "face"; f.dataset.pid = pid; faces.appendChild(f); }
+      const pts = S.phase === "ans" && S.res.pts[pid];
+      const html = av(pid, size) + (pts ? `<i>+${pts}</i>` : "");
+      if (f._h !== html) { f._h = html; f.innerHTML = html; }
+    }
+    zone.classList.toggle("win", S.phase === "ans" && (S.res.t ? 1 : 0) === z);
+    zone.classList.toggle("lose", S.phase === "ans" && (S.res.t ? 1 : 0) !== z);
+  });
+  el.querySelector(".zones").classList.toggle("drum", S.phase === "drum");
+  const wait = Object.keys(S.roster).filter((pid) => !S.votes[pid]).sort((a, b) => S.roster[a].o - S.roster[b].o);
+  let foot;
+  if (S.phase === "ans") {
+    const R = S.res;
+    foot = `<div class="sum">${R.fast ? `<span style="--c:var(--gold)">⚡ Fastest right: ${av(R.fast.pid, "1.5em")} <b>${esc(S.roster[R.fast.pid] ? S.roster[R.fast.pid].n : "?")}</b> in ${(R.fast.ms / 1000).toFixed(1)}s</span>` : ""}` +
+      Object.entries(R.tres).map(([t, r]) => `<span style="--c:${teamColor(t)}">Team ${esc(teamName(t))}: <b>${r.ok}/${r.n}</b> right · +${r.pts}</span>`).join("") + `</div>`;
+  } else foot = wait.length ? `<span>${S.phase === "drum" ? "Didn't swipe:" : "Still thinking:"}</span>${wait.map((pid) => av(pid, "1.8em")).join("")}` : np ? `<span>Everyone has swiped!</span>` : `<span>No players yet</span>`;
+  const w = el.querySelector(".waiting"); if (w._h !== foot) { w._h = foot; w.innerHTML = foot; }
+}
+// Only touch the page when the HTML really changed, so animations don't restart every second.
+function setHTML(el, html) {
+  if (el._h === html) return; el._h = html;
+  const parts = html.split("<!--|-->");
+  if (el.children.length !== parts.length || el._n !== parts.length) { el.innerHTML = parts.map((x) => `<div>${x}</div>`).join(""); el._n = parts.length; el._p = parts; return; }
+  parts.forEach((x, i) => { if (el._p[i] !== x) el.children[i].innerHTML = x; }); el._p = parts;
+}
+function renderFinal() {
+  const ranked = S.teams.filter((t) => activeTeams().includes(t.id) || t.score).sort((a, b) => b.score - a.score);
+  const pp = S.pp || {};
+  $("ranks").innerHTML = ranked.map((t) => {
+    const ps = Object.keys(S.roster).filter((pid) => S.roster[pid].t === t.id).sort((a, b) => (pp[b] || 0) - (pp[a] || 0) || S.roster[a].o - S.roster[b].o).slice(0, 8);
+    return `<div class="rank" style="--c:${t.color}"><h5>${t.icon} Team ${esc(t.name)} · ${t.score} pts</h5><ol>${ps.map((pid, i) => `<li><span class="n">${i + 1}.</span>${av(pid, "1.7em")}${esc(S.roster[pid].n)}<b>${pp[pid] || 0}</b></li>`).join("") || "<li>No players</li>"}</ol></div>`;
+  }).join("");
+  if (!ranked.length) { $("fwin").textContent = "Game over!"; $("podium").innerHTML = ""; return; }
+  const top = ranked[0], tie = ranked.filter((t) => t.score === top.score);
+  $("fwin").textContent = tie.length > 1 ? "It's a tie!" : `Team ${top.name} win!`;
+  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:6vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
+}
+function renderScores() {
+  const act = activeTeams(), ts = S.teams.filter((t) => act.includes(t.id) || t.score);
+  $("scores").innerHTML = ts.map((t) => `<div class="score ${bumped === t.id ? "bump" : ""}" style="--c:${t.color}"><i></i>${t.name}<b>${t.score}</b></div>`).join("") || `<div class="hint">Scores show up here once players join</div>`;
+}
+function renderControls() {
+  const c = [], b = (id, label, key, cls = "") => c.push(`<button class="${cls}" data-act="${id}">${label}<kbd>${key}</kbd></button>`);
+  if (S.phase === "ready") b("next", "Start now", "Space");
+  if (S.phase === "q") b("reveal", "Stop voting", "R", "ghost");
+  if (S.phase === "drum") b("reveal", "Reveal now", "R", "ghost");
+  if (S.phase === "ans") b("next", (S.qn >= S.total ? "Final scores" : "Next statement") + (S.next > 0 ? ` (${S.next}s)` : ""), "Space");
+  if (["ready", "q", "drum", "ans"].includes(S.phase)) b("end", "End game", "Esc", "ghost");
+  $("controls").innerHTML = c.join("");
+}
+
+// ---------- input ----------
+document.addEventListener("click", (e) => {
+  const l = e.target.closest("[data-len]"); if (l) { S.total = +l.dataset.len; return push(); }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  ({ next: mainAction, reveal, end: finish })[a.dataset.act]();
+});
+$("start").onclick = () => startGame();
+$("again").onclick = () => toLobby();
+$("fs").onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest && e.target.closest("input,textarea")) return;
+  const k = e.key.toLowerCase();
+  if (k === " " || k === "enter") { e.preventDefault(); mainAction(); }
+  else if (k === "r") reveal();
+  else if (k === "escape" && ["ready", "q", "drum", "ans"].includes(S.phase)) finish();
+  else if (k === "f") $("fs").click();
+});
+
+window.__fof = { get S() { return S; }, get H() { return H; }, mainAction, reveal, onVote }; // for testing
+if (["q", "drum"].includes(S.phase) && H.fi < 0) S.phase = "lobby";
+render(); drawQR(); connect();
+}
+</script>
+</body>
+</html>
