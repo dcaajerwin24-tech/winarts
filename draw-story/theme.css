@@ -1,32 +1,26 @@
-/* Draw the Story theme: "Comic Pop" — yellow halftone page, black ink outlines, speech-bubble guesses. Only this game loads this file. */
-@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800;900&display=swap");
-:root{--bg:#ffd23f;--bg2:#ffffff;--bg3:#fff1b0;--ink:#141414;--dim:#3d3d3d;--gold:#e4252c;--coral:#e4252c;--sky:#1565d8;--leaf:#11893d;--ok:#11893d;
-  --fd:"Bangers","Lilita One",system-ui,sans-serif;--fb:"Nunito",system-ui,sans-serif;--card:#fff;--cardink:#141414;--frame:#141414;--on:#141414;color-scheme:light}
-body{background:radial-gradient(circle at 1px 1px,#e8a80066 2.2px,transparent 2.6px) 0 0/18px 18px,radial-gradient(1200px 700px at 85% -10%,#fff6c9,transparent 60%),var(--bg);color:var(--ink)}
-h1,h2,h3,h5,.logo,.blanks,.clock,.reveal,.pod,.score b,.codebig,.ns-h,.artist b,#pick h2{letter-spacing:.05em}
-.logo{color:#fff;-webkit-text-stroke:2px #141414;paint-order:stroke fill;text-shadow:.08em .08em 0 #141414;font-size:2.5em}
-.logo small{-webkit-text-stroke:0;text-shadow:none;color:#3d3d3d;letter-spacing:.02em}
-.joinbox,.how,.tcard,.pill,.score,.artist,.gotrow,.rank,.sum>span,.choice,.dhead .what,.ans,.len button,.controls .ghost,.row2 button{border:3px solid #141414;box-shadow:5px 5px 0 #141414}
-.joinbox h2,#final h2,#ready .big,.big{color:var(--gold);-webkit-text-stroke:1.5px #141414;paint-order:stroke fill;text-shadow:.06em .06em 0 #141414}
-.noscan{background:#fff1b0;border:2px dashed #141414}
-.tcard h5,.rank h5,.score b,.artist b,#pick h2,.pod{-webkit-text-stroke:1.5px #141414;paint-order:stroke fill}
-.tcard li{background:#fff1b0;border:2px solid #141414}
-button{background:var(--gold);color:#fff;border:3px solid #141414;box-shadow:4px 4px 0 #141414;font-family:var(--fd);letter-spacing:.06em;font-weight:400;font-size:1.1em}
-button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #141414}
-.len button.on{background:#141414;color:#ffd23f;outline:0}
-.paper{border:.7vh solid #141414;border-radius:6px;box-shadow:1.2vh 1.2vh 0 #141414;transform:rotate(-.6deg)}
-.clock{background:#fff;border-color:#141414;color:#e4252c;box-shadow:5px 5px 0 #141414}
-.blanks{color:#141414}
-.bub span{background:#fff;border:3px solid #141414;border-radius:20px 20px 20px 4px;box-shadow:3px 3px 0 #141414;color:#141414}
-.bub.ok span{background:var(--ok);color:#fff}
-.reveal{background:#fff;color:#141414;border:4px solid #141414;box-shadow:.8vh .8vh 0 #e4252c;border-radius:10px}
-.gotrow h5{color:var(--ok)}
-.selfie{background:#fff;border-color:#141414;color:#141414}
-input{background:#fff;color:#141414;border-color:#141414}
-.top.none{color:#141414}
-.top{border-bottom:3px solid #141414}
-.mine span{background:#fff;color:#555;border:2px solid #141414}
-.lock{border:3px solid #141414;box-shadow:5px 5px 0 #141414}
-.pad{border-color:#141414;border-radius:6px;box-shadow:6px 6px 0 #141414}
-.sw button{border-color:#141414}.sw button.on{border-color:#e4252c}
-.waiting,.hint{color:#3d3d3d}
+/* Draw the Story theme: "Stained Glass" — a church window at night: jewel-colored panes, gold lead lines, candle glow. Only this game loads this file. */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@700;800;900&display=swap");
+:root{--bg:#0b1030;--bg2:#17204d;--bg3:#243172;--ink:#fdf6e3;--dim:#c3c8ea;--gold:#f5c542;--coral:#ff6a5c;--sky:#7fd1ff;--leaf:#6fe0a0;--ok:#1f9d5c;
+  --fd:"Cinzel","Lilita One",serif;--fb:"Nunito",system-ui,sans-serif;--card:#17204d;--cardink:#fdf6e3;--frame:#c9a23a;color-scheme:dark}
+body{background:
+  linear-gradient(135deg,#c9a23a22 1px,transparent 1px) 0 0/90px 90px,linear-gradient(45deg,#c9a23a22 1px,transparent 1px) 0 0/90px 90px,
+  radial-gradient(600px 400px at 12% 18%,#b3123c55,transparent 70%),radial-gradient(700px 500px at 88% 22%,#1450c855,transparent 70%),
+  radial-gradient(700px 500px at 30% 100%,#0f8a5a44,transparent 70%),radial-gradient(500px 400px at 85% 95%,#7b2cbf55,transparent 70%),var(--bg)}
+h1,h2,h3,h5,.logo,.big,.blanks,.clock,.reveal,.pod,.score b,.codebig,.ns-h,.artist b,#pick h2,button{font-weight:900!important;letter-spacing:.03em}
+.logo{color:var(--gold);text-shadow:0 0 .4em #f5c54266}
+.joinbox,.how,.tcard,.rank,.artist,.gotrow,.pill,.score,.sum>span,.choice,.dhead .what,.ans{border:2px solid #c9a23a;box-shadow:inset 0 0 0 4px #0b1030,inset 0 0 30px #ffffff10,0 0 24px #0008}
+.joinbox{border-radius:50% 50% 18px 18px/18% 18% 18px 18px;padding-top:5vh}
+.joinbox h2,#final h2{text-shadow:0 0 .35em #f5c54288}
+.tcard li{background:#ffffff12}
+button{background:linear-gradient(#ffd765,#d9a52b);color:#2a1d00;border:2px solid #fff3;box-shadow:0 0 18px #f5c54255;font-family:var(--fd);font-size:1em}
+.len button,.controls .ghost{background:#17204d;color:var(--ink);border:2px solid #c9a23a}
+.len button.on{background:#243172;outline:3px solid var(--gold)}
+.paper{border:1vh solid #c9a23a;border-radius:4vh 4vh 12px 12px;box-shadow:0 0 0 .5vh #0b1030,0 0 0 1vh #c9a23a88,0 0 6vh #f5c54240}
+.clock{background:radial-gradient(#243172,#0b1030);border-color:#c9a23a;box-shadow:0 0 22px #f5c54255}
+.bub .t{background:#243172;border:1px solid #c9a23a88}
+.bub.ok .t{background:var(--ok)}
+.reveal{background:linear-gradient(#ffd765,#d9a52b);color:#2a1d00;box-shadow:0 0 30px #f5c542aa;border-radius:12px}
+.selfie{border-color:var(--gold)}
+input{background:#0b1030aa;border-color:#c9a23a}
+.pad{border-color:#c9a23a;border-radius:18px 18px 8px 8px;box-shadow:0 0 20px #f5c54240}
+.sw button{border-color:#c9a23a66}
