@@ -273,7 +273,7 @@ function render() {
   } else if (S.phase === "ans" && S.res) {
     const R = S.res, pts = R.pts[pid] || 0, g = S.prog[pid], done = !!(g && g.f);
     v.innerHTML = (done ? `<div class="big good">Finished! +${pts}</div>` : pts ? `<div class="big">Almost! +${pts}</div>` : `<div class="big bad">Out of time</div>`) +
-      `<div class="verse">${esc(R.verse.join(" "))}<small>${esc(S.ref)} (KJV)</small></div>` +
+      `<div class="verse">${esc(R.verse.join(" "))}<small>${esc(S.ref)} (NKJV)</small></div>` +
       (R.fast && R.fast.pid === pid ? `<p class="good">⚡ You were the first to finish!</p>` : done ? `<p>You finished #${S.fin.indexOf(pid) + 1}</p>` : `<p>Words in the right spot earn ${10} pts each</p>`);
     if (celebrated !== S.qid) { celebrated = S.qid; if (done) { FX.confetti(); vib([40, 40, 40]); } else { FX.sad(pts ? "So close!" : "Out of time!"); vib(200); } }
   } else if (S.phase === "final") {

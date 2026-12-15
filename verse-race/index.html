@@ -45,6 +45,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .len button{background:var(--bg2);color:var(--ink);padding:.45em .9em}
 .len button.on{background:var(--bg3);outline:3px solid var(--gold)}
 .hint{color:var(--dim);font-size:.85em}
+.credit{color:var(--dim);font:700 .7em var(--fb);opacity:.85}.versebig small.credit{font:700 .3em var(--fb);margin-top:.6vh;opacity:.8}
 .swap{color:var(--sky);font-size:.9em}
 /* round */
 #round,#ready,#final{display:grid}
@@ -130,7 +131,7 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
     </div>
     <div class="side">
       <div class="how"><div class="mini"><span>the world,</span><span>For God</span><span>so loved</span></div>
-        <p><b>The words of a Bible verse land on every phone all mixed up.</b> Drag them back into the right order before the 25 seconds run out. Words in the right spot turn green, and the TV shows a <b>live race</b> for each team. <b>Finish first for more points</b> (500 down to 100). Team score is the average of its players, so team sizes don't matter.</p></div>
+        <p><b>The words of a Bible verse land on every phone all mixed up.</b> Drag them back into the right order before the 25 seconds run out. Words in the right spot turn green, and the TV shows a <b>live race</b> for each team. <b>Finish first for more points</b> (500 down to 100). Verses are from the NKJV. Team score is the average of its players, so team sizes don't matter.</p></div>
       <h3>Teams <span class="hint" id="pcount"></span></h3>
       <div class="teams" id="teams"></div>
       <div class="startrow">
@@ -138,6 +139,7 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
         <span class="len" id="len"></span>
       </div>
       <div class="startrow" style="margin-top:1.4vh"><span class="hint">Space = next step · R = stop the race · Esc = end game · F = full screen</span></div>
+      <div class="credit" style="margin-top:1.2vh">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</div>
       <div class="startrow" style="margin-top:.8vh"><a class="swap" href="../">Switch to Bible Buzzer Blitz</a><a class="swap" href="../who-am-i/">Switch to Who Am I? Reveal</a></div>
     </div>
   </section>
@@ -396,7 +398,7 @@ function renderRound() {
     setHTML($("mid"), `<div class="tiles">${S.tiles.map((t, i) => `<span class="tile" style="animation-delay:${i * 60}ms">${esc(t)}</span>`).join("")}</div>`);
   } else {
     const R = S.res;
-    setHTML($("qtop"), `<div class="versebig">${esc(R.verse.join(" "))}<small>${esc(S.ref)} (KJV)</small></div>`);
+    setHTML($("qtop"), `<div class="versebig">${esc(R.verse.join(" "))}<small>${esc(S.ref)} (NKJV)</small><small class="credit">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</small></div>`);
     setHTML($("mid"), (R.fast ? `<div class="fast">⚡ First to finish: ${av(R.fast.pid, "1.8em")} <b>${esc(S.roster[R.fast.pid] ? S.roster[R.fast.pid].n : "?")}</b> in ${(R.fast.ms / 1000).toFixed(1)}s · +${R.pts[R.fast.pid]}</div>` : `<div class="fast">Nobody finished this one!</div>`) +
       `<div class="tres" style="margin-top:1vh">${Object.entries(R.tres).map(([t, r]) => `<span style="--c:${teamColor(t)}">Team ${esc(teamName(t))}: ${r.fin}/${r.n} finished · +${r.pts}</span>`).join("")}</div>`);
   }
