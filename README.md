@@ -10,7 +10,7 @@ Realtime runs through a free public MQTT broker over secure WebSockets (HiveMQ, 
 
 ## Game 2: VKMI Who Am I? Reveal (`/who-am-i/`)
 
-A blurred cartoon of a Bible character sharpens over 25 seconds while four clues appear. Everyone picks the name from 4 choices on their phone; earlier right answers score more (500 down to 100). Team score per character is the average of its players. Characters, clues and the original SVG art live in `who-am-i/chars.js`. Host keys: Space = next, R = reveal now, Esc = end game, F = full screen.
+A blurred painting of a Bible character sharpens over 25 seconds while four clues appear. Everyone picks the name from 4 choices on their phone; earlier right answers score more (500 down to 100). Team score per character is the average of its players. Characters and clues live in `who-am-i/chars.js`. The pictures in `who-am-i/img/` are public-domain paintings from Wikimedia Commons (artist and year shown on the TV after each reveal). Host keys: Space = next, R = reveal now, Esc = end game, F = full screen.
 
 ## Game 3: VKMI Verse Scramble Race (`/verse-race/`)
 

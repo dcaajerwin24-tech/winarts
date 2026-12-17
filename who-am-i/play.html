@@ -35,7 +35,7 @@ input:focus{outline:none;border-color:var(--gold)}
 .big{font-family:var(--fd);font-size:42px;line-height:1.05}
 .good{color:var(--leaf)}.bad{color:var(--coral)}
 .pic{width:min(80vw,340px);border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px var(--gold)}
-.pic svg{display:block;width:100%;height:auto}
+.pic{aspect-ratio:4/3}
 .selfie{width:132px;height:132px;border-radius:50%;background:var(--bg2);border:4px dashed var(--gold);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--gold);font-weight:900;font-size:15px;line-height:1.2}
 .selfie img{width:100%;height:100%;object-fit:cover}.selfie.need{border-color:var(--coral);color:var(--coral)}
 .net{font-size:13px;color:var(--dim);padding:6px;text-align:center}
@@ -161,7 +161,7 @@ function render() {
     const R = S.res, c = WHO_CHARS.find((x) => x.id === R.cid), pts = R.pts[pid];
     const right = pts > 0;
     v.innerHTML = (mp === undefined ? `<div class="big">Too slow!</div>` : right ? `<div class="big good">You got it! +${pts}</div>` : `<div class="big bad">Not this time</div>`) +
-      (c ? `<div class="pic">${whoSVG(c)}</div>` : "") + `<h2>It's ${esc(S.choices[R.ans] || "")}</h2>` +
+      (c ? `<div class="pic">${whoPic(c)}</div>` : "") + `<h2>It's ${esc(S.choices[R.ans] || "")}</h2>` +
       (R.fast && R.fast.pid === pid ? `<p class="good">⚡ You were the fastest!</p>` : "");
     if (celebrated !== S.qid) { celebrated = S.qid; if (right) { FX.confetti(); vib([40, 40, 40]); } else { FX.sad(mp === undefined ? "Too slow!" : "Not quite!"); vib(200); } }
   } else if (S.phase === "final") {

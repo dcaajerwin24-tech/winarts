@@ -181,6 +181,22 @@
         [[90, 210], [110, 214], [100, 202], [300, 212], [320, 210]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="12" ry="5" fill="#ffc845" stroke="#b8860b" stroke-width="2"/>`).join("") + `<path d="M240 224 q-6 -30 20 -34 q26 4 20 34 Z" fill="#a0743c"/>` },
   ];
 
-  window.WHO_CHARS = C;
+  // Realistic public-domain paintings (Wikimedia Commons), saved in img/<id>.jpg.
+  const BY = { noah: "Charles Willson Peale, 1819", moses: "Rembrandt, 1659", david: "Guido Reni, c. 1605", daniel: "Peter Paul Rubens, c. 1615",
+    jonah: "Pieter Lastman, 1621", joseph: "Ford Madox Brown, 1866", samson: "Luca Giordano, c. 1695", esther: "Edwin Long, 1878",
+    ruth: "Julius Schnorr von Carolsfeld, 1828", peter: "Rembrandt, 1631", zacchaeus: "James Tissot, c. 1890", elijah: "Giuseppe Angeli, c. 1750",
+    abraham: "Rembrandt, 1646", mary: "Sassoferrato, c. 1650", solomon: "Gaetano Gandolfi, c. 1775", joshua: "Ferdinand Bol, c. 1660",
+    gideon: "Maarten van Heemskerck, 1550", paul: "Rembrandt, c. 1657", john: "Verrocchio and Leonardo da Vinci, c. 1475", jacob: "Bartolomé Esteban Murillo, c. 1665",
+    lazarus: "Rembrandt, c. 1630", miriam: "Wilhelm Hensel, 1836", rahab: "James Tissot, c. 1900", matthew: "Caravaggio, 1600" };
+  const list = C.filter((c) => BY[c.id]);
+  list.forEach((c) => (c.by = BY[c.id]));
+  window.WHO_CHARS = list;
+  // The painting fills its box: a dim blurred copy behind, the whole painting on top.
+  window.whoPic = (c) => {
+    const src = "img/" + c.id + ".jpg";
+    return `<div class="art" style="position:relative;width:100%;height:100%;overflow:hidden;background:#111">` +
+      `<img src="${src}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(.5);transform:scale(1.12)">` +
+      `<img src="${src}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div>`;
+  };
   window.whoSVG = (c, extra) => `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" ${extra || ""}>${c.art(c.id)}</svg>`;
 })();
