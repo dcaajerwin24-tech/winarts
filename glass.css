@@ -19,8 +19,17 @@ body::after,#intro .s3{--x:var(--x2);--y:var(--y2);--d:var(--d2);--r:var(--r2);o
 html::after,#intro .s4{--x:96vw;--y:-20vh;--d:84vh;--r:-40deg;opacity:.7;
   background:conic-gradient(from 165deg,transparent,var(--b1) 70deg,var(--a2) 125deg,transparent 200deg);
   -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px))}
+/* Slow movement: the arcs sway and breathe, the thin line turns. Only transforms move, so it stays light on the laptop and phones. */
+@keyframes sway{from{transform:translate(-50%,-50%) translate(-2vh,2.5vh) rotate(calc(var(--r) - var(--sw))) scale(.97)}to{transform:translate(-50%,-50%) translate(2.5vh,-2.5vh) rotate(calc(var(--r) + var(--sw))) scale(1.05)}}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(calc(var(--r) + 360deg))}}
+:root,#intro{--sw:38deg}
+body::before,html::before,#intro .s1,#intro .s2{animation:sway 11s ease-in-out infinite alternate;will-change:transform}
+body::after,#intro .s3{animation:sway 14s ease-in-out infinite alternate-reverse;will-change:transform}
+html::after,#intro .s4{animation:turn 70s linear infinite;will-change:transform}
+body::before,html::before{transition:left 1.4s ease,top 1.4s ease}
+@media (prefers-reduced-motion:reduce){html::before,html::after,body::before,body::after{animation:none!important;transition:none!important}}
 /* During play the big arc slides to the left edge, away from the text. */
-html:has(#lobby.hidden){--x1:-22vh;--y1:58vh;--d1:66vh;--r1:180deg;--glow:.35}
+html:has(#lobby.hidden){--x1:-22vh;--y1:58vh;--d1:66vh;--r1:180deg;--glow:.35;--sw:28deg}
 html:has(#lobby.hidden) body::after{opacity:0}
 
 /* ---------- the glass surface ---------- */
