@@ -1,5 +1,5 @@
 /* Verse Scramble Race colors: chalkboard green, chalk yellow, warm wood. Shapes and glass live in ../glass.css. */
 :root{--bg:#21443a;--ink:#f6f3e8;--dim:#c2d8cd;--gold:#ffe066;--coral:#ff8787;--sky:#9ad8ff;--leaf:#8ce99a;--on:#1d2b25;color-scheme:dark;
   --tile:#fffbeaeb;--tileink:#22332c;
-  --mesh:radial-gradient(70vw 60vh at 90% 0%,#3f7d69 0%,transparent 70%),radial-gradient(55vw 60vh at 0% 100%,#7a5230 0%,transparent 70%),radial-gradient(50vw 50vh at 30% 0%,#2f6152,transparent 70%),#1d3d34;
-  --orb1:radial-gradient(circle at 30% 25%,#ffe066,#b47b45 55%,#3f6f5c);--orb2:radial-gradient(circle at 35% 25%,#8ce9b4,#2f6b58 70%)}
+  --mesh:radial-gradient(90vw 80vh at 100% 0%,#2f6152 0%,transparent 75%),#1f4138;
+  --a1:#ffe066;--a2:#d8924f;--a3:#8ce9b4;--b1:#8ce9b4;--b2:#ffe066}

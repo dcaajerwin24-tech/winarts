@@ -1,4 +1,4 @@
 /* Draw the Story colors: night blue with gold and stained-glass jewel tones. Shapes and glass live in ../glass.css. */
 :root{--bg:#0b1030;--ink:#fdf6e3;--dim:#c3c8ea;--gold:#f5c542;--coral:#ff6a5c;--sky:#7fd1ff;--leaf:#6fe0a0;--ok:#1b8750;--on:#2a1d00;--frame:#ffffff59;color-scheme:dark;
-  --mesh:radial-gradient(50vw 55vh at 5% 5%,#8f1238 0%,transparent 70%),radial-gradient(55vw 60vh at 95% 10%,#1450c8 0%,transparent 70%),radial-gradient(55vw 50vh at 25% 110%,#0f7a50 0%,transparent 70%),radial-gradient(45vw 50vh at 90% 100%,#6a25a8 0%,transparent 70%),#0b1030;
-  --orb1:radial-gradient(circle at 30% 25%,#f5c542,#d1345f 50%,#4a1a8c);--orb2:radial-gradient(circle at 35% 25%,#7fd1ff,#1450c8 70%)}
+  --mesh:radial-gradient(90vw 80vh at 100% 0%,#17205c 0%,transparent 75%),#0b1030;
+  --a1:#f5c542;--a2:#e0356b;--a3:#7f46e8;--b1:#2f8bff;--b2:#27c98a}

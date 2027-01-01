@@ -2,13 +2,26 @@
 html{background:var(--mesh);background-attachment:fixed;min-height:100%}
 body{background:none;letter-spacing:-.005em}
 small,.logo small,.banner small,.reveal small{letter-spacing:0}
-body::before,body::after,#intro::before,#intro::after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none}
-body::before,#intro::before{width:40vmin;height:40vmin;left:28vw;top:11vh;background:var(--orb1);opacity:.85}
-body::after,#intro::after{width:30vmin;height:30vmin;right:-9vmin;bottom:-11vmin;background:var(--orb2);opacity:.9}
 
-/* During play the shapes move to the edges, away from the text. */
-body:has(#lobby.hidden)::before{left:-29vmin;top:36vh;opacity:.6}
-body:has(#lobby.hidden)::after{right:-12vmin;bottom:auto;top:16vh;opacity:.7}
+/* Background shapes: soft gradient arcs with one crisp edge that dissolve into empty space.
+   arc 1 = body::before, its glow = html::before, arc 2 = body::after, thin line = html::after. The title screen has the same four as .s1-.s4. */
+html::before,html::after,body::before,body::after,#intro .s1,#intro .s2,#intro .s3,#intro .s4{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;
+  width:var(--d);height:var(--d);left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r))}
+:root,#intro{--x1:25vw;--y1:57vh;--d1:78vh;--r1:25deg;--x2:100vw;--y2:106vh;--d2:62vh;--r2:45deg}
+body::before,#intro .s1,html::before,#intro .s2{--x:var(--x1);--y:var(--y1);--d:var(--d1);--r:var(--r1);
+  background:conic-gradient(from 165deg,transparent,var(--a3) 62deg,var(--a2) 112deg,var(--a1) 165deg,transparent 235deg)}
+body::before,#intro .s1{-webkit-mask:radial-gradient(closest-side,transparent 38%,#0004 66%,#000c 100%);mask:radial-gradient(closest-side,transparent 38%,#0004 66%,#000c 100%)}
+html::before,#intro .s2{--d:calc(var(--d1)*1.3);filter:blur(4vh);opacity:var(--glow,.5);
+  -webkit-mask:radial-gradient(closest-side,transparent 68%,#000 80%,transparent 99%);mask:radial-gradient(closest-side,transparent 68%,#000 80%,transparent 99%)}
+body::after,#intro .s3{--x:var(--x2);--y:var(--y2);--d:var(--d2);--r:var(--r2);opacity:.8;
+  background:conic-gradient(from 165deg,transparent,var(--b2) 70deg,var(--b1) 135deg,transparent 225deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 40%,#0004 68%,#000c 100%);mask:radial-gradient(closest-side,transparent 40%,#0004 68%,#000c 100%)}
+html::after,#intro .s4{--x:96vw;--y:-20vh;--d:84vh;--r:-40deg;opacity:.7;
+  background:conic-gradient(from 165deg,transparent,var(--b1) 70deg,var(--a2) 125deg,transparent 200deg);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px))}
+/* During play the big arc slides to the left edge, away from the text. */
+html:has(#lobby.hidden){--x1:-22vh;--y1:58vh;--d1:66vh;--r1:180deg;--glow:.35}
+html:has(#lobby.hidden) body::after{opacity:0}
 
 /* ---------- the glass surface ---------- */
 .joinbox,.how,.tcard,.rank,.pill,.score,.question,.refcard,.versebig,.clock,.artist,.gotrow,.clues li,.banner,.tbox,.zone,.track,.tug,.lbadge,.pod,.upnext,
@@ -158,7 +171,23 @@ input::placeholder{color:var(--dim);opacity:.8}
 .choice{border:1px solid var(--edge)}
 .mine span{background:var(--inset)}
 @media (max-width:700px){
-  body::before{width:52vw;height:52vw;left:auto;right:-34vw;top:30vh;opacity:.7}
-  body::after{width:44vw;height:44vw;right:auto;left:-20vw;bottom:-14vw;opacity:.7}
+  :root{--x1:50vw;--y1:calc(100dvh + 34vw);--d1:118vw;--r1:90deg;--glow:.4}
+  body::before{opacity:.75}body::after,html::after{display:none}
 }
 @media (prefers-reduced-transparency:reduce){:root{--bg2:color-mix(in srgb,var(--bg) 88%,var(--ink));--bg3:color-mix(in srgb,var(--bg) 78%,var(--ink))}}
+
+/* ---------- white space (TV) ---------- */
+@media (min-width:701px){
+  header{padding:3vh 5vw 1vh}main{padding:0 5vw}footer{padding:1.5vh 5vw 3.4vh}
+  header .logo small{display:none}.crown{height:7.5vh}
+  #net.ok{display:none}
+  body:has(#lobby:not(.hidden)) header .pill:not(.bad):not(#net){display:none}
+  body:has(#lobby:not(.hidden)) footer{visibility:hidden}
+  #lobby{grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr);gap:7vw}
+  .joinbox{padding:4vh 2.6vw}.noscan{gap:.7em;padding-top:2.4vh;margin-top:3vh}
+  .how{background:none;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;gap:1.8em}
+  .side h3{margin:4.5vh 0 1.8vh}.teams{margin-top:0;gap:1.8vw}.startrow{margin-top:4.5vh;row-gap:2vh}.frame{height:min(60vh,36vw)}
+  .startrow+.startrow,.credit+.startrow,#needmore+.startrow{margin-top:2.6vh!important}
+  #round{gap:3vh}#round:has(.frame){gap:4.5vw}.zones{gap:3vw}.race{gap:3vh}
+}
+.qtop>:only-child{flex:1}

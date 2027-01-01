@@ -1,5 +1,5 @@
 /* Fact or Fake colors: detective brown, manila cream, stamp red + green. Shapes and glass live in ../glass.css. */
 :root{--bg:#2b2119;--ink:#f6ecd6;--dim:#d3c1a4;--gold:#f2c14e;--coral:#f0695c;--sky:#8fd3ff;--leaf:#7fdb9b;--on:#2b2119;color-scheme:dark;
   --fact:#2f8f57;--fake:#c8322b;--facttx:#7fdb9b;--faketx:#ff8d80;--card:#f3e2b8e6;--cardink:#2b2119;
-  --mesh:radial-gradient(70vw 60vh at 85% 0%,#7a5a3c 0%,transparent 70%),radial-gradient(60vw 60vh at 0% 100%,#5b2a1f 0%,transparent 70%),#261c15;
-  --orb1:radial-gradient(circle at 30% 25%,#f3e2b8,#d99a3c 50%,#7a3a22);--orb2:radial-gradient(circle at 35% 25%,#e8574a,#5b1f18 75%)}
+  --mesh:radial-gradient(90vw 80vh at 100% 0%,#47362a 0%,transparent 75%),#2b2119;
+  --a1:#f3dca0;--a2:#f2a541;--a3:#e8574a;--b1:#e8574a;--b2:#f2c14e}

@@ -26,4 +26,4 @@ Each round one player is the artist. Their phone privately offers two Bible scen
 
 ## Look: minimal glass
 
-All five games share one look: `glass.css` holds the frosted panels, type, buttons and spacing. Each game's `theme.css` holds only its own colors (background, accent, the two soft shapes). To recolor a game, edit its `theme.css`; to change the glass look everywhere, edit `glass.css`.
+All five games share one look: `glass.css` holds the frosted panels, type, buttons and spacing. Each game's `theme.css` holds only its own colors (background, accent, the gradient arcs). To recolor a game, edit its `theme.css`; to change the glass look everywhere, edit `glass.css`.

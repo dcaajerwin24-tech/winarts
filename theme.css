@@ -1,4 +1,4 @@
 /* Bible Buzzer Blitz colors: night purple + gold. Shapes and glass live in glass.css. */
 :root{--bg:#16123d;--ink:#fff8e7;--dim:#c6c1ee;--gold:#ffc845;--coral:#ff6b5b;--sky:#5ec8ff;--leaf:#7bd88f;--on:#1b1640;color-scheme:dark;
-  --mesh:radial-gradient(70vw 60vh at 88% 0%,#5646d8 0%,transparent 70%),radial-gradient(60vw 70vh at 0% 100%,#5d2a9e 0%,transparent 70%),radial-gradient(50vw 50vh at 60% 110%,#2f2a8c,transparent 70%),#16123d;
-  --orb1:radial-gradient(circle at 30% 25%,#ffc845,#ff6b5b 45%,#4a2a9e 85%);--orb2:radial-gradient(circle at 35% 25%,#8f7bff,#3a2f96 70%)}
+  --mesh:radial-gradient(90vw 80vh at 100% 0%,#2c2370 0%,transparent 75%),#16123d;
+  --a1:#ffc845;--a2:#ff6b5b;--a3:#8f6bff;--b1:#8f7bff;--b2:#5ec8ff}

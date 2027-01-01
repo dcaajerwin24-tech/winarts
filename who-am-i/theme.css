@@ -1,6 +1,6 @@
 /* Who Am I? colors: sunny sky blue, white, warm amber. Shapes and glass live in ../glass.css. */
 :root{--bg:#bfe6ff;--ink:#1d2a5b;--dim:#46547f;--gold:#ffb627;--accent:#b35c00;--coral:#d63a26;--sky:#1f66c4;--leaf:#147a42;--on:#1d2a5b;color-scheme:light;
   --ch0:#ff8a7a;--ch1:#59c3ff;--ch2:#6fdc8c;--ch3:#ffc845;
-  --bg2:#ffffff73;--bg3:#ffffffb3;--inset:#ffffff66;--edge:#ffffffd9;--hi:#ffffff;--lo:#1d2a5b14;--drop:#1d2a5b26;--tint:70%;--ctx:25%;--line:#1d2a5b26;
-  --mesh:radial-gradient(60vw 50vh at 10% 0%,#ffffff 0%,transparent 70%),radial-gradient(60vw 60vh at 100% 20%,#6fc4ff 0%,transparent 70%),radial-gradient(80vw 50vh at 60% 110%,#ffeab0 0%,transparent 75%),linear-gradient(#8fd3ff,#d7f0ff);
-  --orb1:radial-gradient(circle at 30% 25%,#ffe9a8,#ffb627 60%,#ff8a4a);--orb2:radial-gradient(circle at 35% 25%,#ffffff,#59b6ff 75%)}
+  --bg2:#ffffff73;--bg3:#ffffffb3;--inset:#ffffff66;--edge:#1d2a5b1f;--hi:#ffffff;--lo:#1d2a5b14;--drop:#1d2a5b26;--tint:70%;--ctx:25%;--line:#1d2a5b26;
+  --mesh:radial-gradient(90vw 80vh at 100% 0%,#bfe6ff 0%,transparent 80%),linear-gradient(#eaf6ff,#fbfdff);
+  --a1:#ffb627;--a2:#ff9d7a;--a3:#59b6ff;--b1:#59b6ff;--b2:#ffcf5c}

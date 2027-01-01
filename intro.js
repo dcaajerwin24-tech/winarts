@@ -14,8 +14,7 @@
 #intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:var(--mesh,#16123d);color:var(--ink);
   transition:opacity .6s ease;font-family:var(--fb,system-ui,sans-serif);text-align:center;user-select:none;isolation:isolate}
 #intro.out{opacity:0;pointer-events:none}
-#intro::before{width:58vmin;height:58vmin;left:12vw;top:6vh}
-#intro::after{width:42vmin;height:42vmin;right:11vw;bottom:5vh}
+#intro{--x1:34vw;--y1:50vh;--d1:88vh;--r1:30deg;--x2:82vw;--y2:84vh;--d2:46vh;--r2:190deg}
 #intro .in{display:grid;justify-items:center;align-content:space-between;gap:3vh;padding:6vh 6vw 5.5vh;width:min(76vw,135vh);min-height:66vh;border-radius:40px;
   background:var(--bg2);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6vh 12vh -4vh var(--drop);
   -webkit-backdrop-filter:blur(30px) saturate(1.35);backdrop-filter:blur(30px) saturate(1.35);animation:iRise .8s cubic-bezier(.2,.8,.3,1) both}
@@ -39,7 +38,7 @@
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", title);
   el.innerHTML =
-    '<div class="in"><div><img class="crownI" src="' + base + 'logo.png" alt=""><div class="kick">VKMI</div></div>' +
+    '<i class="s2"></i><i class="s1"></i><i class="s3"></i><i class="s4"></i><div class="in"><div><img class="crownI" src="' + base + 'logo.png" alt=""><div class="kick">VKMI</div></div>' +
     "<div><h1>" + esc(title) + "</h1>" + (tag ? '<div class="tag">' + esc(tag) + "</div>" : "") + "</div>" +
     '<div class="go">Press <b>Space</b> to start</div></div>';
   document.body.appendChild(el);
