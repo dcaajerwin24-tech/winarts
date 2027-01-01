@@ -6,30 +6,30 @@
 <meta name="theme-color" content="#21443a">
 <title>VKMI Verse Scramble Race – controller</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
 body{min-height:100dvh;display:flex;flex-direction:column;font-size:18px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--tc,var(--bg2));color:var(--on)}
 .top.none{color:var(--ink)}
-.top b{font-family:var(--fd);font-weight:400;font-size:22px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top span{font-weight:900}
-.top a{color:inherit;font-weight:900;font-size:14px;text-decoration:underline}
+.top b{font-family:var(--fd);font-weight:600;font-size:22px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top span{font-weight:600}
+.top a{color:inherit;font-weight:600;font-size:14px;text-decoration:underline}
 .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:18px;text-align:center}
 .wrap.game{justify-content:flex-start;gap:12px;padding:12px 14px}
 h1{font-size:34px;color:var(--gold)}
 h2{font-size:26px}
 p{margin:0;color:var(--dim);font-size:17px}
-input{font:800 22px var(--fb);width:100%;max-width:340px;padding:14px 16px;border-radius:16px;border:3px solid var(--bg3);background:#0003;color:var(--ink);text-align:center}
+input{font:600 22px var(--fb);width:100%;max-width:340px;padding:14px 16px;border-radius:16px;border:3px solid var(--bg3);background:#0003;color:var(--ink);text-align:center}
 input:focus{outline:none;border-color:var(--gold)}
 .teampick{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px}
-.teampick button{background:var(--c);min-height:70px;font-size:22px;font-family:var(--fd);font-weight:400;border:5px solid transparent}
+.teampick button{background:var(--c);min-height:70px;font-size:22px;font-family:var(--fd);font-weight:600;border:5px solid transparent}
 .teampick button.on{border-color:#fff;box-shadow:0 0 0 4px #0005 inset}
 .go{font-size:24px;width:100%;max-width:360px;min-height:64px}
-.timer{font-family:var(--fd);font-size:26px;color:var(--gold);display:flex;align-items:baseline;gap:10px}.timer small{font:800 15px var(--fb);color:var(--leaf)}
+.timer{font-family:var(--fd);font-size:26px;color:var(--gold);display:flex;align-items:baseline;gap:10px}.timer small{font:600 15px var(--fb);color:var(--leaf)}
 .ref{font-family:var(--fd);font-size:24px;color:var(--ink)}
-.lbl{font:900 13px var(--fb);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;align-self:flex-start;margin:4px 0 -6px 4px}
+.lbl{font:600 13px var(--fb);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;align-self:flex-start;margin:4px 0 -6px 4px}
 .line,.pool{width:100%;max-width:560px;display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start;justify-content:flex-start;border-radius:20px;padding:12px}
 .line{min-height:150px;background:#fff;border:3px dashed #1d2a5b33}
 .line.over{border-color:var(--gold);background:#fffbe9}
@@ -47,13 +47,14 @@ input:focus{outline:none;border-color:var(--gold)}
 .big{font-family:var(--fd);font-size:42px;line-height:1.05}
 .good{color:var(--leaf)}.bad{color:var(--coral)}
 .verse{background:#fff;border-radius:20px;padding:14px 16px;font:600 22px/1.3 var(--fd);max-width:520px}
-.verse small{display:block;font:800 14px var(--fb);color:var(--dim);margin-top:6px}
-.selfie{width:132px;height:132px;border-radius:50%;background:var(--bg2);border:4px dashed var(--gold);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--gold);font-weight:900;font-size:15px;line-height:1.2}
+.verse small{display:block;font:600 14px var(--fb);color:var(--dim);margin-top:6px}
+.selfie{width:132px;height:132px;border-radius:50%;background:var(--bg2);border:4px dashed var(--gold);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--gold);font-weight:600;font-size:15px;line-height:1.2}
 .selfie img{width:100%;height:100%;object-fit:cover}.selfie.need{border-color:var(--coral);color:var(--coral)}
 .net{font-size:13px;color:var(--dim);padding:6px;text-align:center}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css" id="theme">
+<link rel="stylesheet" href="../glass.css">
 </head>
 <body>
 <div class="top none" id="top"><b id="tname">VKMI Verse Scramble Race</b><span id="tscore"></span><a href="#" id="change" class="hidden">Change</a></div>

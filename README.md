@@ -23,3 +23,7 @@ The TV shows a statement about the Bible. Everyone swipes their phone card right
 ## Game 5: VKMI Draw the Story (`/draw-story/`)
 
 Each round one player is the artist. Their phone privately offers two Bible scenes (12 seconds to pick), then they draw it on their phone for 60 seconds; the drawing appears live on the TV (small point chunks every 70 ms over MQTT). Everyone else types as many guesses as they like; guesses are matched forgivingly (small typos, several accepted phrasings per scene). Letter hints appear at 30 and 15 seconds left. Right guesses score 500 down to 100 by speed; the artist scores 100 to 500 depending on how many got it. Team score per drawing is the average of its players. Artists alternate teams (Lions, Doves, …) in sign-up order. Scenes live in `draw-story/scenes.js`; the look lives in `draw-story/theme.css`. Host keys: Space = next, S = skip artist, R = reveal now, Esc = end game, F = full screen.
+
+## Look: minimal glass
+
+All five games share one look: `glass.css` holds the frosted panels, type, buttons and spacing. Each game's `theme.css` holds only its own colors (background, accent, the two soft shapes). To recolor a game, edit its `theme.css`; to change the glass look everywhere, edit `glass.css`.

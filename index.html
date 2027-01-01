@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VKMI Bible Buzzer Blitz – TV screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 body{height:100vh;display:grid;grid-template-rows:auto 1fr auto;font-size:clamp(16px,1.25vw,30px)}
@@ -14,9 +14,9 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align
 header .right{display:flex;gap:.6em;align-items:center;justify-content:flex-end;flex-wrap:nowrap;font-size:.9em}
 header .right .pill,header .right button{white-space:nowrap}
 .logo{font-size:2.1em;color:var(--gold);text-shadow:0 .08em 0 #0006}
-.logo small{display:block;font:800 .38em Nunito,sans-serif;color:var(--dim);letter-spacing:.04em}
+.logo small{display:block;font:600 .38em var(--fb);color:var(--dim);letter-spacing:.04em}
 .spacer{flex:1}
-.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:900;font-size:1.05em;white-space:nowrap}
+.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:600;font-size:1.05em;white-space:nowrap}
 .pill b{color:var(--gold)}
 #net.ok{color:var(--leaf)}#net.bad{color:var(--coral)}
 #miniqr{background:#fff;border-radius:10px;padding:5px;width:7.5vh;height:7.5vh}
@@ -27,31 +27,31 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .joinbox{background:var(--bg2);border-radius:28px;padding:3vh 2.4vw;text-align:center;box-shadow:0 20px 60px #0005}
 .joinbox h2{font-size:2.6em;color:var(--gold)}
 .noscan{background:#0003;border-radius:18px;padding:1.2vh 1vw;text-align:left;display:grid;gap:.4em;font-size:1.05em}
-.ns-h{font-family:"Lilita One";color:var(--gold);font-size:1.3em}
-.noscan .url{color:var(--ink);word-break:break-all}.codebig{font-family:"Lilita One";font-weight:400;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
-.av{display:inline-grid;place-items:center;width:var(--s,1.6em);height:var(--s,1.6em);border-radius:50%;overflow:hidden;background:var(--c,#555);color:#1b1640;font-family:"Lilita One";border:.12em solid var(--c,#fff);vertical-align:middle;flex:none}
+.ns-h{font-family:var(--fd);color:var(--gold);font-size:1.3em}
+.noscan .url{color:var(--ink);word-break:break-all}.codebig{font-family:var(--fd);font-weight:600;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
+.av{display:inline-grid;place-items:center;width:var(--s,1.6em);height:var(--s,1.6em);border-radius:50%;overflow:hidden;background:var(--c,#555);color:#1b1640;font-family:var(--fd);border:.12em solid var(--c,#fff);vertical-align:middle;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
 .tcard li{display:inline-flex;align-items:center;gap:.4em}
 .duel{display:flex;justify-content:center;align-items:center;gap:3vw}
-.duel .p{display:grid;justify-items:center;gap:.6vh;font-family:"Lilita One";font-size:1.5em}
-.duel .p small{font:900 .55em Nunito,sans-serif;opacity:.9}
-.duel .vsx{font-family:"Lilita One";font-size:2em;color:var(--dim)}
+.duel .p{display:grid;justify-items:center;gap:.6vh;font-family:var(--fd);font-size:1.5em}
+.duel .p small{font:600 .55em var(--fb);opacity:.9}
+.duel .vsx{font-family:var(--fd);font-size:2em;color:var(--dim)}
 .duel .p.dim{opacity:.35}
 .banner .av{margin-right:.3em}
 #qr{background:#fff;border-radius:22px;padding:14px;width:min(38vh,28vw);aspect-ratio:1;margin:2.2vh auto}
 .url{font-size:1.15em;color:var(--dim);word-break:break-all}
-.code{font-size:1.6em}.code b{font-family:"Lilita One";color:var(--gold);font-size:1.6em;letter-spacing:.12em}
+.code{font-size:1.6em}.code b{font-family:var(--fd);color:var(--gold);font-size:1.6em;letter-spacing:.12em}
 .side h3{font-size:1.6em;margin:2.2vh 0 1.2vh}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw}
 .mode{background:var(--bg2);color:var(--ink);text-align:left;padding:1.1em;border:4px solid transparent;border-radius:22px}
-.mode h4{font-family:"Lilita One";font-weight:400;font-size:1.45em;margin:0 0 .3em;color:var(--gold)}
+.mode h4{font-family:var(--fd);font-weight:600;font-size:1.45em;margin:0 0 .3em;color:var(--gold)}
 .mode p{margin:0;font-size:.85em;color:var(--dim);font-weight:700}
 .mode.on{border-color:var(--gold);background:var(--bg3)}
 .teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1.2vw;align-items:center}
 .midwheel{display:grid;justify-items:center;gap:.6vh;text-align:center}.midwheel .wheel.small{width:min(44vh,20vw)}
 .tcard{align-self:stretch}
 .tcard{background:var(--bg2);border-radius:20px;padding:.8em 1em;border-top:8px solid var(--c)}
-.tcard h5{margin:0 0 .3em;font:400 1.3em "Lilita One";color:var(--c)}
+.tcard h5{margin:0 0 .3em;font:600 1.3em var(--fd);color:var(--c)}
 .tcard ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}.tcard li b{color:var(--c);margin-right:.2em}
 .tcard li{background:#0003;border-radius:99px;padding:.15em .7em;font-size:.95em}
 .tcard li.away{opacity:.4}
@@ -64,44 +64,44 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .tbtn{background:var(--bg2);color:var(--ink);font-weight:700;padding:.55em 1em}.tbtn.on{outline:3px solid var(--gold)}.tbtn b{color:var(--gold)}
 /* stage */
 #stage{grid-template-rows:auto auto auto;align-content:center;text-align:center;gap:3.5vh;padding-bottom:3vh}
-.kicker{font-family:"Lilita One";font-size:1.5em;color:var(--sky);letter-spacing:.02em}
-.question{font-family:"Lilita One";font-size:clamp(34px,4.3vw,110px);line-height:1.12;max-width:85vw;margin:0 auto;text-wrap:balance}
+.kicker{font-family:var(--fd);font-size:1.5em;color:var(--sky);letter-spacing:.02em}
+.question{font-family:var(--fd);font-size:clamp(34px,4.3vw,110px);line-height:1.12;max-width:85vw;margin:0 auto;text-wrap:balance}
 .status{min-height:26vh;display:grid;place-items:start center}
-.banner{font-family:"Lilita One";font-size:clamp(30px,3.6vw,96px);padding:.35em 1em;border-radius:28px;display:inline-block;animation:pop .35s ease-out}
+.banner{font-family:var(--fd);font-size:clamp(30px,3.6vw,96px);padding:.35em 1em;border-radius:28px;display:inline-block;animation:pop .35s ease-out}
 .banner.wait{background:var(--bg2);color:var(--dim);font-size:clamp(24px,2.4vw,60px)}
 .banner.open{background:var(--coral);color:#fff;animation:pulse 1s infinite}
 .banner.team{background:var(--c);color:#1b1640}
-.banner small{display:block;font:900 .4em Nunito,sans-serif;opacity:.85}
-.answer{font-size:clamp(28px,3vw,80px);font-family:"Lilita One";color:var(--leaf)}
-.answer small{display:block;font:800 .45em Nunito,sans-serif;color:var(--dim);margin-top:.3em}
+.banner small{display:block;font:600 .4em var(--fb);opacity:.85}
+.answer{font-size:clamp(28px,3vw,80px);font-family:var(--fd);color:var(--leaf)}
+.answer small{display:block;font:600 .45em var(--fb);color:var(--dim);margin-top:.3em}
 .answer.no{color:var(--coral)}
 .outlist{margin-top:1vh;color:var(--dim);font-size:1em}
-.clock{width:12vh;height:12vh;border-radius:50%;margin:0 auto 2vh;display:grid;place-content:center;background:var(--bg2);border:.8vh solid var(--gold);font-family:"Lilita One";font-size:5vh;line-height:.9;color:var(--gold)}
-.clock small{font:900 1.6vh Nunito,sans-serif;color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
+.clock{width:12vh;height:12vh;border-radius:50%;margin:0 auto 2vh;display:grid;place-content:center;background:var(--bg2);border:.8vh solid var(--gold);font-family:var(--fd);font-size:5vh;line-height:.9;color:var(--gold)}
+.clock small{font:600 1.6vh var(--fb);color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
 #spin{align-content:center;justify-items:center;text-align:center;gap:2vh}
 .wheel{position:relative;aspect-ratio:2/1;overflow:hidden;margin:0 auto}
 .wheel.big{width:min(100vh,58vw)}
 .spinrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:2vw;width:100%}
-.sideteam{text-align:center;font-family:"Lilita One";color:var(--c);font-size:clamp(36px,4vw,100px);line-height:1}.sideteam b{display:block;font-weight:400;font-size:.7em;color:var(--ink);margin-top:1vh}.wheel.small{width:min(46vh,100%);margin:0}
+.sideteam{text-align:center;font-family:var(--fd);color:var(--c);font-size:clamp(36px,4vw,100px);line-height:1}.sideteam b{display:block;font-weight:600;font-size:.7em;color:var(--ink);margin-top:1vh}.wheel.small{width:min(46vh,100%);margin:0}
 .wheel svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;display:block;filter:drop-shadow(0 0 2vh #0008)}
 .wheel .ptr{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:2.2vh solid transparent;border-right:2.2vh solid transparent;border-top:4.4vh solid #fff;filter:drop-shadow(0 .4vh 0 #0007);z-index:2}
 .wheel.small .ptr{border-left-width:1.2vh;border-right-width:1.2vh;border-top-width:2.4vh}
-.spinres{font-family:"Lilita One";font-size:clamp(40px,4.5vw,110px);color:var(--gold);min-height:1.2em}
+.spinres{font-family:var(--fd);font-size:clamp(40px,4.5vw,110px);color:var(--gold);min-height:1.2em}
 .spinres.pop{animation:pop .4s ease-out}
-.vs{display:inline-flex;gap:1.2em;align-items:baseline;font-size:1.5em;flex-wrap:wrap;justify-content:center}.vs i{font-style:normal;color:var(--dim);font-size:.7em}.vs b{font-weight:400;font-size:1.25em}
-.nextup{font:800 .7em Nunito,sans-serif;color:var(--dim);margin-top:.4em}
+.vs{display:inline-flex;gap:1.2em;align-items:baseline;font-size:1.5em;flex-wrap:wrap;justify-content:center}.vs i{font-style:normal;color:var(--dim);font-size:.7em}.vs b{font-weight:600;font-size:1.25em}
+.nextup{font:600 .7em var(--fb);color:var(--dim);margin-top:.4em}
 .border{display:flex;gap:.8vw;justify-content:center;flex-wrap:wrap;margin-top:2vh}.border span{background:var(--bg2);border-left:8px solid var(--c);border-radius:14px;padding:.3em .9em;font-size:1.15em}.border em{font-style:normal;color:var(--dim)}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes pulse{50%{transform:scale(1.05)}}
 /* fact or fake */
 .tally{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2vw;width:min(1100px,80vw);margin:0 auto}
-.tbox{border-radius:26px;padding:2vh 1vw;min-height:22vh;display:grid;place-items:center;font-family:"Lilita One";font-size:clamp(30px,3vw,80px);background:var(--bg2);position:relative;overflow:hidden}
+.tbox{border-radius:26px;padding:2vh 1vw;min-height:22vh;display:grid;place-items:center;font-family:var(--fd);font-size:clamp(30px,3vw,80px);background:var(--bg2);position:relative;overflow:hidden}
 .tbox .fill{position:absolute;left:0;bottom:0;right:0;height:0;transition:height .5s}
 .tbox span{position:relative}
 .tbox.tr .fill{background:#2f9e5a}.tbox.fk .fill{background:#c2413a}
 .tbox.win{outline:8px solid var(--gold)}
 .tbox.lose{opacity:.35}
-.timer{font-family:"Lilita One";font-size:clamp(28px,2.6vw,70px);color:var(--gold)}
+.timer{font-family:var(--fd);font-size:clamp(28px,2.6vw,70px);color:var(--gold)}
 .votes{color:var(--dim);font-size:1.2em;margin-top:1vh}
 .results{display:flex;justify-content:center;gap:1vw;flex-wrap:wrap;margin-top:1.4vh}
 .results .r{background:var(--bg2);border-left:8px solid var(--c);border-radius:14px;padding:.3em .9em;font-size:1.05em}
@@ -109,28 +109,30 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 #final{place-items:center;text-align:center}
 #final h2{font-size:clamp(44px,4.6vw,120px);color:var(--gold)}
 #final .podium{display:flex;gap:2vw;justify-content:center;align-items:flex-end;margin:2.5vh 0}
-.upnext{margin-top:2.5vh;background:var(--bg2);border-radius:24px;padding:1.4vh 2vw;display:inline-block}.upnext .ns-h{font-family:"Lilita One";color:var(--gold);font-size:1.3em}.upnext .duel{font-size:.85em}
+.upnext{margin-top:2.5vh;background:var(--bg2);border-radius:24px;padding:1.4vh 2vw;display:inline-block}.upnext .ns-h{font-family:var(--fd);color:var(--gold);font-size:1.3em}.upnext .duel{font-size:.85em}
 .ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;width:min(1300px,90vw);margin:0 auto 2.5vh;text-align:left}
 .rank{background:var(--bg2);border-radius:20px;padding:1.2vh 1.2vw;border-top:8px solid var(--c)}
-.rank h5{margin:0 0 .5vh;font:400 1.5em "Lilita One";color:var(--c)}
+.rank h5{margin:0 0 .5vh;font:600 1.5em var(--fd);color:var(--c)}
 .rank ol{margin:0;padding:0;list-style:none;display:grid;gap:.5vh}
-.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:"Lilita One";font-weight:400;color:var(--c)}
-.pod{background:var(--c);color:#1b1640;border-radius:24px 24px 0 0;width:16vw;padding:.8em .5em;font-family:"Lilita One";font-size:1.6em}
+.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:var(--fd);font-weight:600;color:var(--c)}
+.pod{background:var(--c);color:#1b1640;border-radius:24px 24px 0 0;width:16vw;padding:.8em .5em;font-family:var(--fd);font-size:1.6em}
 .pod b{display:block;font-size:1.6em}
 /* footer */
 footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wrap:wrap}
 .scores{display:flex;gap:1vw;flex:1;flex-wrap:wrap}
 .score{display:flex;align-items:center;gap:.6em;background:var(--bg2);border-radius:18px;padding:.35em 1em .35em .45em;font-size:1.3em}
 .score i{width:1.3em;height:1.3em;border-radius:50%;background:var(--c)}
-.score b{font-family:"Lilita One";font-weight:400;font-size:1.25em;color:var(--c)}
+.score b{font-family:var(--fd);font-weight:600;font-size:1.25em;color:var(--c)}
 .score.bump{animation:pop .5s}
 .controls{display:flex;gap:.5vw;flex-wrap:wrap}
 .controls button{font-size:.95em;padding:.5em .9em}
 .controls .ok{background:var(--leaf)}.controls .no{background:var(--coral);color:#fff}
 .controls .ghost{background:var(--bg2);color:var(--ink)}
-.controls kbd{font:900 .75em Nunito;opacity:.65;margin-left:.3em}
+.controls kbd{font:600 .75em var(--fb);opacity:.65;margin-left:.3em}
 #err{position:fixed;inset:auto 2vw 2vh auto;background:var(--coral);color:#fff;padding:1em 1.4em;border-radius:16px;max-width:40vw}
 </style>
+<link rel="stylesheet" href="theme.css" id="theme">
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
 <script src="intro.js" data-style="blitz" data-title="Bible Buzzer Blitz" data-tag="Phones are the controllers"></script>
@@ -163,8 +165,8 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
         <span class="len" id="len"></span>
         <span class="hint">Press Space for the next step during the game</span>
       </div>
-      <div class="startrow" style="margin-top:1.4vh"><button class="len tbtn" id="turns" data-turns="1"></button>
-      <a href="who-am-i/" style="color:var(--sky);font-size:.9em">Switch to Who Am I? Reveal</a> &nbsp; <a href="verse-race/" style="color:var(--sky);font-size:.9em">Switch to Verse Scramble Race</a> &nbsp; <a href="fact-or-fake/" style="color:var(--sky);font-size:.9em">Switch to Fact or Fake</a> &nbsp; <a href="draw-story/" style="color:var(--sky);font-size:.9em">Switch to Draw the Story</a></div>
+      <div class="startrow" style="margin-top:1.4vh"><button class="len tbtn" id="turns" data-turns="1"></button></div>
+      <div class="startrow" style="margin-top:1.4vh"><span class="more">More games</span> <a class="swap" href="who-am-i/">Who Am I?</a> <a class="swap" href="verse-race/">Verse Race</a> <a class="swap" href="fact-or-fake/">Fact or Fake</a> <a class="swap" href="draw-story/">Draw the Story</a></div>
     </div>
   </section>
 
@@ -418,7 +420,7 @@ function wheelSVG() {
     const a0 = i * w, a1 = a0 + w, c = a0 + w / 2, [x0, y0] = pt(a0, 98), [x1, y1] = pt(a1, 98);
     const fill = k === "buzz" ? "#ffc845" : "#5ec8ff";
     return `<path d="M0 0 L${x0} ${y0} A98 98 0 0 1 ${x1} ${y1} Z" fill="${fill}" stroke="#1b1640" stroke-width="1.5"/>
-      <g transform="rotate(${c})"><text x="0" y="-60" transform="rotate(-90 0 -60)" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One, sans-serif" font-size="10" fill="#1b1640">${KIND_NAME[k]}</text></g>`;
+      <g transform="rotate(${c})"><text x="0" y="-60" transform="rotate(-90 0 -60)" text-anchor="middle" dominant-baseline="middle" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="8.5" fill="#1b1640">${KIND_NAME[k]}</text></g>`;
   }).join("");
   return `<div class="ptr"></div><svg viewBox="-100 -100 200 200"><circle r="99.5" fill="#1b1640"/><g class="rot">${segs}</g><circle r="16" fill="#1b1640" stroke="#ffc845" stroke-width="3"/><image href="logo.png" x="-12" y="-7" width="24" height="11"/></svg>`;
 }
@@ -644,7 +646,10 @@ function renderStage() {
     if (!B.revealed && typeof B.left === "number" && (B.open || B.winner)) h = `<div class="clock ${B.left <= 5 ? "low" : ""}">${B.left}<small>sec</small></div>` + h;
     if (B.revealed && B.result === "time") h = `<div class="banner wait" style="color:var(--coral)">Time's up!</div><div style="height:2vh"></div>` + h;
     if (B.order && B.order.length && !B.open && !B.revealed) h += `<div class="border">${B.order.map((x, i) => `<span style="--c:${teamColor(x.t)}">${["1st", "2nd", "3rd"][i] || i + 1 + "th"} ${esc(x.n)} <em>${(x.ms / 1000).toFixed(2)}s</em></span>`).join("")}</div>`;
-    st.innerHTML = `<div>${h}</div>`;
+    // Only the clock changes each second, so leave the rest alone (otherwise the banner fades in again every tick).
+    const key = h.replace(/<div class="clock[^"]*">\d+/, ""), ck = st.querySelector(".clock");
+    if (st._k === key && ck && st.firstElementChild) { ck.firstChild.data = B.left; ck.classList.toggle("low", B.left <= 5); }
+    else { st._k = key; st.innerHTML = `<div>${h}</div>`; }
   } else {
     const F = S.fof;
     $("kicker").textContent = "Fact or Fake · vote on your phone";
@@ -661,7 +666,7 @@ function renderStage() {
       const n = Object.keys(S.roster).length;
       h += `<div class="timer" style="margin-top:1.6vh">${F.left}s</div><div class="votes">${total} of ${n} voted</div>`;
     }
-    st.innerHTML = h + "</div>";
+    st._k = ""; st.innerHTML = h + "</div>";
   }
 }
 function renderFinal() {
@@ -674,7 +679,7 @@ function renderFinal() {
   if (!ranked.length) { $("fwin").textContent = "Game over!"; $("podium").innerHTML = ""; return; }
   const top = ranked[0], tie = ranked.filter((t) => t.score === top.score);
   $("fwin").textContent = tie.length > 1 ? "It's a tie!" : `${top.name} win!`;
-  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:6vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
+  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:4.5vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
 }
 function renderScores() {
   const act = activeTeams();

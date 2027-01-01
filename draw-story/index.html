@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VKMI Draw the Story – TV screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
-:root{--on:#1b1640;--fd:"Lilita One",system-ui,sans-serif;--fb:"Nunito",system-ui,sans-serif;--card:var(--bg2);--cardink:var(--ink);--paper:#fff;--frame:var(--gold);--ok:#2fb36a}
+:root{--on:#1b1640;--paper:#fff;--frame:var(--gold);--ok:#2fb36a}
 body{height:100vh;display:grid;grid-template-rows:auto 1fr auto;font-size:clamp(16px,1.25vw,30px);font-family:var(--fb)}
 h1,h2,h3,h5,.logo{font-family:var(--fd)}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1.2em;padding:1.1vh 2.2vw}
 .crown{height:11vh;max-height:120px;filter:drop-shadow(0 .4vh 0 #0006)}
 header .right{display:flex;gap:.6em;align-items:center;justify-content:flex-end;font-size:.9em}
 .logo{font-size:2.1em;color:var(--gold);line-height:1}
-.logo small{display:block;font:800 .38em var(--fb);color:var(--dim);letter-spacing:.04em;margin-top:.3em}
-.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:900;font-size:1.05em;white-space:nowrap}
+.logo small{display:block;font:600 .38em var(--fb);color:var(--dim);letter-spacing:.04em;margin-top:.3em}
+.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:600;font-size:1.05em;white-space:nowrap}
 .pill b{color:var(--gold)}
 #net.ok{color:var(--leaf)}#net.bad{color:var(--coral)}
 #qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
@@ -27,7 +28,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 #qr{background:#fff;border-radius:22px;padding:14px;width:min(38vh,28vw);aspect-ratio:1;margin:2.2vh auto}
 .noscan{background:#0003;border-radius:18px;padding:1.2vh 1vw;text-align:left;display:grid;gap:.4em;font-size:1.05em}
 .ns-h{font-family:var(--fd);color:var(--gold);font-size:1.3em}
-.url{word-break:break-all}.codebig{font-family:var(--fd);font-weight:400;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
+.url{word-break:break-all}.codebig{font-family:var(--fd);font-weight:600;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
 .av{display:inline-grid;place-items:center;width:var(--s,1.6em);height:var(--s,1.6em);border-radius:50%;overflow:hidden;background:var(--c,#555);color:#fff;font-family:var(--fd);border:.12em solid var(--c,#fff);vertical-align:middle;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
 .side h3{font-size:1.6em;margin:2.2vh 0 1.2vh}
@@ -36,7 +37,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .how p{margin:0;color:var(--dim);font-size:.95em}.how p b{color:var(--ink)}
 .teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2vw;margin-top:2vh}
 .tcard{background:var(--bg2);border-radius:20px;padding:.8em 1em;border-top:8px solid var(--c)}
-.tcard h5{margin:0 0 .3em;font-size:1.3em;font-weight:400;color:var(--c)}
+.tcard h5{margin:0 0 .3em;font-size:1.3em;font-weight:600;color:var(--c)}
 .tcard ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}
 .tcard li{background:#0003;border-radius:99px;padding:.15em .7em;font-size:.95em;display:inline-flex;align-items:center;gap:.4em}.tcard li b{color:var(--c)}
 .tcard li.away{opacity:.4}.tcard .empty{color:var(--dim);font-size:.85em}
@@ -50,7 +51,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 /* artist picking */
 #pick{place-items:center;text-align:center}
 #pick .who{display:grid;justify-items:center;gap:2vh;animation:pop .45s ease-out}
-#pick .tag{font:900 1.1em var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#pick .tag{font:600 1.1em var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 #pick h2{font-size:clamp(48px,6vw,150px);color:var(--c)}
 #pick .sub{font-size:1.5em;color:var(--dim)}
 #pick .ring{padding:.8vh;border-radius:50%;background:var(--c);box-shadow:0 0 0 1vh color-mix(in srgb,var(--c) 30%,transparent);animation:pulse 1.4s infinite}
@@ -58,29 +59,29 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 #round{grid-template-columns:minmax(0,1fr) minmax(0,26vw);gap:2vw;padding-bottom:1vh;min-height:0}
 .board{display:grid;grid-template-rows:auto minmax(0,1fr);gap:1.4vh;min-height:0}
 .hintrow{display:flex;align-items:center;justify-content:center;gap:1.2em;min-height:2.6em}
-.blanks{font:400 2.4em/1 var(--fd);letter-spacing:.18em;color:var(--ink);white-space:pre-wrap;text-align:center}
+.blanks{font:600 2.4em/1 var(--fd);letter-spacing:.18em;color:var(--ink);white-space:pre-wrap;text-align:center}
 .blanks .l{display:inline-block;min-width:.8em;border-bottom:.12em solid currentColor;margin:0 .06em;text-align:center}
 .blanks .l.r{color:var(--gold)}
 .easel{position:relative;min-height:0;display:grid;place-items:center}
 .paper{position:relative;height:100%;max-width:100%;aspect-ratio:4/3;background:var(--paper);border-radius:18px;border:.9vh solid var(--frame);box-shadow:0 2vh 4vh #0006;overflow:hidden}
 .paper canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.paper .empty{position:absolute;inset:0;display:grid;place-items:center;color:#0004;font:400 2.2em var(--fd);pointer-events:none}
-.reveal{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:var(--gold);color:var(--on);font:400 2.6em/1.1 var(--fd);padding:.3em .9em;border-radius:18px;box-shadow:0 1vh 0 #0005;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;animation:stamp .55s cubic-bezier(.2,1.7,.4,1) both}
+.paper .empty{position:absolute;inset:0;display:grid;place-items:center;color:#0004;font:600 2.2em var(--fd);pointer-events:none}
+.reveal{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:var(--gold);color:var(--on);font:600 2.6em/1.1 var(--fd);padding:.3em .9em;border-radius:18px;box-shadow:0 1vh 0 #0005;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;animation:stamp .55s cubic-bezier(.2,1.7,.4,1) both}
 .rside{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.4vh;min-height:0}
 .rtop{display:flex;align-items:center;gap:1vw}
 .clock{width:12vh;height:12vh;border-radius:50%;display:grid;place-content:center;background:var(--bg2);border:.8vh solid var(--gold);font-family:var(--fd);font-size:5.6vh;line-height:.9;color:var(--gold);text-align:center;flex:none}
-.clock small{font:900 1.6vh var(--fb);color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
+.clock small{font:600 1.6vh var(--fb);color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
 .artist{flex:1;display:flex;align-items:center;gap:.7em;background:var(--bg2);border-radius:20px;padding:.6em .8em;border-left:8px solid var(--c)}
-.artist div{display:grid;line-height:1.1}.artist small{color:var(--dim);font-size:.8em;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.artist b{font:400 1.4em var(--fd);color:var(--c)}
+.artist div{display:grid;line-height:1.1}.artist small{color:var(--dim);font-size:.8em;font-weight:600;text-transform:uppercase;letter-spacing:.08em}.artist b{font:600 1.4em var(--fd);color:var(--c)}
 .gotrow{background:var(--bg2);border-radius:20px;padding:.7em .9em;display:grid;gap:.5em}
-.gotrow h5{margin:0;font-size:1.2em;font-weight:400;color:var(--leaf)}
+.gotrow h5{margin:0;font-size:1.2em;font-weight:600;color:var(--leaf)}
 .gotrow .fs{display:flex;flex-wrap:wrap;gap:.5em;min-height:3.2vh}
 .gotrow .f{position:relative;animation:drop .5s cubic-bezier(.2,1.5,.4,1) backwards}
-.gotrow .f i{position:absolute;left:50%;bottom:-.7vh;transform:translateX(-50%);background:var(--gold);color:var(--on);font:400 1.5vh var(--fd);font-style:normal;border-radius:99px;padding:0 .4em;white-space:nowrap}
+.gotrow .f i{position:absolute;left:50%;bottom:-.7vh;transform:translateX(-50%);background:var(--gold);color:var(--on);font:600 1.5vh var(--fd);font-style:normal;border-radius:99px;padding:0 .4em;white-space:nowrap}
 .feed{display:flex;flex-direction:column;justify-content:flex-end;gap:.7vh;overflow:hidden;min-height:0;mask-image:linear-gradient(transparent,#000 22%)}
 .bub{display:flex;align-items:center;gap:.5em;animation:slide .35s ease-out backwards}
 .bub .t{background:var(--bg2);border-radius:16px 16px 16px 4px;padding:.3em .8em;font-size:1.05em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bub.ok .t{background:var(--ok);color:#fff;font-weight:900}
+.bub.ok .t{background:var(--ok);color:#fff;font-weight:600}
 .waiting{display:flex;align-items:center;gap:.4em;flex-wrap:wrap;color:var(--dim);font-size:.95em}
 .waiting .av{opacity:.55}
 .sum{display:grid;gap:.6vh;font-size:1.05em}
@@ -93,9 +94,9 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .pod{background:var(--c);color:#fff;border-radius:24px 24px 0 0;width:16vw;padding:.8em .5em;font-family:var(--fd);font-size:1.6em}.pod b{display:block;font-size:1.6em}
 .ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;width:min(1300px,90vw);margin:0 auto 2.5vh;text-align:left}
 .rank{background:var(--bg2);border-radius:20px;padding:1.2vh 1.2vw;border-top:8px solid var(--c)}
-.rank h5{margin:0 0 .5vh;font-size:1.5em;font-weight:400;color:var(--c)}
+.rank h5{margin:0 0 .5vh;font-size:1.5em;font-weight:600;color:var(--c)}
 .rank ol{margin:0;padding:0;list-style:none;display:grid;gap:.5vh}
-.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:var(--fd);font-weight:400;color:var(--c)}
+.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:var(--fd);font-weight:600;color:var(--c)}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes pulse{50%{transform:scale(1.05)}}
 @keyframes drop{from{transform:translateY(-6vh) scale(.6);opacity:0}}
@@ -105,15 +106,16 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
 .scores{display:flex;gap:1vw;flex:1;flex-wrap:wrap}
 .score{display:flex;align-items:center;gap:.6em;background:var(--bg2);border-radius:18px;padding:.35em 1em .35em .45em;font-size:1.3em}
 .score i{width:1.3em;height:1.3em;border-radius:50%;background:var(--c)}
-.score b{font-family:var(--fd);font-weight:400;font-size:1.25em;color:var(--c)}
+.score b{font-family:var(--fd);font-weight:600;font-size:1.25em;color:var(--c)}
 .score.bump{animation:pop .5s}
 .controls{display:flex;gap:.5vw;flex-wrap:wrap}
 .controls button{font-size:.95em;padding:.5em .9em}
 .controls .ghost{background:var(--bg2);color:var(--ink)}
-.controls kbd{font:900 .75em var(--fb);opacity:.65;margin-left:.3em}
+.controls kbd{font:600 .75em var(--fb);opacity:.65;margin-left:.3em}
 #err{position:fixed;inset:auto 2vw 2vh auto;background:var(--coral);color:#fff;padding:1em 1.4em;border-radius:16px;max-width:40vw}
 </style>
 <link rel="stylesheet" href="theme.css" id="theme">
+<link rel="stylesheet" href="../glass.css">
 </head>
 <body>
 <script src="../intro.js" data-style="glass" data-title="Draw the Story" data-tag="One draws a Bible scene on their phone, everyone guesses!"></script>
@@ -139,16 +141,16 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
     </div>
     <div class="side">
       <div class="how"><div class="mini">🐋</div>
-        <p><b>Each round one player is the artist.</b> Their phone secretly shows a Bible scene (like Noah's Ark) and they <b>draw it on their phone</b>. The drawing appears live on the TV. <b>Everyone else types guesses</b>, as many as they like. Right guesses score 500 down to 100 by speed, and the artist scores when people get it. Artists take turns: Lions, then Doves, and so on. Team score is the average of its players.</p></div>
+        <p><b>One player draws a Bible scene</b> on their phone and it appears here live. <b>Everyone else types guesses.</b> Faster guesses score more, and the artist scores too.</p></div>
       <h3>Teams <span class="hint" id="pcount"></span></h3>
       <div class="teams" id="teams"></div>
       <div class="startrow">
         <button class="big" id="start">Start game</button>
         <span class="len" id="len"></span>
       </div>
-      <div id="needmore" class="hidden" style="margin-top:1.2vh;background:var(--coral);color:#fff;border-radius:14px;padding:.5em .9em;font-weight:900"></div>
+      <div id="needmore" class="hidden" style="margin-top:1.2vh;background:var(--coral);color:#fff;border-radius:14px;padding:.5em .9em;font-weight:600"></div>
       <div class="startrow" style="margin-top:1.4vh"><span class="hint">60 seconds to draw · Space = next step · S = skip artist · R = reveal now · Esc = end game · F = full screen</span></div>
-      <div class="startrow" style="margin-top:.8vh"><a class="swap" href="../">Switch to Bible Buzzer Blitz</a><a class="swap" href="../who-am-i/">Switch to Who Am I? Reveal</a><a class="swap" href="../verse-race/">Switch to Verse Scramble Race</a><a class="swap" href="../fact-or-fake/">Switch to Fact or Fake</a></div>
+      <div class="startrow" style="margin-top:.8vh"><span class="more">More games</span><a class="swap" href="../">Buzzer Blitz</a><a class="swap" href="../who-am-i/">Who Am I?</a><a class="swap" href="../verse-race/">Verse Race</a><a class="swap" href="../fact-or-fake/">Fact or Fake</a></div>
     </div>
   </section>
 
@@ -562,7 +564,7 @@ function renderFinal() {
   if (!ranked.length) { $("fwin").textContent = "Game over!"; $("podium").innerHTML = ""; return; }
   const top = ranked[0], tie = ranked.filter((t) => t.score === top.score);
   $("fwin").textContent = tie.length > 1 ? "It's a tie!" : `Team ${top.name} win!`;
-  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:6vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
+  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:4.5vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
 }
 function renderScores() {
   const act = activeTeams(), ts = S.teams.filter((t) => act.includes(t.id) || t.score);

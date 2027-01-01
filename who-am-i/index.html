@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VKMI Who Am I? Reveal – TV screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
 body{height:100vh;display:grid;grid-template-rows:auto 1fr auto;font-size:clamp(16px,1.25vw,30px)}
@@ -13,8 +13,8 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align
 .crown{height:11vh;max-height:120px;filter:drop-shadow(0 .4vh 0 #0006)}
 header .right{display:flex;gap:.6em;align-items:center;justify-content:flex-end;font-size:.9em}
 .logo{font-size:2.1em;color:var(--gold);text-shadow:0 .08em 0 #0006}
-.logo small{display:block;font:800 .38em var(--fb);color:var(--dim);letter-spacing:.04em}
-.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:900;font-size:1.05em;white-space:nowrap}
+.logo small{display:block;font:600 .38em var(--fb);color:var(--dim);letter-spacing:.04em}
+.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:600;font-size:1.05em;white-space:nowrap}
 .pill b{color:var(--gold)}
 #net.ok{color:var(--leaf)}#net.bad{color:var(--coral)}
 #qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
@@ -26,7 +26,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 #qr{background:#fff;border-radius:22px;padding:14px;width:min(38vh,28vw);aspect-ratio:1;margin:2.2vh auto}
 .noscan{background:#0003;border-radius:18px;padding:1.2vh 1vw;text-align:left;display:grid;gap:.4em;font-size:1.05em}
 .ns-h{font-family:var(--fd);color:var(--gold);font-size:1.3em}
-.url{color:var(--ink);word-break:break-all}.codebig{font-family:var(--fd);font-weight:400;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
+.url{color:var(--ink);word-break:break-all}.codebig{font-family:var(--fd);font-weight:600;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
 .av{display:inline-grid;place-items:center;width:var(--s,1.6em);height:var(--s,1.6em);border-radius:50%;overflow:hidden;background:var(--c,#555);color:var(--on);font-family:var(--fd);border:.12em solid var(--c,#fff);vertical-align:middle;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
 .side h3{font-size:1.6em;margin:2.2vh 0 1.2vh}
@@ -35,7 +35,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .how p{margin:0;color:var(--dim);font-size:.95em}.how p b{color:var(--ink)}
 .teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2vw;margin-top:2vh}
 .tcard{background:var(--bg2);border-radius:20px;padding:.8em 1em;border-top:8px solid var(--c)}
-.tcard h5{margin:0 0 .3em;font:400 1.3em var(--fd);color:var(--c)}
+.tcard h5{margin:0 0 .3em;font:600 1.3em var(--fd);color:var(--c)}
 .tcard ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}
 .tcard li{background:#0003;border-radius:99px;padding:.15em .7em;font-size:.95em;display:inline-flex;align-items:center;gap:.4em}.tcard li b{color:var(--c)}
 .tcard li.away{opacity:.4}.tcard .empty{color:var(--dim);font-size:.85em}
@@ -50,7 +50,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 #round{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5vw;align-items:center;padding-bottom:1vh}
 .frame{position:relative;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 .7vh var(--gold),0 2vh 6vh #0008;aspect-ratio:4/3;height:min(66vh,40vw);width:auto;justify-self:center}
 .frame .art{display:block;transition:filter 1s linear,transform 1s linear}
-.frame .q{position:absolute;inset:0;display:grid;place-items:center;font:400 22vh var(--fd);color:#fff;text-shadow:0 1vh 0 #0007;transition:opacity 1s}
+.frame .q{position:absolute;inset:0;display:grid;place-items:center;font:600 22vh var(--fd);color:#fff;text-shadow:0 1vh 0 #0007;transition:opacity 1s}
 .frame .tag{position:absolute;left:1.2vw;top:1.4vh;background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:99px;padding:.2em .9em;font-family:var(--fd);color:var(--gold);font-size:1.2em}
 .right h2{font-size:1.7em;color:var(--gold);margin-bottom:1vh}
 .clues{list-style:none;margin:0;padding:0;display:grid;gap:.8vh}
@@ -59,8 +59,8 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .clues li.lock{background:#ffffff0d;color:var(--dim);animation:none}.clues li.lock i{background:var(--bg3);color:var(--dim)}
 .meta{display:flex;align-items:center;gap:1.4vw;margin-top:1.4vh}
 .clock{width:10vh;height:10vh;border-radius:50%;display:grid;place-content:center;background:var(--bg2);border:.8vh solid var(--gold);font-family:var(--fd);font-size:5vh;line-height:.9;color:var(--gold);text-align:center;flex:none}
-.clock small{font:900 1.6vh var(--fb);color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
-.worth{font-family:var(--fd);font-size:1.8em;color:var(--leaf)}.worth small{display:block;font:800 .45em var(--fb);color:var(--dim)}
+.clock small{font:600 1.6vh var(--fb);color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
+.worth{font-family:var(--fd);font-size:1.8em;color:var(--leaf)}.worth small{display:block;font:600 .45em var(--fb);color:var(--dim)}
 .answered{display:flex;flex-wrap:wrap;gap:.3em;align-items:center;margin-top:.8vh;color:var(--dim);min-height:1.8em}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:1vh 1vw;margin-top:1.2vh}
 .ch{border-radius:18px;padding:.5em .8em;background:var(--c);color:var(--on);font-family:var(--fd);font-size:1.25em;display:flex;align-items:center;gap:.5em;min-height:2.2em;transition:opacity .4s,transform .4s}
@@ -68,7 +68,7 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .ch .who{margin-left:auto;display:flex;flex-wrap:wrap;gap:.15em;justify-content:flex-end}
 .ch.no{opacity:.28}.ch.yes{transform:scale(1.04);box-shadow:0 0 0 .5vh #fff}
 .reveal{font-family:var(--fd);font-size:clamp(40px,4vw,110px);color:var(--gold);line-height:1;animation:pop .45s ease-out}
-.reveal small{display:block;font:800 .3em var(--fb);color:var(--dim);margin-top:.4em}
+.reveal small{display:block;font:600 .3em var(--fb);color:var(--dim);margin-top:.4em}
 .fast{margin-top:1.4vh;font-size:1.2em;display:flex;align-items:center;gap:.5em;flex-wrap:wrap}.fast b{color:var(--leaf)}
 .tres{display:flex;gap:1vw;margin-top:1.2vh;flex-wrap:wrap}.tres span{background:var(--bg2);border-left:8px solid var(--c);border-radius:14px;padding:.3em .9em}
 /* get ready */
@@ -82,24 +82,25 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .pod{background:var(--c);color:var(--on);border-radius:24px 24px 0 0;width:16vw;padding:.8em .5em;font-family:var(--fd);font-size:1.6em}.pod b{display:block;font-size:1.6em}
 .ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;width:min(1300px,90vw);margin:0 auto 2.5vh;text-align:left}
 .rank{background:var(--bg2);border-radius:20px;padding:1.2vh 1.2vw;border-top:8px solid var(--c)}
-.rank h5{margin:0 0 .5vh;font:400 1.5em var(--fd);color:var(--c)}
+.rank h5{margin:0 0 .5vh;font:600 1.5em var(--fd);color:var(--c)}
 .rank ol{margin:0;padding:0;list-style:none;display:grid;gap:.5vh}
-.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:var(--fd);font-weight:400;color:var(--c)}
+.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:var(--fd);font-weight:600;color:var(--c)}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes pulse{50%{transform:scale(1.05)}}
 footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wrap:wrap}
 .scores{display:flex;gap:1vw;flex:1;flex-wrap:wrap}
 .score{display:flex;align-items:center;gap:.6em;background:var(--bg2);border-radius:18px;padding:.35em 1em .35em .45em;font-size:1.3em}
 .score i{width:1.3em;height:1.3em;border-radius:50%;background:var(--c)}
-.score b{font-family:var(--fd);font-weight:400;font-size:1.25em;color:var(--c)}
+.score b{font-family:var(--fd);font-weight:600;font-size:1.25em;color:var(--c)}
 .score.bump{animation:pop .5s}
 .controls{display:flex;gap:.5vw;flex-wrap:wrap}
 .controls button{font-size:.95em;padding:.5em .9em}
 .controls .ghost{background:var(--bg2);color:var(--ink)}
-.controls kbd{font:900 .75em var(--fb);opacity:.65;margin-left:.3em}
+.controls kbd{font:600 .75em var(--fb);opacity:.65;margin-left:.3em}
 #err{position:fixed;inset:auto 2vw 2vh auto;background:var(--coral);color:#fff;padding:1em 1.4em;border-radius:16px;max-width:40vw}
 </style>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css" id="theme">
+<link rel="stylesheet" href="../glass.css">
 </head>
 <body>
 <script src="../intro.js" data-style="story" data-title="Who Am I? Reveal" data-tag="Guess the Bible character on your phone"></script>
@@ -125,15 +126,15 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
     </div>
     <div class="side">
       <div class="how"><div class="mini" id="howimg"></div>
-        <p><b>A hidden Bible character slowly comes into focus</b> while clues appear one by one. Pick the name on your phone. <b>Answer early for more points</b> (500 down to 100). One answer each, no take-backs! Team score is the average of its players, so team sizes don't matter.</p></div>
+        <p><b>A hidden Bible character slowly comes into focus</b> as clues appear. Pick the name on your phone. One answer each, and <b>earlier answers score more</b>.</p></div>
       <h3>Teams <span class="hint" id="pcount"></span></h3>
       <div class="teams" id="teams"></div>
       <div class="startrow">
         <button class="big" id="start">Start game</button>
         <span class="len" id="len"></span>
       </div>
-      <div class="startrow" style="margin-top:1.4vh"><span class="hint">Space = next step · R = reveal · Esc = end game · F = full screen</span>
-        <a class="swap" href="../">Switch to Bible Buzzer Blitz</a> <a class="swap" href="../verse-race/">Switch to Verse Scramble Race</a> <a class="swap" href="../fact-or-fake/">Switch to Fact or Fake</a> <a class="swap" href="../draw-story/">Switch to Draw the Story</a></div>
+      <div class="startrow" style="margin-top:1.4vh"><span class="hint">Space = next step · R = reveal · Esc = end game · F = full screen</span></div>
+      <div class="startrow" style="margin-top:.8vh"><span class="more">More games</span><a class="swap" href="../">Buzzer Blitz</a> <a class="swap" href="../verse-race/">Verse Race</a> <a class="swap" href="../fact-or-fake/">Fact or Fake</a> <a class="swap" href="../draw-story/">Draw the Story</a></div>
     </div>
   </section>
 
@@ -431,7 +432,7 @@ function renderFinal() {
   if (!ranked.length) { $("fwin").textContent = "Game over!"; $("podium").innerHTML = ""; return; }
   const top = ranked[0], tie = ranked.filter((t) => t.score === top.score);
   $("fwin").textContent = tie.length > 1 ? "It's a tie!" : `Team ${top.name} win!`;
-  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:6vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
+  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:4.5vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
 }
 function renderScores() {
   const act = activeTeams(), ts = S.teams.filter((t) => act.includes(t.id) || t.score);

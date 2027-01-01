@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VKMI Fact or Fake – TV screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
-:root{--fact:#2fb36a;--fake:#e8453c;--on:#1b1640;--fd:"Lilita One",system-ui,sans-serif;--fb:"Nunito",system-ui,sans-serif;--card:var(--bg2);--cardink:var(--ink)}
+:root{--fact:#2fb36a;--fake:#e8453c;--on:#1b1640}
 body{height:100vh;display:grid;grid-template-rows:auto 1fr auto;font-size:clamp(16px,1.25vw,30px);font-family:var(--fb)}
 h1,h2,h3,.logo{font-family:var(--fd)}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1.2em;padding:1.1vh 2.2vw}
 .crown{height:11vh;max-height:120px;filter:drop-shadow(0 .4vh 0 #0006)}
 header .right{display:flex;gap:.6em;align-items:center;justify-content:flex-end;font-size:.9em}
 .logo{font-size:2.1em;color:var(--gold);line-height:1}
-.logo small{display:block;font:800 .38em var(--fb);color:var(--dim);letter-spacing:.04em;margin-top:.3em}
-.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:900;font-size:1.05em;white-space:nowrap}
+.logo small{display:block;font:600 .38em var(--fb);color:var(--dim);letter-spacing:.04em;margin-top:.3em}
+.pill{background:var(--bg2);border-radius:99px;padding:.35em 1em;font-weight:600;font-size:1.05em;white-space:nowrap}
 .pill b{color:var(--gold)}
 #net.ok{color:var(--leaf)}#net.bad{color:var(--coral)}
 #qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
@@ -27,17 +28,17 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 #qr{background:#fff;border-radius:22px;padding:14px;width:min(38vh,28vw);aspect-ratio:1;margin:2.2vh auto}
 .noscan{background:#0003;border-radius:18px;padding:1.2vh 1vw;text-align:left;display:grid;gap:.4em;font-size:1.05em}
 .ns-h{font-family:var(--fd);color:var(--gold);font-size:1.3em}
-.url{color:var(--ink);word-break:break-all}.codebig{font-family:var(--fd);font-weight:400;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
+.url{color:var(--ink);word-break:break-all}.codebig{font-family:var(--fd);font-weight:600;color:var(--gold);font-size:1.7em;letter-spacing:.12em}
 .av{display:inline-grid;place-items:center;width:var(--s,1.6em);height:var(--s,1.6em);border-radius:50%;overflow:hidden;background:var(--c,#555);color:#fff;font-family:var(--fd);border:.12em solid var(--c,#fff);vertical-align:middle;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
 .side h3{font-size:1.6em;margin:2.2vh 0 1.2vh}
 .how{background:var(--bg2);border-radius:22px;padding:1em 1.2em;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2em;align-items:center}
 .how .mini{display:flex;gap:.4em;transform:rotate(-4deg)}
-.how .mini span{border-radius:10px;padding:.2em .6em;font:400 1.1em var(--fd);color:#fff}
+.how .mini span{border-radius:10px;padding:.2em .6em;font:600 1.1em var(--fd);color:#fff}
 .how p{margin:0;color:var(--dim);font-size:.95em}.how p b{color:var(--ink)}
 .teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2vw;margin-top:2vh}
 .tcard{background:var(--bg2);border-radius:20px;padding:.8em 1em;border-top:8px solid var(--c)}
-.tcard h5{margin:0 0 .3em;font:400 1.3em var(--fd);color:var(--c)}
+.tcard h5{margin:0 0 .3em;font:600 1.3em var(--fd);color:var(--c)}
 .tcard ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}
 .tcard li{background:#0003;border-radius:99px;padding:.15em .7em;font-size:.95em;display:inline-flex;align-items:center;gap:.4em}.tcard li b{color:var(--c)}
 .tcard li.away{opacity:.4}.tcard .empty{color:var(--dim);font-size:.85em}
@@ -46,35 +47,35 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .len button{background:var(--bg2);color:var(--ink);padding:.45em .9em}
 .len button.on{background:var(--bg3);outline:3px solid var(--gold)}
 .hint{color:var(--dim);font-size:.85em}
-.credit{color:var(--dim);font:700 .7em var(--fb);opacity:.85}
+.credit{color:var(--dim);font:600 .7em var(--fb);opacity:.85}
 .swap{color:var(--sky);font-size:.9em}
 /* round */
 #round,#ready,#final{display:grid}
 #round{grid-template-rows:auto minmax(0,1fr);gap:2vh;padding-bottom:1vh;align-content:stretch}
 .qtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.6vw;align-items:center}
 .stmt{position:relative;background:var(--card);color:var(--cardink);border-radius:26px;padding:2.2vh 2.4vw;min-height:20vh;display:grid;align-content:center;box-shadow:0 1.2vh 3vh #0004}
-.stmt .tag{font:900 .8em var(--fb);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
-.stmt h2{font:400 2.7em/1.15 var(--fd);margin:.15em 0 0;animation:pop .45s ease-out}
-.stmt .why{font-size:1.25em;margin-top:.8vh;font-weight:800;animation:pop .45s ease-out .5s backwards}
+.stmt .tag{font:600 .8em var(--fb);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.stmt h2{font:600 2.7em/1.15 var(--fd);margin:.15em 0 0;animation:pop .45s ease-out}
+.stmt .why{font-size:1.25em;margin-top:.8vh;font-weight:600;animation:pop .45s ease-out .5s backwards}
 .stmt.ans{padding-right:24vw}
-.stamp{position:absolute;right:2.5vw;top:50%;transform:translateY(-50%) rotate(-12deg);font:400 4.4em/1 var(--fd);color:var(--sc);border:.12em solid var(--sc);border-radius:.18em;padding:.06em .3em;background:color-mix(in srgb,var(--card) 80%,transparent);animation:stamp .5s cubic-bezier(.2,1.8,.4,1) both;letter-spacing:.04em;pointer-events:none}
+.stamp{position:absolute;right:2.5vw;top:50%;transform:translateY(-50%) rotate(-12deg);font:600 4.4em/1 var(--fd);color:var(--sc);border:.12em solid var(--sc);border-radius:.18em;padding:.06em .3em;background:color-mix(in srgb,var(--card) 80%,transparent);animation:stamp .5s cubic-bezier(.2,1.8,.4,1) both;letter-spacing:.04em;pointer-events:none}
 .clock{width:12vh;height:12vh;border-radius:50%;display:grid;place-content:center;background:var(--bg2);border:.8vh solid var(--gold);font-family:var(--fd);font-size:5.6vh;line-height:.9;color:var(--gold);text-align:center}
-.clock small{font:900 1.6vh var(--fb);color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
+.clock small{font:600 1.6vh var(--fb);color:var(--dim)}.clock.low{border-color:var(--coral);color:var(--coral);animation:pulse 1s infinite}
 .clock.drum{font-size:3vh;animation:shake .25s infinite}
 /* tally */
 .tally{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.4vh;min-height:0}
 .tug{position:relative;height:5.5vh;border-radius:99px;overflow:hidden;display:flex;background:var(--bg3);box-shadow:inset 0 0 0 .4vh #0002}
-.tug div{transition:flex-grow .6s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:center;font:400 1.5em var(--fd);color:#fff;padding:0 1em;white-space:nowrap;overflow:hidden;min-width:0}
+.tug div{transition:flex-grow .6s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:center;font:600 1.5em var(--fd);color:#fff;padding:0 1em;white-space:nowrap;overflow:hidden;min-width:0}
 .tug .tf{background:var(--fake)}.tug .tt{background:var(--fact);justify-content:flex-end}
 .tug .tw{background:transparent;padding:0}
 .zones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2vw;min-height:0}
 .zone{position:relative;border-radius:28px;padding:1.4vh 1.4vw;background:color-mix(in srgb,var(--zc) 16%,var(--bg2));border:.5vh solid color-mix(in srgb,var(--zc) 55%,transparent);display:grid;grid-template-rows:auto minmax(0,1fr);gap:1vh;min-height:0;transition:opacity .5s,filter .5s,transform .5s}
-.zone h3{display:flex;align-items:center;gap:.4em;font:400 2.6em/1 var(--fd);color:var(--zc)}
+.zone h3{display:flex;align-items:center;gap:.4em;font:600 2.6em/1 var(--fd);color:var(--zc)}
 .zone h3 .n{margin-left:auto;font-size:1.2em}
 .zone h3 .arrow{font-size:.6em;opacity:.7}
 .faces{display:flex;flex-wrap:wrap;gap:1.2vh;align-content:flex-start;overflow:hidden}
 .face{position:relative;animation:drop .5s cubic-bezier(.2,1.5,.4,1) backwards}
-.face i{position:absolute;left:50%;bottom:-.9vh;transform:translateX(-50%);background:var(--gold);color:var(--on);font:400 1.7vh var(--fd);font-style:normal;border-radius:99px;padding:0 .5em;white-space:nowrap;border:.25vh solid #fff}
+.face i{position:absolute;left:50%;bottom:-.9vh;transform:translateX(-50%);background:var(--gold);color:var(--on);font:600 1.7vh var(--fd);font-style:normal;border-radius:99px;padding:0 .5em;white-space:nowrap;border:.25vh solid #fff}
 .zone.win{transform:scale(1.02);box-shadow:0 0 0 .6vh var(--zc),0 0 6vh color-mix(in srgb,var(--zc) 60%,transparent)}
 .zone.lose{opacity:.45;filter:grayscale(.8)}
 .zones.drum .zone{animation:shake .3s infinite}
@@ -95,9 +96,9 @@ main{padding:0 2.2vw;display:grid;min-height:0}
 .pod{background:var(--c);color:#fff;border-radius:24px 24px 0 0;width:16vw;padding:.8em .5em;font-family:var(--fd);font-size:1.6em}.pod b{display:block;font-size:1.6em}
 .ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;width:min(1300px,90vw);margin:0 auto 2.5vh;text-align:left}
 .rank{background:var(--bg2);border-radius:20px;padding:1.2vh 1.2vw;border-top:8px solid var(--c)}
-.rank h5{margin:0 0 .5vh;font:400 1.5em var(--fd);color:var(--c)}
+.rank h5{margin:0 0 .5vh;font:600 1.5em var(--fd);color:var(--c)}
 .rank ol{margin:0;padding:0;list-style:none;display:grid;gap:.5vh}
-.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:var(--fd);font-weight:400;color:var(--c)}
+.rank li{display:flex;align-items:center;gap:.6em;font-size:1.25em}.rank li .n{width:1.6em;color:var(--dim)}.rank li b{margin-left:auto;font-family:var(--fd);font-weight:600;color:var(--c)}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes pulse{50%{transform:scale(1.05)}}
 @keyframes shake{25%{transform:translateX(-.4vh) rotate(-.4deg)}75%{transform:translateX(.4vh) rotate(.4deg)}}
@@ -107,15 +108,16 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
 .scores{display:flex;gap:1vw;flex:1;flex-wrap:wrap}
 .score{display:flex;align-items:center;gap:.6em;background:var(--bg2);border-radius:18px;padding:.35em 1em .35em .45em;font-size:1.3em}
 .score i{width:1.3em;height:1.3em;border-radius:50%;background:var(--c)}
-.score b{font-family:var(--fd);font-weight:400;font-size:1.25em;color:var(--c)}
+.score b{font-family:var(--fd);font-weight:600;font-size:1.25em;color:var(--c)}
 .score.bump{animation:pop .5s}
 .controls{display:flex;gap:.5vw;flex-wrap:wrap}
 .controls button{font-size:.95em;padding:.5em .9em}
 .controls .ghost{background:var(--bg2);color:var(--ink)}
-.controls kbd{font:900 .75em var(--fb);opacity:.65;margin-left:.3em}
+.controls kbd{font:600 .75em var(--fb);opacity:.65;margin-left:.3em}
 #err{position:fixed;inset:auto 2vw 2vh auto;background:var(--coral);color:#fff;padding:1em 1.4em;border-radius:16px;max-width:40vw}
 </style>
 <link rel="stylesheet" href="theme.css" id="theme">
+<link rel="stylesheet" href="../glass.css">
 </head>
 <body>
 <script src="../intro.js" data-style="case" data-title="Fact or Fake" data-tag="Swipe your phone: is it in the Bible, or not?"></script>
@@ -141,7 +143,7 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
     </div>
     <div class="side">
       <div class="how"><div class="mini"><span style="background:var(--fake)">◀ FAKE</span><span style="background:var(--fact)">FACT ▶</span></div>
-        <p><b>The TV shows a statement about the Bible.</b> Swipe right if it's a <b>FACT</b>, swipe left if it's a <b>FAKE</b>. You get one swipe, so think fast but careful! Watch the <b>live tally</b> on the TV, then the big reveal. <b>Right answers score more the faster you swipe</b> (500 down to 100). Team score is the average of its players, so team sizes don't matter.</p></div>
+        <p><b>Is it in the Bible?</b> Swipe right for <b>FACT</b>, left for <b>FAKE</b>. You get one swipe, and <b>faster right answers score more</b>.</p></div>
       <h3>Teams <span class="hint" id="pcount"></span></h3>
       <div class="teams" id="teams"></div>
       <div class="startrow">
@@ -150,7 +152,7 @@ footer{display:flex;align-items:center;gap:1vw;padding:1.2vh 2.2vw 1.6vh;flex-wr
       </div>
       <div class="startrow" style="margin-top:1.4vh"><span class="hint">Space = next step · R = reveal now · Esc = end game · F = full screen</span></div>
       <div class="credit" style="margin-top:1.2vh">Scripture quotations taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</div>
-      <div class="startrow" style="margin-top:.8vh"><a class="swap" href="../">Switch to Bible Buzzer Blitz</a><a class="swap" href="../who-am-i/">Switch to Who Am I? Reveal</a><a class="swap" href="../verse-race/">Switch to Verse Scramble Race</a><a class="swap" href="../draw-story/">Switch to Draw the Story</a></div>
+      <div class="startrow" style="margin-top:.8vh"><span class="more">More games</span><a class="swap" href="../">Buzzer Blitz</a><a class="swap" href="../who-am-i/">Who Am I?</a><a class="swap" href="../verse-race/">Verse Race</a><a class="swap" href="../draw-story/">Draw the Story</a></div>
     </div>
   </section>
 
@@ -471,7 +473,7 @@ function renderFinal() {
   if (!ranked.length) { $("fwin").textContent = "Game over!"; $("podium").innerHTML = ""; return; }
   const top = ranked[0], tie = ranked.filter((t) => t.score === top.score);
   $("fwin").textContent = tie.length > 1 ? "It's a tie!" : `Team ${top.name} win!`;
-  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:6vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
+  $("podium").innerHTML = ranked.map((t, i) => `<div class="pod" style="--c:${t.color};height:${t.score < top.score ? 20 : 24}vh">${t.score < top.score ? `<div style="width:4.5vh;margin:0 auto .2em">${FX.FACE}</div>` : ""}${i + 1}. ${t.name}<b>${t.score}</b></div>`).join("");
 }
 function renderScores() {
   const act = activeTeams(), ts = S.teams.filter((t) => act.includes(t.id) || t.score);

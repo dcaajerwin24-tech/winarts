@@ -1,0 +1,164 @@
+/* Shared minimal glass look for all five games (TV + phones). Colors come from each game's theme.css. */
+html{background:var(--mesh);background-attachment:fixed;min-height:100%}
+body{background:none;letter-spacing:-.005em}
+small,.logo small,.banner small,.reveal small{letter-spacing:0}
+body::before,body::after,#intro::before,#intro::after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none}
+body::before,#intro::before{width:40vmin;height:40vmin;left:28vw;top:11vh;background:var(--orb1);opacity:.85}
+body::after,#intro::after{width:30vmin;height:30vmin;right:-9vmin;bottom:-11vmin;background:var(--orb2);opacity:.9}
+
+/* During play the shapes move to the edges, away from the text. */
+body:has(#lobby.hidden)::before{left:-29vmin;top:36vh;opacity:.6}
+body:has(#lobby.hidden)::after{right:-12vmin;bottom:auto;top:16vh;opacity:.7}
+
+/* ---------- the glass surface ---------- */
+.joinbox,.how,.tcard,.rank,.pill,.score,.question,.refcard,.versebig,.clock,.artist,.gotrow,.clues li,.banner,.tbox,.zone,.track,.tug,.lbadge,.pod,.upnext,
+.ch,.stmt,.choice,.card,.ans,.line,.pool,.dhead .what,.top,.tres span,.sum>span,.border span,.results .r,.controls .ghost,#fs,.len button,.tbtn,.swap,#ready>div,.teampick button,.picks button,.row2 button{
+  border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo),0 1.2em 2.6em -.8em var(--drop)}
+.joinbox,.how,.tcard,.rank,.question,.refcard,.versebig,.artist,.gotrow,.stmt,.zone,.banner,.choice,.ans,.line,#ready>div,.track,.lbadge,.pod,.clock,.score{
+  -webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35)}
+.joinbox,.how,.tcard,.rank,.question,.refcard,.versebig,.artist,.gotrow,.stmt,.zone,.choice,.ans,.card{border-radius:24px}
+
+/* ---------- type ---------- */
+h1,h2,h3,h5,.logo,.question,.big,.pod,.reveal,.codebig,.ns-h,.stmt h2,.banner,.spinres,.sideteam{letter-spacing:-.025em}
+.logo{color:var(--ink);text-shadow:none;font-size:1.55em;line-height:1.1}
+.logo small{font-size:.52em;letter-spacing:0;font-weight:500;margin-top:.3em}
+.crown{height:8.5vh;filter:none}
+.pill,.hint,.how p,.tcard li,.controls kbd{font-weight:500}
+.pill b,.joinbox h2,.ns-h,.codebig,.tbtn b,.right h2,.reveal,.timer,.worth,.spinres,#final h2,#ready .big,.refcard h2,.frame .tag,h1{color:var(--accent)}
+.pill{font-size:.95em;padding:.45em 1.1em}
+
+/* ---------- buttons ---------- */
+button{border-radius:99px;background:linear-gradient(color-mix(in srgb,var(--gold) 82%,#fff),var(--gold));color:var(--on);
+  box-shadow:inset 0 1px 0 #ffffffb0,inset 0 -.5em 1em -.5em #ffffff55,0 .8em 1.8em -.7em color-mix(in srgb,var(--gold) 65%,transparent);transition:transform .15s,filter .15s}
+button:hover:not(:disabled){filter:brightness(1.05)}button:active:not(:disabled){transform:scale(.98)}
+.controls .ghost,#fs,.len button,.tbtn,.row2 button{background:var(--bg2)!important;color:var(--ink)!important;font-weight:500}
+.len button.on,.tbtn.on,.row2 button.on{background:var(--bg3)!important;outline:0;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.controls .ok{background:var(--leaf);color:var(--on)}.controls .no{background:var(--coral);color:var(--on)}
+.controls kbd{border:1px solid currentColor;border-radius:6px;padding:.1em .45em;font-size:.68em;opacity:.55;margin-left:.6em}
+.swap{display:inline-block;color:var(--ink);text-decoration:none;background:var(--bg2);border-radius:99px;padding:.4em 1em;font-size:.82em;box-shadow:none}
+.swap:hover{background:var(--bg3)}
+.more{color:var(--dim);font-size:.85em}
+
+/* ---------- lobby ---------- */
+#qr{border-radius:20px}
+.noscan{background:none;border-top:1px solid var(--line);border-radius:0;padding:1.6vh 0 0}
+.ns-h{font-size:1.05em}.codebig{font-size:1.5em}.noscan .url,.url{color:var(--ink)}
+.joinbox h2{font-size:2.1em}
+.side h3{font-size:1.25em}
+.how .mini{transform:none}.how p{font-size:1.1em;line-height:1.4}
+.len{display:inline-flex;gap:.45em;flex-wrap:wrap}.controls{gap:.5em}
+.how .mini span{border-radius:99px;padding:.3em .8em}
+.tcard,.rank{border-top:1px solid var(--edge);padding:1em 1.2em;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,transparent),transparent 55%),var(--bg2)}
+.tcard h5,.rank h5{color:var(--ink)}
+.tcard li{background:var(--inset)}
+.tcard li b,.rank li b,.score b{color:color-mix(in srgb,var(--c) var(--ctx,100%),var(--ink))}
+.hint b{color:var(--ink)}
+
+/* ---------- shared game pieces ---------- */
+.av{border-width:2px}
+.score{border-radius:99px;padding:.4em 1.1em .4em .7em;font-size:1.15em}.score i{width:.7em;height:.7em}
+.clock{border:1px solid var(--edge);color:var(--ink);box-shadow:inset 0 0 0 .45vh color-mix(in srgb,var(--gold) 85%,transparent),inset 0 0 2.4vh color-mix(in srgb,var(--gold) 35%,transparent)}
+.clock small{font-weight:500}
+.clock.low{color:var(--coral);border-color:var(--edge);box-shadow:inset 0 0 0 .45vh var(--coral),inset 0 0 2.4vh color-mix(in srgb,var(--coral) 45%,transparent)}
+.tres span,.sum>span,.border span,.results .r{border-radius:99px;border:1px solid var(--edge);padding:.45em 1.1em;background:color-mix(in srgb,var(--c) 24%,var(--bg2))}
+.pod{display:grid;align-content:center;font-size:1.35em;color:var(--ink);border-radius:24px;background:linear-gradient(color-mix(in srgb,var(--c) var(--tint),transparent),color-mix(in srgb,var(--c) 12%,transparent)),var(--bg2)}
+.artist{border-left:1px solid var(--edge)}.artist b{color:var(--ink)}.artist small{text-transform:none;letter-spacing:0;font-weight:500}
+#ready>div{background:var(--bg2);border-radius:40px;padding:5vh 7vw}
+.stmt .tag,.card .tag,#pick .tag,.dhead .what small,.lbl{text-transform:none;letter-spacing:0;font-weight:500}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+
+/* Buzzer Blitz */
+#stage .clock{width:9.5vh;height:9.5vh;font-size:4vh;margin-bottom:1.2vh}#stage .border{margin-top:1.2vh}#stage .duel .p{font-size:1.25em}
+.banner.team,.banner.open{padding:.28em 1em}
+.question{margin:1.8vh auto;min-width:60vw;background:var(--bg2);padding:.55em .9em;font-size:clamp(32px,3.7vw,96px);letter-spacing:-.03em}
+.banner{border-radius:99px;font-size:clamp(28px,2.9vw,80px)}
+.banner.wait{background:var(--bg2);font-weight:500;font-size:clamp(20px,1.7vw,44px)}
+.banner.open{background:color-mix(in srgb,var(--coral) 82%,transparent)}
+.banner.team{color:var(--ink);background:color-mix(in srgb,var(--c) 42%,var(--bg2))}
+.banner small{font-weight:500}
+.tbox{border-radius:28px}.tbox.tr .fill{background:#2f9e5acc}.tbox.fk .fill{background:#c2413acc}
+.tbox.win{outline:0;border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--gold)}
+.wheel svg{filter:drop-shadow(0 1vh 3vh #0006)}
+.wheel .ptr{filter:none}
+
+/* Who Am I */
+.frame{border-radius:28px;box-shadow:0 0 0 1.1vh var(--bg2),0 0 0 calc(1.1vh + 1px) var(--edge),0 3vh 6vh var(--drop)}
+.frame .tag{background:color-mix(in srgb,var(--bg) 55%,#ffffffcc);color:var(--ink);font-size:1em;padding:.35em 1em;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.clues li{border-radius:18px;padding:.55em .9em}
+.clues li.lock{background:transparent;box-shadow:none}.clues li.lock i{background:var(--inset)}
+.clues li i{font-size:.85em}
+.ch{color:var(--ink);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 70%,transparent),color-mix(in srgb,var(--c) 38%,transparent)),var(--bg2)}
+.ch.yes{transform:none;box-shadow:inset 0 0 0 3px var(--leaf)}
+.pic{box-shadow:0 0 0 6px var(--bg2),0 0 0 7px var(--edge)}
+
+/* Verse Race */
+.tile,.chip,.pool .chip{background:var(--tile);color:var(--tileink);border:1px solid #fff;border-radius:14px;box-shadow:0 .5em 1.2em -.5em var(--drop)}
+.tile.ok,.chip.ok,.pool .chip.ok{background:var(--leaf);color:var(--on)}
+.how .mini span{background:var(--bg3)}
+.versebig{color:var(--ink);flex:1}
+.verse{background:var(--bg2)!important;color:var(--ink)!important;border:1px solid var(--edge);border-radius:24px;box-shadow:inset 0 1px 0 var(--hi)}
+.lbadge{color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,transparent),color-mix(in srgb,var(--c) 18%,transparent)),var(--bg2)}
+.track .fill{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,transparent),color-mix(in srgb,var(--c) 60%,transparent))}
+.track .flag{opacity:.35;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/2.2vh 2.2vh}
+.runner i,.face i,.gotrow .f i{border:0;color:var(--on)}.runner .av{box-shadow:none}
+.line{background:var(--bg2);border:1px solid var(--edge)}.line.over{background:var(--bg3);border-color:var(--gold)}
+.pool,.pool.over{background:transparent;border:0;box-shadow:none}
+.chip.ph{background:transparent;color:transparent;border:2px dashed var(--gold);box-shadow:none}
+
+/* Fact or Fake */
+.zone{background:color-mix(in srgb,var(--zc) 24%,var(--bg2));border-width:1px}
+.zone h3{color:var(--ink);font-size:1.9em}
+.zone.win{transform:none;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--zc) 70%,#fff),0 0 5vh color-mix(in srgb,var(--zc) 60%,transparent)}
+.tug{background:var(--bg2);height:4vh}.tug div{font-size:1.1em}
+.stmt h2{font-size:2.3em}
+.stamp{border-width:.05em;border-radius:99px;padding:.12em .5em;font-size:3.6em;background:none;transform:translateY(-50%);animation-name:stampF}
+@keyframes stampF{from{transform:translateY(-50%) scale(1.6);opacity:0}to{transform:translateY(-50%);opacity:1}}
+.card .lab{border-width:2px;border-radius:99px;padding:2px 16px;font-size:26px;transform:none!important}
+.btns button,.btns .bf,.btns .bt{border-radius:24px;color:#fff;box-shadow:inset 0 1px 0 #ffffff80,0 12px 24px -12px #000a}
+.btns .bf{background:color-mix(in srgb,var(--fake) 88%,transparent)}.btns .bt{background:color-mix(in srgb,var(--fact) 88%,transparent)}
+.lock{border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 var(--hi)}
+
+/* Draw the Story */
+.paper,.pad{border:0;border-radius:24px;box-shadow:0 0 0 1vh var(--bg2),0 0 0 calc(1vh + 1px) var(--edge),0 3vh 6vh var(--drop)}
+.pad{box-shadow:0 0 0 6px var(--bg2),0 0 0 7px var(--edge)}
+.easel{padding:1.2vh}
+.how .mini:has(~ p):not(:has(*)){border-width:0;border-radius:16px}
+.reveal:not(.right .reveal){color:var(--on);border-radius:99px;animation-name:stampR;box-shadow:0 1vh 3vh #0006;transform:translateX(-50%)}
+@keyframes stampR{from{transform:translateX(-50%) scale(1.3);opacity:0}to{transform:translateX(-50%);opacity:1}}
+.bub .t{border-radius:99px;border:1px solid var(--edge)}
+#pick h2{color:var(--ink)}#pick .ring{animation:none;padding:.5vh;box-shadow:0 0 0 1.4vh var(--bg2),0 0 0 calc(1.4vh + 1px) var(--edge)}
+.blanks .l{border-bottom-width:.06em}
+
+/* ---------- phones ---------- */
+.wrap .stmt:not(:has(*)){padding:14px 18px;min-height:0;border-radius:22px}
+.top{color:var(--ink);background:color-mix(in srgb,var(--tc,transparent) 32%,var(--bg2));margin:10px 12px 0;border-radius:99px;padding:10px 18px}
+.top b{font-size:18px}.top span{font-weight:600}.top a{font-weight:500}
+.wrap h1{font-size:30px;color:var(--ink)}
+input{border:1px solid var(--edge);border-radius:99px;background:var(--bg2)!important;font-weight:500;box-shadow:inset 0 1px 0 var(--hi)}
+input::placeholder{color:var(--dim);opacity:.8}
+.go{font-size:20px;min-height:60px}
+.selfie{border:1px solid var(--edge);font-weight:500;color:var(--ink);box-shadow:inset 0 1px 0 var(--hi)}
+.selfie.need{box-shadow:0 0 0 3px var(--coral)}
+.teampick button{border:1px solid var(--edge);border-radius:22px;color:var(--ink);background:color-mix(in srgb,var(--c) 30%,var(--bg2))}
+.teampick button.on{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 55%,var(--bg2))}
+.picks button{border:1px solid var(--edge);border-radius:24px;color:var(--ink);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 75%,transparent),color-mix(in srgb,var(--c) 42%,transparent)),var(--bg2)}
+.picks button.on,.picks.res button.yes{border-color:#fff;box-shadow:inset 0 0 0 3px #fff}
+.tf button{border:1px solid var(--edge);border-radius:28px;font-size:38px;box-shadow:inset 0 1px 0 #ffffff80}
+.tf button.on{transform:none;box-shadow:inset 0 0 0 3px #fff}
+#buzz{letter-spacing:-.03em;color:#fff;font-size:min(14vw,9vh);background:radial-gradient(circle at 35% 22%,#ff9d92,#e8382a 62%,#c02a1e);
+  box-shadow:inset 0 2px 3px #ffffffa0,inset 0 -18px 40px -12px #ffb3a980,0 0 0 14px var(--bg2),0 0 0 15px var(--edge),0 30px 60px -10px #e8382a80}
+#buzz:active{transform:scale(.97)}
+#buzz:disabled{color:var(--dim);font-size:min(7vw,5vh);background:var(--bg2);box-shadow:inset 0 2px 3px var(--hi),0 0 0 14px var(--bg2),0 0 0 15px var(--edge)}
+@keyframes glow{50%{box-shadow:inset 0 2px 3px #ffffffa0,inset 0 -18px 40px -12px #ffb3a980,0 0 0 20px var(--bg3),0 0 0 21px var(--edge),0 30px 70px -6px #e8382ab0}}
+.sw button{border:1px solid var(--edge);box-shadow:none;border-radius:50%}.sw button.on{border:2px solid #fff;box-shadow:0 0 0 2px var(--gold)}
+.sw button,.sw button.er{background:var(--k,#fff)}
+.row2 button{border-radius:16px}
+.choice{border:1px solid var(--edge)}
+.mine span{background:var(--inset)}
+@media (max-width:700px){
+  body::before{width:52vw;height:52vw;left:auto;right:-34vw;top:30vh;opacity:.7}
+  body::after{width:44vw;height:44vw;right:auto;left:-20vw;bottom:-14vw;opacity:.7}
+}
+@media (prefers-reduced-transparency:reduce){:root{--bg2:color-mix(in srgb,var(--bg) 88%,var(--ink));--bg3:color-mix(in srgb,var(--bg) 78%,var(--ink))}}

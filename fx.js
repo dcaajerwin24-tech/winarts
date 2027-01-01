@@ -43,7 +43,7 @@
     const d = document.createElement("div");
     d.style.cssText = "position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9999;background:#0006";
     d.innerHTML = `<div style="display:grid;justify-items:center;gap:12px;transform:scale(.5);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .25s">
-      <div style="width:min(40vw,40vh)">${FACE}</div>${label ? `<div class="fxl" style="font:400 clamp(28px,5vw,80px) 'Lilita One',sans-serif;color:#fff;text-shadow:0 4px 0 #0007"></div>` : ""}</div>`;
+      <div style="width:min(40vw,40vh)">${FACE}</div>${label ? `<div class="fxl" style="font:600 clamp(28px,5vw,80px) var(--fd,sans-serif);color:#fff;letter-spacing:-.02em"></div>` : ""}</div>`;
     if (label) d.querySelector(".fxl").textContent = label;
     document.body.appendChild(d);
     const inner = d.firstElementChild;
